@@ -8,8 +8,6 @@ internal class Program
 {
     static int Main(string[] args)
     {
-        // var model = new AppModel();
-
         var viewModel = new MainViewModel();
 
         var app = Application.New("org.lahanig.rizumu", Gio.ApplicationFlags.FlagsNone);
