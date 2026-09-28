@@ -1,0 +1,39 @@
+using Rizumu.Models;
+
+namespace Rizumu.Services;
+
+public class PlaylistService
+{
+    private readonly MusicPath _musicPath;
+
+    public readonly Track? CurrentTrack = null;
+    public readonly List<Track> CurrentPlaylist;
+
+    public PlaylistService(MusicPath musicPath)
+    {
+        _musicPath = musicPath;
+
+        CurrentPlaylist = GeneratePlaylist(_musicPath.Path);
+
+        if (CurrentPlaylist.Count != 0)
+        {
+            CurrentTrack = CurrentPlaylist[0];
+        }
+    }
+
+    private List<Track> GeneratePlaylist(string musicPath)
+    {
+        List<Track> newPlaylist = new List<Track>();
+
+        foreach (string trackFile in Directory.GetFiles(musicPath))
+        {
+            Track newTrack = new Track();
+            newTrack.FilePath = trackFile;
+            newTrack.Title = Path.GetFileNameWithoutExtension(trackFile);
+
+            newPlaylist.Add(newTrack);
+        }
+
+        return newPlaylist;
+    }
+}

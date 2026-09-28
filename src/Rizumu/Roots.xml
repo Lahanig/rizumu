@@ -1,0 +1,8 @@
+<linker>
+  <assembly fullname="Raylib-cs" preserve="all" />
+  <assembly fullname="GtkSharp" preserve="all" />
+  <assembly fullname="GLibSharp" preserve="all" />
+  <assembly fullname="AtkSharp" preserve="all" />
+  <assembly fullname="GdkSharp" preserve="all" />
+  <assembly fullname="PangoSharp" preserve="all" />
+</linker>
