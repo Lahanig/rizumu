@@ -1,5 +1,7 @@
+using Gtk;
 using Rizumu.Models;
 using Rizumu.Services;
+using Rizumu.Views;
 
 namespace Rizumu.ViewModels;
 
@@ -22,6 +24,19 @@ public class PlayerViewModel
         _playlistService = playlistService;
         _model = model;
         _musicPath = musicPath;
+    }
+
+    public Widget GetCurrentTrackWidget()
+    {
+        var currentTrack = _playlistService.GetCurrentTrack();
+        var trackRenderer = new TrackRowRenderer();
+
+        if (currentTrack != null)
+        {
+            trackRenderer.Bind(currentTrack);
+        }
+
+        return trackRenderer.Root;
     }
 
     public void IncrementCounter()

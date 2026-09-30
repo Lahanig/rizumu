@@ -21,6 +21,11 @@ public class PlaylistService
         }
     }
 
+    public Track? GetCurrentTrack()
+    {
+        return CurrentTrack;
+    }
+
     private List<Track> GeneratePlaylist(string musicPath)
     {
         List<Track> newPlaylist = new List<Track>();
