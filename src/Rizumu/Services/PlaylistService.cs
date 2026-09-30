@@ -6,8 +6,8 @@ public class PlaylistService
 {
     private readonly MusicPath _musicPath;
 
-    public readonly Track? CurrentTrack = null;
-    public readonly List<Track> CurrentPlaylist;
+    private readonly Track? CurrentTrack = null;
+    private readonly List<Track> CurrentPlaylist;
 
     public PlaylistService(MusicPath musicPath)
     {
@@ -24,6 +24,11 @@ public class PlaylistService
     public Track? GetCurrentTrack()
     {
         return CurrentTrack;
+    }
+
+    public List<Track> GetCurrentPlaylist()
+    {
+        return CurrentPlaylist;
     }
 
     private List<Track> GeneratePlaylist(string musicPath)

@@ -38,8 +38,11 @@ class PlayerPage : IUpdatablePage
 
         Widget.Append(_lblMusicPath);
 
-        var CurrentTrackWidget = _viewModel.GetCurrentTrackWidget();
-        Widget.Append(CurrentTrackWidget);
+        var currentTrackRenderer = new TrackRowRenderer();
+        var currentTrack = _viewModel.GetCurrentTrack();
+        if (currentTrack != null)
+            currentTrackRenderer.Bind(currentTrack);
+        Widget.Append(currentTrackRenderer.Root);
 
         _lblCurrentTrack = Label.New(_viewModel.CurrentTrackText);
 

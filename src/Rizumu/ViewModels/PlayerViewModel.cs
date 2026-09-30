@@ -15,7 +15,7 @@ public class PlayerViewModel
     public string LabelText => $"Click count {_model.Counter}";
     public string MusicPathText => $"{_musicPath.Path}";
     public string CurrentTrackText =>
-        $"Track file path: {_playlistService.CurrentTrack?.FilePath}\n Track title: {_playlistService.CurrentTrack?.Title}";
+        $"Track file path: {_playlistService.GetCurrentTrack()?.FilePath}\n Track title: {_playlistService.GetCurrentTrack()?.Title}";
 
     public event Action? OnStateChanged;
 
@@ -26,18 +26,23 @@ public class PlayerViewModel
         _musicPath = musicPath;
     }
 
-    public Widget GetCurrentTrackWidget()
+    public Track? GetCurrentTrack()
     {
-        var currentTrack = _playlistService.GetCurrentTrack();
-        var trackRenderer = new TrackRowRenderer();
-
-        if (currentTrack != null)
-        {
-            trackRenderer.Bind(currentTrack);
-        }
-
-        return trackRenderer.Root;
+        return _playlistService.GetCurrentTrack();
     }
+
+    // public Widget GetCurrentTrackWidget()
+    // {
+    //     var currentTrack = _playlistService.GetCurrentTrack();
+    //     var trackRenderer = new TrackRowRenderer();
+    //
+    //     if (currentTrack != null)
+    //     {
+    //         trackRenderer.Bind(currentTrack);
+    //     }
+    //
+    //     return trackRenderer.Root;
+    // }
 
     public void IncrementCounter()
     {
