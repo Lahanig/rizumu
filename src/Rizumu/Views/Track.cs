@@ -1,5 +1,6 @@
 using Gtk;
 using Rizumu.Models;
+using Rizumu.Utility;
 
 namespace Rizumu.Views;
 
@@ -7,6 +8,7 @@ class TrackRowRenderer
 {
     private readonly Box _rootBox;
     private readonly Label _titleLabel;
+    private readonly Label _durationLabel;
 
     public Widget Root => _rootBox;
 
@@ -18,15 +20,42 @@ class TrackRowRenderer
         _rootBox.SetMarginTop(6);
         _rootBox.SetMarginBottom(6);
 
-        _titleLabel = Label.New(String.Empty);
-        // _artistLabel = Label.New(string.Empty);
-        // _durationLabel = Label.New(String.Empty);
-        //
-        // _artistLabel.AddCssClass("dim-label");
-        // _durationLabel.SetHalign(Align.End);
-        // _durationLabel.SetHexpand(true);
+        _rootBox.SetValign(Align.Center);
 
+        _titleLabel = Label.New(String.Empty);
+        _titleLabel.SetValign(Align.Center);
+        _titleLabel.SetHalign(Align.Start);
+
+        // _artistLabel = Label.New(string.Empty);
+        // _artistLabel.AddCssClass("dim-label");
+
+        _durationLabel = Label.New(TimeSpan.Zero.ToString());
+        _durationLabel.SetValign(Align.Center);
+        _durationLabel.SetHalign(Align.End);
+        _durationLabel.SetHexpand(true);
+
+        var coverImage = Gtk.Picture.New();
+
+        coverImage.SetSizeRequest(76, 48);
+        coverImage.SetHexpand(false);
+        coverImage.SetVexpand(false);
+        coverImage.SetHalign(Align.Center);
+        coverImage.SetValign(Align.Center);
+
+        coverImage.SetKeepAspectRatio(true);
+
+        byte[] coverBytes = AssetLoader.GetResizedBytes("Assets.track-icon.png", 76, 48);
+        if (coverBytes != null && coverBytes.Length > 0)
+        {
+            var gBytes = GLib.Bytes.New(coverBytes);
+            var texture = Gdk.Texture.NewFromBytes(gBytes);
+
+            coverImage.SetPaintable(texture);
+        }
+
+        _rootBox.Append(coverImage);
         _rootBox.Append(_titleLabel);
+        _rootBox.Append(_durationLabel);
     }
 
     public void Bind(Track track)
@@ -34,5 +63,18 @@ class TrackRowRenderer
         ArgumentNullException.ThrowIfNull(track);
 
         _titleLabel.SetText(track.Title);
+        _durationLabel.SetText($"{track.Duration:mm\\:ss}");
     }
+
+    // private static byte[]? GetEmbeddedProductResource(string resourceName)
+    // {
+    //     var assembly = System.Reflection.Assembly.GetExecutingAssembly();
+    //     string fullResourceName = $"{assembly.GetName().Name}.{resourceName}";
+    //     using var stream = assembly.GetManifestResourceStream(fullResourceName);
+    //     if (stream == null)
+    //         return null;
+    //     using var ms = new System.IO.MemoryStream();
+    //     stream.CopyTo(ms);
+    //     return ms.ToArray();
+    // }
 }

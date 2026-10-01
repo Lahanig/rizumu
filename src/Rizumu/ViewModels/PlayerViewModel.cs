@@ -1,7 +1,5 @@
-using Gtk;
 using Rizumu.Models;
 using Rizumu.Services;
-using Rizumu.Views;
 
 namespace Rizumu.ViewModels;
 
@@ -15,7 +13,7 @@ public class PlayerViewModel
     public string LabelText => $"Click count {_model.Counter}";
     public string MusicPathText => $"{_musicPath.Path}";
     public string CurrentTrackText =>
-        $"Track file path: {_playlistService.GetCurrentTrack()?.FilePath}\n Track title: {_playlistService.GetCurrentTrack()?.Title}";
+        $"Track file path: {_playlistService.GetCurrentTrack()?.FilePath}\n Track title: {_playlistService.GetCurrentTrack()?.Title}\n Track duration: {_playlistService.GetCurrentTrack()?.Duration:mm\\:ss}";
 
     public event Action? OnStateChanged;
 

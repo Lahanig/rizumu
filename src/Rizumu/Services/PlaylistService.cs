@@ -1,3 +1,4 @@
+using System;
 using Rizumu.Models;
 
 namespace Rizumu.Services;
@@ -40,6 +41,26 @@ public class PlaylistService
             Track newTrack = new Track();
             newTrack.FilePath = trackFile;
             newTrack.Title = Path.GetFileNameWithoutExtension(trackFile);
+
+            try
+            {
+                using (var tfile = TagLib.File.Create(trackFile))
+                {
+                    TimeSpan duration = tfile.Properties.Duration;
+
+                    newTrack.Duration = duration;
+
+                    // Console.WriteLine($"Длительность: {duration:mm\\:ss}");
+                }
+            }
+            catch (TagLib.UnsupportedFormatException)
+            {
+                Console.WriteLine("Error: File format not supported");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error will file read {ex.Message}");
+            }
 
             newPlaylist.Add(newTrack);
         }

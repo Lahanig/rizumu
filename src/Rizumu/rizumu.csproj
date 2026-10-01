@@ -25,6 +25,12 @@
     <PackageReference Include="GirCore.Gtk-4.0" Version="0.8.1" />
     <!-- <TrimmerRootDescriptor Condition="'$(PublishAot)' == 'true' Or '$(Configuration)' == 'NativeAOT'" Include="./Roots.xml" /> -->
     <PackageReference Include="Raylib-cs" Version="8.1.0" />
+    <PackageReference Include="SkiaSharp" Version="4.153.1" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.153.1" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    
+    <EmbeddedResource Include="Assets/track-icon.png" />
+    <EmbeddedResource Include="Assets/track-icon.jpg" />
   </ItemGroup>
 
    <Target Name="DeleteLocalRaylib" AfterTargets="Publish">

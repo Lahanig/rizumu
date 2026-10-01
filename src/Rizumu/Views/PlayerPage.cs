@@ -42,6 +42,8 @@ class PlayerPage : IUpdatablePage
         var currentTrack = _viewModel.GetCurrentTrack();
         if (currentTrack != null)
             currentTrackRenderer.Bind(currentTrack);
+
+        currentTrackRenderer.Root.SetVexpand(false);
         Widget.Append(currentTrackRenderer.Root);
 
         _lblCurrentTrack = Label.New(_viewModel.CurrentTrackText);
