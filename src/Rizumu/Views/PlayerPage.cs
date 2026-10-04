@@ -10,8 +10,8 @@ class PlayerPage : IUpdatablePage
 
     private readonly PlayerViewModel _viewModel;
 
-    private readonly Label _lblCurrentTrack;
-    private readonly Label _lblMusicPath;
+    // private readonly Label _lblCurrentTrack;
+    // private readonly Label _lblMusicPath;
     private readonly Label _lblText;
     private readonly TrackListWidget _trackListWidget;
 
@@ -22,47 +22,54 @@ class PlayerPage : IUpdatablePage
         Widget = Box.New(Orientation.Vertical, 15);
         Widget.MarginTop = 20;
         Widget.MarginBottom = 20;
-        Widget.MarginStart = 0;
-        Widget.MarginEnd = 0;
+        Widget.MarginStart = 20;
+        Widget.MarginEnd = 20;
 
         Widget.Hexpand = true;
         Widget.Halign = Align.Fill;
 
+        Widget.Append(Label.New("Downloaded tracks"));
+
         _lblText = Label.New(_viewModel.LabelText);
 
-        var btnClick = Button.NewWithLabel("Increment");
-        btnClick.SetHalign(Align.Center);
-
-        Widget.Append(_lblText);
-        Widget.Append(btnClick);
-
-        Widget.Append(Label.New("This is player page"));
-
-        _lblMusicPath = Label.New(_viewModel.MusicPathText);
-
-        Widget.Append(_lblMusicPath);
-
-        var currentTrackRenderer = new TrackRowRenderer();
-        var currentTrack = _viewModel.GetCurrentTrack();
-        if (currentTrack != null)
-            currentTrackRenderer.Bind(currentTrack);
-
-        // currentTrackRenderer.Root.SetVexpand(false);
-        Widget.Append(currentTrackRenderer.Root);
-
-        _lblCurrentTrack = Label.New(_viewModel.CurrentTrackText);
-
-        Widget.Append(_lblCurrentTrack);
+        // var btnClick = Button.NewWithLabel("Increment");
+        // btnClick.SetHalign(Align.Center);
+        //
+        // Widget.Append(_lblText);
+        // Widget.Append(btnClick);
+        //
+        // Widget.Append(Label.New("This is player page"));
+        //
+        // _lblMusicPath = Label.New(_viewModel.MusicPathText);
+        //
+        // Widget.Append(_lblMusicPath);
+        //
+        // var currentTrackRenderer = new TrackRowRenderer();
+        // var currentTrack = _viewModel.GetCurrentTrack();
+        // if (currentTrack != null)
+        //     currentTrackRenderer.Bind(currentTrack);
+        //
+        // // currentTrackRenderer.Root.SetVexpand(false);
+        // Widget.Append(currentTrackRenderer.Root);
+        //
+        // _lblCurrentTrack = Label.New(_viewModel.CurrentTrackText);
+        //
+        // Widget.Append(_lblCurrentTrack);
 
         _trackListWidget = new TrackListWidget();
 
-        _trackListWidget.TrackActivated += (track) => _viewModel.PlayTrack(track);
+        _trackListWidget.Widget.SetVexpand(true);
+        _trackListWidget.Widget.SetValign(Gtk.Align.Fill);
 
-        Widget.Append(_trackListWidget.Widget);
+        _trackListWidget.TrackActivated += (track) => _viewModel.PlayTrack(track);
 
         _trackListWidget.UpdateTracks(_viewModel.GetCurrentPlaylist());
 
-        btnClick.OnClicked += (s, e) => _viewModel.IncrementCounter();
+        Widget.Append(_trackListWidget.Widget);
+
+        Widget.Append(Label.New("WIP Player panel"));
+
+        // btnClick.OnClicked += (s, e) => _viewModel.IncrementCounter();
 
         _viewModel.OnStateChanged += UpdateGui;
     }
