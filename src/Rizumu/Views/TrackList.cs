@@ -35,7 +35,14 @@ class TrackListWidget
 
         _trackList.OnRowActivated += TrackList_OnRowActivated;
 
-        Widget.SetChild(_trackList);
+        var listWrapper = Gtk.Box.New(Gtk.Orientation.Vertical, 0);
+
+        listWrapper.GetStyleContext().AddClass("track-list-wrapper");
+        listWrapper.SetOverflow(Gtk.Overflow.Hidden);
+
+        listWrapper.Append(_trackList);
+
+        Widget.SetChild(listWrapper);
     }
 
     private Widget CreateTrackRowWidget(GObject.Object gobject)

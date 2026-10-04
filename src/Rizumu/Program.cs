@@ -1,5 +1,4 @@
-﻿using System;
-using Gtk;
+﻿using Gtk;
 using Rizumu.Models;
 using Rizumu.ViewModels;
 using Rizumu.Views;
@@ -24,7 +23,41 @@ internal class Program
                     border-right: 1px solid @borders;
 
                     padding: 10px 60px;
-                } 
+                }
+
+                .background {
+                    background-color: @window_bg_color;
+                }
+
+                .sidebar {
+                   background-color: @widow_bg_color; 
+                }
+
+                .track-cover {
+                    border-radius: 8px; 
+                }
+
+                .track-list-wrapper {
+                    border-radius: 16px;
+        
+                    /* background-color: #1e1e1e; */
+        
+                    border: 1px solid rgba(255, 255, 255, 0.08); 
+                }
+
+                
+                .sidebar row { 
+                    padding: 8px 6px; 
+    
+                    border-radius: 6px; 
+    
+                    margin-top: 2px;
+                    margin-bottom: 2px;
+                }
+
+                .sidebar row label {
+                    margin-left: 8px;
+                }
             ";
 
             cssProvider.LoadFromData(cssData, cssData.Length);

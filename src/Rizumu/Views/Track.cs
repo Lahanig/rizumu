@@ -36,7 +36,9 @@ class TrackRowRenderer
 
         var coverImage = Gtk.Picture.New();
 
-        coverImage.SetSizeRequest(76, 48);
+        coverImage.GetStyleContext().AddClass("track-cover");
+
+        coverImage.SetSizeRequest(50, 50);
         coverImage.SetHexpand(false);
         coverImage.SetVexpand(false);
         coverImage.SetHalign(Align.Center);
@@ -44,7 +46,7 @@ class TrackRowRenderer
 
         coverImage.SetKeepAspectRatio(true);
 
-        byte[] coverBytes = AssetLoader.GetResizedBytes("Assets.track-icon.png", 76, 48);
+        byte[] coverBytes = AssetLoader.GetResizedBytes("Assets.track-icon-2.png", 50, 50);
         if (coverBytes != null && coverBytes.Length > 0)
         {
             var gBytes = GLib.Bytes.New(coverBytes);

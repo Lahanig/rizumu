@@ -28,8 +28,8 @@ public class MainWindow
         // rootBox.SetMarginEnd(30);
 
         _appPages = Stack.New();
-        _appPages.SetTransitionType(StackTransitionType.None);
-        _appPages.SetTransitionDuration(300);
+        _appPages.SetTransitionType(StackTransitionType.SlideLeft);
+        _appPages.SetTransitionDuration(500);
 
         _appPages.SetHexpand(true);
         _appPages.SetVexpand(true);
@@ -51,7 +51,7 @@ public class MainWindow
         // sideBar.AddCssClass("unified-sidebar");
         // sideBar.SetHexpand(true);
 
-        sideBar.WidthRequest = 100;
+        sideBar.SetSizeRequest(225, -1);
 
         var sideBarContainer = Box.New(Orientation.Vertical, 0);
         // sideBarContainer.AddCssClass("unified-sidebar");

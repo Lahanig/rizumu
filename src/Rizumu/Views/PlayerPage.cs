@@ -19,7 +19,7 @@ class PlayerPage : IUpdatablePage
     {
         _viewModel = viewModel;
 
-        Widget = Box.New(Orientation.Vertical, 15);
+        Widget = Box.New(Orientation.Vertical, 20);
         Widget.MarginTop = 20;
         Widget.MarginBottom = 20;
         Widget.MarginStart = 20;

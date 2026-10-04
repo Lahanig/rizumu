@@ -33,6 +33,7 @@
     
     <EmbeddedResource Include="Assets/track-icon.png" />
     <EmbeddedResource Include="Assets/track-icon.jpg" />
+    <EmbeddedResource Include="Assets/track-icon-2.png" />
   </ItemGroup>
 
    <Target Name="DeleteLocalRaylib" AfterTargets="Publish">

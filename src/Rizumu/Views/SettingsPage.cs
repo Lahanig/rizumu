@@ -16,6 +16,10 @@ class SettingsPage : IUpdatablePage
         _viewModel = viewModel;
 
         Widget = Box.New(Orientation.Vertical, 10);
+        Widget.MarginTop = 20;
+        Widget.MarginBottom = 20;
+        Widget.MarginStart = 20;
+        Widget.MarginEnd = 20;
 
         _lblText = Label.New(_viewModel.LabelText);
 
