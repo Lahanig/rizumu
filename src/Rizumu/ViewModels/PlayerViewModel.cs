@@ -29,6 +29,11 @@ public class PlayerViewModel
         return _playlistService.GetCurrentTrack();
     }
 
+    public List<Track> GetCurrentPlaylist()
+    {
+        return _playlistService.GetCurrentPlaylist();
+    }
+
     // public Widget GetCurrentTrackWidget()
     // {
     //     var currentTrack = _playlistService.GetCurrentTrack();
@@ -41,6 +46,11 @@ public class PlayerViewModel
     //
     //     return trackRenderer.Root;
     // }
+
+    public void PlayTrack(Track track)
+    {
+        Console.WriteLine($"Playing Now: {track.Title}");
+    }
 
     public void IncrementCounter()
     {

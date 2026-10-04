@@ -1,19 +1,94 @@
+using Gio;
 using Gtk;
-using Rizumu.Services;
+using Rizumu.Models;
 using Rizumu.ViewModels;
 
 namespace Rizumu.Views;
 
 class TrackListWidget
 {
-    private readonly PlaylistService _playlistService;
+    private readonly ListBox _trackList;
+    private readonly Gio.ListStore _trackStore;
+
+    private readonly Dictionary<int, Track> _tracksIndexCache = new();
 
     public ScrolledWindow Widget { get; }
 
-    public TrackListWidget(PlaylistService playlistService)
-    {
-        _playlistService = playlistService;
+    public event Action<Track>? TrackActivated;
 
+    public TrackListWidget()
+    {
         Widget = ScrolledWindow.New();
+        Widget.SetPolicy(PolicyType.Never, PolicyType.Automatic);
+        // Widget.PropagateNaturalHeight = true;
+        // Widget.MaxContentHeight = 400;
+        Widget.HeightRequest = 400;
+        Widget.Hexpand = true;
+        Widget.Halign = Align.Fill;
+
+        _trackList = ListBox.New();
+        _trackList.SelectionMode = SelectionMode.Single;
+
+        _trackStore = Gio.ListStore.New(TrackGObject.GetGType());
+
+        _trackList.BindModel(_trackStore, CreateTrackRowWidget);
+
+        _trackList.OnRowActivated += TrackList_OnRowActivated;
+
+        Widget.SetChild(_trackList);
+    }
+
+    private Widget CreateTrackRowWidget(GObject.Object gobject)
+    {
+        var trackGObj = (TrackGObject)gobject;
+
+        var trackWidget = new TrackRowRenderer();
+        trackWidget.Bind(trackGObj.Model);
+
+        trackWidget.Root.Hexpand = true;
+        trackWidget.Root.Halign = Align.Fill;
+        trackWidget.Root.Cursor = Gdk.Cursor.NewFromName("pointer", null);
+
+        return trackWidget.Root;
+    }
+
+    public void UpdateTracks(List<Track> Tracks)
+    {
+        _trackStore.RemoveAll();
+        _tracksIndexCache.Clear();
+
+        for (int i = 0; i < Tracks.Count; i++)
+        {
+            var track = Tracks[i];
+
+            _trackStore.Append(TrackGObject.Create(track));
+
+            _tracksIndexCache[i] = track;
+        }
+
+        // foreach (var track in tracks)
+        // {
+        //     _trackStore.Append(TrackGObject.Create(track));
+        // }
+    }
+
+    private void TrackList_OnRowActivated(ListBox sender, ListBox.RowActivatedSignalArgs args)
+    {
+        ListBoxRow clickedRow = args.Row;
+
+        int index = clickedRow.GetIndex();
+
+        if (index < 0 || index >= _trackStore.GetNItems())
+            return;
+
+        if (_tracksIndexCache.TryGetValue(index, out Track? selectedTrack))
+        {
+            OnTrackSelected(selectedTrack);
+        }
+    }
+
+    private void OnTrackSelected(Track track)
+    {
+        TrackActivated?.Invoke(track);
     }
 }

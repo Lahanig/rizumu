@@ -53,6 +53,9 @@ class TrackRowRenderer
             coverImage.SetPaintable(texture);
         }
 
+        _titleLabel.Ellipsize = Pango.EllipsizeMode.End;
+        _durationLabel.Ellipsize = Pango.EllipsizeMode.End;
+
         _rootBox.Append(coverImage);
         _rootBox.Append(_titleLabel);
         _rootBox.Append(_durationLabel);

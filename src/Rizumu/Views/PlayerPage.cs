@@ -13,6 +13,7 @@ class PlayerPage : IUpdatablePage
     private readonly Label _lblCurrentTrack;
     private readonly Label _lblMusicPath;
     private readonly Label _lblText;
+    private readonly TrackListWidget _trackListWidget;
 
     public PlayerPage(PlayerViewModel viewModel)
     {
@@ -21,8 +22,11 @@ class PlayerPage : IUpdatablePage
         Widget = Box.New(Orientation.Vertical, 15);
         Widget.MarginTop = 20;
         Widget.MarginBottom = 20;
-        Widget.MarginStart = 20;
-        Widget.MarginEnd = 20;
+        Widget.MarginStart = 0;
+        Widget.MarginEnd = 0;
+
+        Widget.Hexpand = true;
+        Widget.Halign = Align.Fill;
 
         _lblText = Label.New(_viewModel.LabelText);
 
@@ -49,6 +53,14 @@ class PlayerPage : IUpdatablePage
         _lblCurrentTrack = Label.New(_viewModel.CurrentTrackText);
 
         Widget.Append(_lblCurrentTrack);
+
+        _trackListWidget = new TrackListWidget();
+
+        _trackListWidget.TrackActivated += (track) => _viewModel.PlayTrack(track);
+
+        Widget.Append(_trackListWidget.Widget);
+
+        _trackListWidget.UpdateTracks(_viewModel.GetCurrentPlaylist());
 
         btnClick.OnClicked += (s, e) => _viewModel.IncrementCounter();
 
