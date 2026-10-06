@@ -44,7 +44,6 @@ internal class Program
         
                     border: 1px solid rgba(255, 255, 255, 0.08); 
                 }
-
                 
                 .sidebar row { 
                     padding: 8px 6px; 
@@ -57,6 +56,35 @@ internal class Program
 
                 .sidebar row label {
                     margin-left: 8px;
+                }
+
+                .player-panel {
+                    border-top: 0px solid @borders;
+
+                    padding-top: 20px; 
+                }
+    
+                scale slider {
+                    opacity: 1;
+
+                    min-width: 10px;
+                    min-height: 10px;
+                }
+                
+                scale trough { 
+                    border-radius: 4px;
+                    min-height: 4px;
+                    transition: min-height 0.15s ease; 
+                }
+
+                scale:hover trough {
+                    min-height: 4px; 
+                }
+
+                .time-label {
+                    font-size: 11px;
+                    color: rgba(255, 255, 255, 0.5); 
+                    font-family: monospace;
                 }
             ";
 

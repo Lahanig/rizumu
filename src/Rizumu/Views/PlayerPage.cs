@@ -20,7 +20,7 @@ class PlayerPage : IUpdatablePage
     {
         _viewModel = viewModel;
 
-        Widget = Box.New(Orientation.Vertical, 20);
+        Widget = Box.New(Orientation.Vertical, 0);
         Widget.MarginTop = 20;
         Widget.MarginBottom = 20;
         Widget.MarginStart = 20;
@@ -29,7 +29,10 @@ class PlayerPage : IUpdatablePage
         Widget.Hexpand = true;
         Widget.Halign = Align.Fill;
 
-        Widget.Append(Label.New("Downloaded tracks"));
+        var pageTitle = Label.New("Downloaded tracks");
+        pageTitle.MarginBottom = 20;
+
+        Widget.Append(pageTitle);
 
         _lblText = Label.New(_viewModel.LabelText);
 
@@ -54,7 +57,7 @@ class PlayerPage : IUpdatablePage
         // Widget.Append(currentTrackRenderer.Root);
         //
         // _lblCurrentTrack = Label.New(_viewModel.CurrentTrackText);
-        //
+
         // Widget.Append(_lblCurrentTrack);
 
         _trackListWidget = new TrackListWidget();
@@ -65,6 +68,7 @@ class PlayerPage : IUpdatablePage
         _trackListWidget.TrackActivated += (track) => _viewModel.SelectTrack(track);
 
         _trackListWidget.UpdateTracks(_viewModel.GetCurrentPlaylist());
+        // _trackListWidget.Widget.MarginBottom = 20;
 
         Widget.Append(_trackListWidget.Widget);
 
