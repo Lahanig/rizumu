@@ -86,6 +86,12 @@ internal class Program
                     color: rgba(255, 255, 255, 0.5); 
                     font-family: monospace;
                 }
+
+                .volume-image-wrapper {
+                    background-color: @window_bg_color;
+
+                    border-radius: 50%;
+                }
             ";
 
             cssProvider.LoadFromData(cssData, cssData.Length);

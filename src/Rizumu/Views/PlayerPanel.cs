@@ -13,14 +13,23 @@ class PlayerPanelWidget
 
     public PlayerPanelWidget()
     {
-        Widget = Box.New(Orientation.Vertical, 0);
+        Widget = Box.New(Orientation.Horizontal, 20);
         Widget.Hexpand = true;
         Widget.Valign = Align.Center;
 
         Widget.GetStyleContext().AddClass("player-panel");
 
+        var SelectedTrack = new SelectedTrackWidget().Widget;
+
+        Widget.Append(SelectedTrack);
+
+        var centerControlsBox = Box.New(Orientation.Vertical, 0);
+        centerControlsBox.Hexpand = true;
+        centerControlsBox.Valign = Align.Center;
+
         var controlsBoxTop = Box.New(Orientation.Horizontal, 6);
         controlsBoxTop.Halign = Align.Center;
+        controlsBoxTop.Hexpand = true;
 
         var prevButton = Button.NewWithLabel("⏮");
         var playButton = Button.NewWithLabel("▶");
@@ -32,7 +41,7 @@ class PlayerPanelWidget
 
         var controlsBoxDown = Box.New(Orientation.Horizontal, 8);
         controlsBoxDown.Valign = Align.Center;
-        controlsBoxDown.MarginStart = Widget.MarginEnd = 12;
+        // controlsBoxDown.MarginStart = Widget.MarginEnd = 12;
         // Widget.SetHalign(Align.Center);
 
         // Widget.Append(Label.New("WIP Player panel"));
@@ -70,8 +79,15 @@ class PlayerPanelWidget
 
         controlsBoxDown.Append(timeTotalLabel);
 
-        Widget.Append(controlsBoxTop);
-        Widget.Append(controlsBoxDown);
+        centerControlsBox.Append(controlsBoxTop);
+        centerControlsBox.Append(controlsBoxDown);
+
+        Widget.Append(centerControlsBox);
+
+        var VolumeSettings = new VolumeSettingsWidget().Widget;
+        VolumeSettings.Halign = Align.End;
+
+        Widget.Append(VolumeSettings);
 
         // Widget.OnNotify += (sender, args) =>
         // {
