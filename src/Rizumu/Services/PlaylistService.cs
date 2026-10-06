@@ -7,7 +7,7 @@ public class PlaylistService
 {
     private readonly MusicPath _musicPath;
 
-    private readonly Track? CurrentTrack = null;
+    private Track? CurrentTrack = null;
     private readonly List<Track> CurrentPlaylist;
 
     public PlaylistService(MusicPath musicPath)
@@ -20,6 +20,11 @@ public class PlaylistService
         {
             CurrentTrack = CurrentPlaylist[0];
         }
+    }
+
+    public void SetCurrentTrack(Track track)
+    {
+        CurrentTrack = track;
     }
 
     public Track? GetCurrentTrack()

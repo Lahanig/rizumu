@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks> 
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(PublishAot)' == 'true' Or '$(Configuration)' == 'NativeAOT'">
@@ -20,7 +20,9 @@
     <!-- <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>  -->
  
     <StripSymbols>true</StripSymbols>
-    <OptimizationPreference>Speed</OptimizationPreference> 
+    <OptimizationPreference>Speed</OptimizationPreference>
+   
+    <!-- <DirectPInvokeList>SkiaSharp</DirectPInvokeList>   -->
   </PropertyGroup>
 
   <ItemGroup>
@@ -28,7 +30,8 @@
     <!-- <TrimmerRootDescriptor Condition="'$(PublishAot)' == 'true' Or '$(Configuration)' == 'NativeAOT'" Include="./Roots.xml" /> -->
     <PackageReference Include="Raylib-cs" Version="8.1.0" />
     <PackageReference Include="SkiaSharp" Version="4.153.1" />
-    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.153.1" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.153.1" /> 
+    <!-- <DirectPInvoke Include="libSkiaSharp" />   -->
     <PackageReference Include="TagLibSharp" Version="2.3.0" />
     
     <EmbeddedResource Include="Assets/track-icon.png" />

@@ -14,6 +14,7 @@ class PlayerPage : IUpdatablePage
     // private readonly Label _lblMusicPath;
     private readonly Label _lblText;
     private readonly TrackListWidget _trackListWidget;
+    private readonly PlayerPanelWidget _playerPanelWidget;
 
     public PlayerPage(PlayerViewModel viewModel)
     {
@@ -61,13 +62,15 @@ class PlayerPage : IUpdatablePage
         _trackListWidget.Widget.SetVexpand(true);
         _trackListWidget.Widget.SetValign(Gtk.Align.Fill);
 
-        _trackListWidget.TrackActivated += (track) => _viewModel.PlayTrack(track);
+        _trackListWidget.TrackActivated += (track) => _viewModel.SelectTrack(track);
 
         _trackListWidget.UpdateTracks(_viewModel.GetCurrentPlaylist());
 
         Widget.Append(_trackListWidget.Widget);
 
-        Widget.Append(Label.New("WIP Player panel"));
+        _playerPanelWidget = new PlayerPanelWidget();
+
+        Widget.Append(_playerPanelWidget.Widget);
 
         // btnClick.OnClicked += (s, e) => _viewModel.IncrementCounter();
 

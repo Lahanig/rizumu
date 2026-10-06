@@ -47,9 +47,18 @@ public class PlayerViewModel
     //     return trackRenderer.Root;
     // }
 
-    public void PlayTrack(Track track)
+    public void SelectTrack(Track track)
     {
-        Console.WriteLine($"Playing Now: {track.Title}");
+        Console.WriteLine($"Selected track: {track.Title}");
+
+        _playlistService.SetCurrentTrack(track);
+
+        PlayCurrentTrack();
+    }
+
+    public void PlayCurrentTrack()
+    {
+        Console.WriteLine($"Playing current track now: {GetCurrentTrack()?.Title}");
     }
 
     public void IncrementCounter()
