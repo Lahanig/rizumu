@@ -1,5 +1,6 @@
 using Gio;
 using Gtk;
+using Rizumu.Models;
 
 namespace Rizumu.Views;
 
@@ -9,27 +10,55 @@ class PlayerPanelWidget
     private Adjustment _sliderAdjustment;
     private bool _isUserDragging = false;
 
-    public Box Widget { get; }
+    private readonly SelectedTrackWidget _selectedTrackWidget;
 
-    public PlayerPanelWidget()
+    private readonly Track _currentTrack;
+
+    private readonly Label _trackTimeTotalLabel;
+    private readonly Label _trackCurrentTimelabel;
+
+    public CenterBox Widget { get; }
+
+    public PlayerPanelWidget(Track track)
     {
-        Widget = Box.New(Orientation.Horizontal, 20);
+        _currentTrack = track;
+
+        Widget = CenterBox.New();
         Widget.Hexpand = true;
         Widget.Valign = Align.Center;
+        // Widget.Halign = Gtk.Align.Fill;
 
         Widget.GetStyleContext().AddClass("player-panel");
 
-        var SelectedTrack = new SelectedTrackWidget().Widget;
+        _selectedTrackWidget = new SelectedTrackWidget(_currentTrack);
 
-        Widget.Append(SelectedTrack);
+        Widget.SetStartWidget(_selectedTrackWidget.Widget);
 
         var centerControlsBox = Box.New(Orientation.Vertical, 0);
         centerControlsBox.Hexpand = true;
         centerControlsBox.Valign = Align.Center;
+        centerControlsBox.Halign = Gtk.Align.Center;
+        // centerControlsBox.MarginStart = 80;
+        // centerControlsBox.MarginEnd = 80;
+
+        var sizeLimiterLabel = Label.New(
+            "                                                                                                                                                         "
+        );
+
+        sizeLimiterLabel.GetStyleContext().AddClass("cl-background");
+        sizeLimiterLabel.Ellipsize = Pango.EllipsizeMode.End;
+        sizeLimiterLabel.WidthChars = 30;
+        sizeLimiterLabel.MaxWidthChars = 60;
+        sizeLimiterLabel.Hexpand = true;
+        sizeLimiterLabel.Halign = Gtk.Align.Fill;
+
+        // sizeLimiterLabel.SetText();
+        centerControlsBox.Append(sizeLimiterLabel);
 
         var controlsBoxTop = Box.New(Orientation.Horizontal, 6);
         controlsBoxTop.Halign = Align.Center;
         controlsBoxTop.Hexpand = true;
+        // controlsBoxTop.Halign = Gtk.Align.Fill;
 
         var prevButton = Button.NewWithLabel("⏮");
         var playButton = Button.NewWithLabel("▶");
@@ -41,21 +70,24 @@ class PlayerPanelWidget
 
         var controlsBoxDown = Box.New(Orientation.Horizontal, 8);
         controlsBoxDown.Valign = Align.Center;
+        controlsBoxDown.Halign = Align.Fill;
         // controlsBoxDown.MarginStart = Widget.MarginEnd = 12;
         // Widget.SetHalign(Align.Center);
 
         // Widget.Append(Label.New("WIP Player panel"));
 
-        var timeCurrentLabel = Label.New("0:11");
-        timeCurrentLabel.AddCssClass("time-label");
+        _trackCurrentTimelabel = Label.New("0:00");
+        _trackCurrentTimelabel.AddCssClass("time-label");
 
-        controlsBoxDown.Append(timeCurrentLabel);
-        _sliderAdjustment = Adjustment.New(0.0, 0.0, 180.0, 1.0, 10.0, 0.0);
+        controlsBoxDown.Append(_trackCurrentTimelabel);
+        _sliderAdjustment = Adjustment.New(0.0, 0.0, 180.0, 1.0, 1.0, 0.0);
 
         _trackSlider = Scale.New(Orientation.Horizontal, _sliderAdjustment);
         _trackSlider.DrawValue = false;
 
         _trackSlider.Hexpand = true;
+        _trackSlider.Halign = Align.Fill;
+        _trackSlider.WidthRequest = 150;
         _trackSlider.Valign = Align.Center;
         _trackSlider.MarginStart = 0;
         _trackSlider.MarginEnd = 0;
@@ -74,20 +106,20 @@ class PlayerPanelWidget
 
         controlsBoxDown.Append(_trackSlider);
 
-        var timeTotalLabel = Label.New("3:21");
-        timeTotalLabel.AddCssClass("time-label");
+        _trackTimeTotalLabel = Label.New("0:00");
+        _trackTimeTotalLabel.AddCssClass("time-label");
 
-        controlsBoxDown.Append(timeTotalLabel);
+        controlsBoxDown.Append(_trackTimeTotalLabel);
 
         centerControlsBox.Append(controlsBoxTop);
         centerControlsBox.Append(controlsBoxDown);
 
-        Widget.Append(centerControlsBox);
+        Widget.SetCenterWidget(centerControlsBox);
 
         var VolumeSettings = new VolumeSettingsWidget().Widget;
         VolumeSettings.Halign = Align.End;
 
-        Widget.Append(VolumeSettings);
+        Widget.SetEndWidget(VolumeSettings);
 
         // Widget.OnNotify += (sender, args) =>
         // {
@@ -130,5 +162,16 @@ class PlayerPanelWidget
             }
         }
         return true;
+    }
+
+    public void UpdateSelectedTrack(Track track)
+    {
+        _selectedTrackWidget.UpdateSelectedTrack(track);
+
+        _trackCurrentTimelabel.SetText("0:00");
+        _trackTimeTotalLabel.SetText($"{track.Duration:mm\\:ss}");
+        _trackSlider.SetValue(0.0);
+        _sliderAdjustment.Upper = track.Duration.TotalSeconds;
+        _sliderAdjustment.Value = 0;
     }
 }

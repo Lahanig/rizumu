@@ -92,6 +92,11 @@ internal class Program
 
                     border-radius: 50%;
                 }
+
+                .cl-background {
+                    background-color: @window_bg_color;
+                    opacity: 0;
+                }
             ";
 
             cssProvider.LoadFromData(cssData, cssData.Length);

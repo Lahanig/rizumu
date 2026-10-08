@@ -48,7 +48,7 @@ class VolumeSettingsWidget
         imageWrapper.Append(coverImage);
         Widget.Append(imageWrapper);
 
-        _sliderAdjustment = Adjustment.New(0.0, 0.0, 180.0, 1.0, 10.0, 0.0);
+        _sliderAdjustment = Adjustment.New(0.0, 0.0, 100.0, 1.0, 1.0, 0.0);
 
         _trackSlider = Scale.New(Orientation.Horizontal, _sliderAdjustment);
         _trackSlider.DrawValue = false;
@@ -57,6 +57,7 @@ class VolumeSettingsWidget
         _trackSlider.Valign = Align.Center;
         _trackSlider.MarginStart = 0;
         _trackSlider.MarginEnd = 0;
+        _trackSlider.SetValue(30);
 
         _trackSlider.GetStyleContext().AddClass("player-slider");
 

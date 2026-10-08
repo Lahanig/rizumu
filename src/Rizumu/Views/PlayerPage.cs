@@ -1,5 +1,6 @@
 using Gtk;
 using Rizumu.Interfaces;
+using Rizumu.Models;
 using Rizumu.ViewModels;
 
 namespace Rizumu.Views;
@@ -60,19 +61,28 @@ class PlayerPage : IUpdatablePage
 
         // Widget.Append(_lblCurrentTrack);
 
+        var currentTrack = _viewModel.GetCurrentTrack();
+
+        if (currentTrack == null)
+            currentTrack = new Track();
+
+        _playerPanelWidget = new PlayerPanelWidget(currentTrack);
+
         _trackListWidget = new TrackListWidget();
 
         _trackListWidget.Widget.SetVexpand(true);
         _trackListWidget.Widget.SetValign(Gtk.Align.Fill);
 
-        _trackListWidget.TrackActivated += (track) => _viewModel.SelectTrack(track);
+        _trackListWidget.TrackActivated += (track) =>
+        {
+            _viewModel.SelectTrack(track);
+            _playerPanelWidget.UpdateSelectedTrack(track);
+        };
 
         _trackListWidget.UpdateTracks(_viewModel.GetCurrentPlaylist());
         // _trackListWidget.Widget.MarginBottom = 20;
 
         Widget.Append(_trackListWidget.Widget);
-
-        _playerPanelWidget = new PlayerPanelWidget();
 
         Widget.Append(_playerPanelWidget.Widget);
 
