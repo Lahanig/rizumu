@@ -17,10 +17,12 @@ class SelectedTrackWidget
         _currentTrack = track;
 
         Widget = Box.New(Orientation.Horizontal, 0);
+        Widget.MarginStart = 8;
         Widget.Halign = Align.Start;
         // Widget.Valign = Align.Center;
         Widget.Hexpand = false;
-        Widget.WidthRequest = 100;
+        // Widget.WidthRequest = 150;
+        Widget.SetSizeRequest(150, -1);
 
         Widget.Visible = true;
 
@@ -28,16 +30,16 @@ class SelectedTrackWidget
 
         coverImage.GetStyleContext().AddClass("track-cover");
 
-        coverImage.SetSizeRequest(50, 50);
+        coverImage.SetSizeRequest(60, 60);
         coverImage.SetHexpand(false);
         coverImage.SetVexpand(false);
-        coverImage.SetHalign(Align.End);
+        coverImage.SetHalign(Align.Center);
         coverImage.SetValign(Align.Center);
         coverImage.MarginEnd = 10;
 
         coverImage.SetKeepAspectRatio(true);
 
-        byte[] coverBytes = AssetLoader.GetResizedBytes("Assets.track-icon-2.png", 50, 50);
+        byte[] coverBytes = AssetLoader.GetResizedBytes("Assets.track-icon-2.png", 60, 60);
         if (coverBytes != null && coverBytes.Length > 0)
         {
             var gBytes = GLib.Bytes.New(coverBytes);
@@ -52,20 +54,23 @@ class SelectedTrackWidget
         vertBox.Valign = Align.Center;
 
         vertBox.SetSizeRequest(100, -1);
-        vertBox.Hexpand = true;
+        // vertBox.Hexpand = true;
         vertBox.Halign = Align.Start;
 
         _trackTitle = Label.New(_currentTrack.Title);
+        _trackTitle.Halign = Align.Start;
         _trackTitle.MaxWidthChars = 46;
-        _trackTitle.Xalign = 0.0f;
-        // _trackTitle.MarginStart = 2;
+        // _trackTitle.Xalign = 0.0f;
+        // _trackTitle.MarginStart = -10;
+        _trackTitle.MarginEnd = 50;
 
         _artistTitle = Label.New("Unknown");
         _artistTitle.Halign = Align.Start;
-        _artistTitle.Xalign = 0.0f;
+        // _artistTitle.Xalign = 0.0f;
         _artistTitle.MarginTop = 2;
         _artistTitle.Valign = Align.End;
-        // _artistTitle.MarginStart = 2;
+        // _artistTitle.MarginStart = -10;
+        _artistTitle.MarginEnd = 50;
 
         _trackTitle.Ellipsize = Pango.EllipsizeMode.End;
         _artistTitle.Ellipsize = Pango.EllipsizeMode.End;

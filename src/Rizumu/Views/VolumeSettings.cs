@@ -13,12 +13,18 @@ class VolumeSettingsWidget
 
     public VolumeSettingsWidget()
     {
-        Widget = Box.New(Orientation.Horizontal, 0);
+        Widget = Box.New(Orientation.Vertical, 0);
 
         Widget.Halign = Align.End;
         Widget.Valign = Align.Center;
 
-        Widget.SetSizeRequest(200, -1);
+        // Widget.SetSizeRequest(150, -1);
+
+        var vertBox = Box.New(Orientation.Horizontal, 0);
+        vertBox.Halign = Align.End;
+        vertBox.Valign = Align.Center;
+        vertBox.SetSizeRequest(150, -1);
+        vertBox.MarginTop = 24;
 
         var imageWrapper = Box.New(Orientation.Horizontal, 0);
         imageWrapper.SetSizeRequest(30, 30);
@@ -31,7 +37,7 @@ class VolumeSettingsWidget
         coverImage.SetSizeRequest(17, 14);
         coverImage.SetHexpand(false);
         coverImage.SetVexpand(false);
-        coverImage.SetHalign(Align.Center);
+        coverImage.SetHalign(Align.End);
         coverImage.SetValign(Align.Center);
 
         coverImage.SetKeepAspectRatio(true);
@@ -46,7 +52,7 @@ class VolumeSettingsWidget
         }
 
         imageWrapper.Append(coverImage);
-        Widget.Append(imageWrapper);
+        vertBox.Append(imageWrapper);
 
         _sliderAdjustment = Adjustment.New(0.0, 0.0, 100.0, 1.0, 1.0, 0.0);
 
@@ -71,6 +77,21 @@ class VolumeSettingsWidget
             }
         };
 
-        Widget.Append(_trackSlider);
+        vertBox.Append(_trackSlider);
+
+        var sizeLimiterLabel = Label.New("                                        ");
+
+        sizeLimiterLabel.GetStyleContext().AddClass("cl-background");
+        sizeLimiterLabel.Ellipsize = Pango.EllipsizeMode.End;
+        sizeLimiterLabel.WidthChars = 5;
+        sizeLimiterLabel.MaxWidthChars = 10;
+        sizeLimiterLabel.Hexpand = true;
+        sizeLimiterLabel.Halign = Gtk.Align.Fill;
+
+        // sizeLimiterLabel.SetText();
+
+        Widget.Append(vertBox);
+
+        Widget.Append(sizeLimiterLabel);
     }
 }

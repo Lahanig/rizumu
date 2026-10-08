@@ -34,7 +34,8 @@ internal class Program
                 }
 
                 .track-cover {
-                    border-radius: 8px; 
+                    border-radius: 8px;
+                    padding: 0;
                 }
 
                 .track-list-wrapper {
@@ -91,6 +92,8 @@ internal class Program
                     background-color: @window_bg_color;
 
                     border-radius: 50%;
+
+                    border: 1px solid @borders;
                 }
 
                 .cl-background {
