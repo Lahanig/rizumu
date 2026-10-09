@@ -9,7 +9,10 @@ public class PlaybackViewModel
 
     private Track CurrentTrack;
     private List<Track> CurrentPlaylist;
+
     private bool isPlaying = false;
+
+    private double CurrentProgress = 0.0;
 
     // public event Action? OnStateChanged;
 
@@ -22,6 +25,11 @@ public class PlaybackViewModel
 
         CurrentTrack = _playlistService.GetCurrentTrack();
         CurrentPlaylist = _playlistService.GetCurrentPlaylist();
+    }
+
+    public double GetCurrentProgress()
+    {
+        return CurrentProgress;
     }
 
     public Track? GetCurrentTrack()

@@ -206,6 +206,7 @@ class PlayerPanelWidget
         _trackCurrentTimelabel.SetText("0:00");
         _trackTimeTotalLabel.SetText($"{track.Duration:mm\\:ss}");
         _trackSlider.SetValue(0.0);
+
         _sliderAdjustment.Upper = track.Duration.TotalSeconds;
         _sliderAdjustment.Value = 0;
     }
