@@ -22,7 +22,7 @@ public class MainViewModel
         _playlistService = new PlaylistService(_musicPath);
         // _audioService = new RayLibAudioService();
 
-        Player = new PlayerViewModel(_playlistService, _appModel, _musicPath);
+        Player = new PlayerViewModel(_playlistService, _musicPath);
         Settings = new SettingsViewModel(_appModel);
     }
 }

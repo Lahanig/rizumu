@@ -7,20 +7,19 @@ public class PlayerViewModel
 {
     private readonly PlaylistService _playlistService;
 
-    private readonly AppModel _model;
     private readonly MusicPath _musicPath;
 
-    public string LabelText => $"Click count {_model.Counter}";
     public string MusicPathText => $"{_musicPath.Path}";
     public string CurrentTrackText =>
         $"Track file path: {_playlistService.GetCurrentTrack()?.FilePath}\n Track title: {_playlistService.GetCurrentTrack()?.Title}\n Track duration: {_playlistService.GetCurrentTrack()?.Duration:mm\\:ss}";
 
+    public bool isPlaying = false;
+
     public event Action? OnStateChanged;
 
-    public PlayerViewModel(PlaylistService playlistService, AppModel model, MusicPath musicPath)
+    public PlayerViewModel(PlaylistService playlistService, MusicPath musicPath)
     {
         _playlistService = playlistService;
-        _model = model;
         _musicPath = musicPath;
     }
 
@@ -32,6 +31,11 @@ public class PlayerViewModel
     public List<Track> GetCurrentPlaylist()
     {
         return _playlistService.GetCurrentPlaylist();
+    }
+
+    public bool GetIsPlaying()
+    {
+        return isPlaying;
     }
 
     // public Widget GetCurrentTrackWidget()
@@ -58,13 +62,32 @@ public class PlayerViewModel
 
     public void PlayCurrentTrack()
     {
+        isPlaying = true;
+
         Console.WriteLine($"Playing current track now: {GetCurrentTrack()?.Title}");
+
+        OnStateChanged?.Invoke();
     }
 
-    public void IncrementCounter()
+    public void PauseCurrentTrack()
     {
-        _model.Counter++;
+        isPlaying = false;
+
+        Console.WriteLine("Pause");
+
         OnStateChanged?.Invoke();
+    }
+
+    public void TogglePlayCurrentTrack()
+    {
+        if (isPlaying == false)
+        {
+            PlayCurrentTrack();
+        }
+        else
+        {
+            PauseCurrentTrack();
+        }
     }
 
     public void LoadPage()

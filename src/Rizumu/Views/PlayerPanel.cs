@@ -1,6 +1,7 @@
 using Gio;
 using Gtk;
 using Rizumu.Models;
+using Rizumu.ViewModels;
 
 namespace Rizumu.Views;
 
@@ -10,6 +11,8 @@ class PlayerPanelWidget
     private Adjustment _sliderAdjustment;
     private bool _isUserDragging = false;
 
+    private readonly PlayerViewModel _viewModel;
+
     private readonly SelectedTrackWidget _selectedTrackWidget;
 
     private readonly Track _currentTrack;
@@ -17,10 +20,13 @@ class PlayerPanelWidget
     private readonly Label _trackTimeTotalLabel;
     private readonly Label _trackCurrentTimelabel;
 
+    private readonly Button _playBtn;
+
     public CenterBox Widget { get; }
 
-    public PlayerPanelWidget(Track track)
+    public PlayerPanelWidget(Track track, PlayerViewModel viewModel)
     {
+        _viewModel = viewModel;
         _currentTrack = track;
 
         Widget = CenterBox.New();
@@ -61,11 +67,16 @@ class PlayerPanelWidget
         // controlsBoxTop.Halign = Gtk.Align.Fill;
 
         var prevButton = Button.NewWithLabel("⏮");
-        var playButton = Button.NewWithLabel("▶");
+        _playBtn = Button.NewWithLabel("▶");
         var nextButton = Button.NewWithLabel("⏭");
 
+        _playBtn.OnClicked += (s, e) =>
+        {
+            _viewModel.TogglePlayCurrentTrack();
+        };
+
         controlsBoxTop.Append(prevButton);
-        controlsBoxTop.Append(playButton);
+        controlsBoxTop.Append(_playBtn);
         controlsBoxTop.Append(nextButton);
 
         var controlsBoxDown = Box.New(Orientation.Horizontal, 8);
@@ -173,5 +184,17 @@ class PlayerPanelWidget
         _trackSlider.SetValue(0.0);
         _sliderAdjustment.Upper = track.Duration.TotalSeconds;
         _sliderAdjustment.Value = 0;
+    }
+
+    public void UpdateGui(bool isPlaying)
+    {
+        if (isPlaying == true)
+        {
+            _playBtn.Label = "⏸";
+        }
+        else
+        {
+            _playBtn.Label = "▶";
+        }
     }
 }

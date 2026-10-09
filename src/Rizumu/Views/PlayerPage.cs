@@ -13,7 +13,6 @@ class PlayerPage : IUpdatablePage
 
     // private readonly Label _lblCurrentTrack;
     // private readonly Label _lblMusicPath;
-    private readonly Label _lblText;
     private readonly TrackListWidget _trackListWidget;
     private readonly PlayerPanelWidget _playerPanelWidget;
 
@@ -34,8 +33,6 @@ class PlayerPage : IUpdatablePage
         pageTitle.MarginBottom = 20;
 
         Widget.Append(pageTitle);
-
-        _lblText = Label.New(_viewModel.LabelText);
 
         // var btnClick = Button.NewWithLabel("Increment");
         // btnClick.SetHalign(Align.Center);
@@ -66,7 +63,7 @@ class PlayerPage : IUpdatablePage
         if (currentTrack == null)
             currentTrack = new Track();
 
-        _playerPanelWidget = new PlayerPanelWidget(currentTrack);
+        _playerPanelWidget = new PlayerPanelWidget(currentTrack, _viewModel);
 
         _trackListWidget = new TrackListWidget();
 
@@ -93,6 +90,6 @@ class PlayerPage : IUpdatablePage
 
     public void UpdateGui()
     {
-        _lblText.SetText(_viewModel.LabelText);
+        _playerPanelWidget.UpdateGui(_viewModel.GetIsPlaying());
     }
 }
