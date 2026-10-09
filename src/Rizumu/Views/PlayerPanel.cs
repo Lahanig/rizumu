@@ -32,6 +32,7 @@ class PlayerPanelWidget
         Widget = CenterBox.New();
         Widget.Hexpand = true;
         Widget.Valign = Align.Center;
+        // Widget.HeightRequest = 150;
         // Widget.Halign = Gtk.Align.Fill;
 
         Widget.GetStyleContext().AddClass("player-panel");

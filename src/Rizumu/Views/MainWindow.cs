@@ -10,6 +10,8 @@ public class MainWindow
     private readonly Stack _appPages;
     private readonly MainViewModel _viewModel;
 
+    private readonly StackSidebar _sideBar;
+
     // private readonly Label _lblText;
 
     public MainWindow(Application app, MainViewModel viewModel)
@@ -19,7 +21,7 @@ public class MainWindow
         _window = ApplicationWindow.New();
         _window.SetApplication(app);
         _window.SetTitle("Rizumu");
-        _window.SetDefaultSize(400, 250);
+        _window.SetDefaultSize(400, 400);
 
         var mainLayout = Box.New(Orientation.Horizontal, 0);
         // rootBox.SetMarginTop(30);
@@ -45,23 +47,35 @@ public class MainWindow
         sideBarTitle.AddCssClass("sidebar");
         sideBarTitle.AddCssClass("unified-sidebar-title");
 
-        var sideBar = StackSidebar.New();
-        sideBar.SetStack(_appPages);
-        sideBar.SetVexpand(true);
+        _sideBar = StackSidebar.New();
+        _sideBar.SetStack(_appPages);
+        _sideBar.SetVexpand(true);
         // sideBar.AddCssClass("unified-sidebar");
         // sideBar.SetHexpand(true);
 
-        sideBar.SetSizeRequest(225, -1);
+        _sideBar.SetSizeRequest(225, -1);
 
         var sideBarContainer = Box.New(Orientation.Vertical, 0);
         // sideBarContainer.AddCssClass("unified-sidebar");
         sideBarContainer.Append(sideBarTitle);
-        sideBarContainer.Append(sideBar);
+        sideBarContainer.Append(_sideBar);
 
-        mainLayout.Append(sideBarContainer);
+        var sidebarRevealer = Revealer.New();
+        sidebarRevealer.TransitionType = RevealerTransitionType.SlideLeft;
+        sidebarRevealer.TransitionDuration = 250;
+        sidebarRevealer.RevealChild = true;
+
+        sidebarRevealer.SetChild(sideBarContainer);
+
+        mainLayout.Append(sidebarRevealer);
         mainLayout.Append(_appPages);
 
         _window.SetChild(mainLayout);
+
+        playerPage.ToggleSidebarRequested += () =>
+        {
+            sidebarRevealer.RevealChild = !sidebarRevealer.RevealChild;
+        };
 
         //OnLoadPage
         _appPages.OnNotify += (sender, e) =>
@@ -77,6 +91,26 @@ public class MainWindow
                 if (currentWidget == settingsPage.Widget)
                 {
                     settingsPage.UpdateGui();
+                }
+            }
+        };
+
+        mainLayout.OnNotify += (sender, args) =>
+        {
+            if (args.Pspec.GetName() == "allocated-width")
+            {
+                int currentWidth = _window.GetAllocatedWidth();
+
+                // Если окно меньше 700px — прячем сайдбар, освобождая место для списка треков
+                if (currentWidth < 700)
+                {
+                    if (sideBarContainer.Visible)
+                        sideBarContainer.Visible = false;
+                }
+                else
+                {
+                    if (!sideBarContainer.Visible)
+                        sideBarContainer.Visible = true;
                 }
             }
         };

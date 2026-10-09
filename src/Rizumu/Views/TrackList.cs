@@ -20,9 +20,9 @@ class TrackListWidget
     {
         Widget = ScrolledWindow.New();
         Widget.SetPolicy(PolicyType.Never, PolicyType.Automatic);
-        // Widget.PropagateNaturalHeight = true;
+        Widget.PropagateNaturalHeight = false;
         // Widget.MaxContentHeight = 400;
-        Widget.HeightRequest = 400;
+        Widget.HeightRequest = 150;
         Widget.Hexpand = true;
         Widget.Halign = Align.Fill;
 

@@ -17,6 +17,8 @@ class PlayerPage : IUpdatablePage
     private readonly TrackListWidget _trackListWidget;
     private readonly PlayerPanelWidget _playerPanelWidget;
 
+    public event Action? ToggleSidebarRequested;
+
     public PlayerPage(PlayerViewModel viewModel)
     {
         _viewModel = viewModel;
@@ -30,10 +32,28 @@ class PlayerPage : IUpdatablePage
         Widget.Hexpand = true;
         Widget.Halign = Align.Fill;
 
-        var pageTitle = Label.New("Downloaded tracks");
-        pageTitle.MarginBottom = 20;
+        var pageTitleContainer = CenterBox.New();
+        // pageTitleContainer.Halign = Align.Center;
+        pageTitleContainer.MarginBottom = 20;
 
-        Widget.Append(pageTitle);
+        var toggleSidebarBtn = Button.NewWithLabel("☰");
+        // toggleSidebarBtn.GetStyleContext().AddClass("flat");
+        pageTitleContainer.SetStartWidget(toggleSidebarBtn);
+
+        toggleSidebarBtn.OnClicked += (s, e) =>
+        {
+            ToggleSidebarRequested?.Invoke();
+        };
+
+        var pageTitle = Label.New("Downloaded tracks");
+        pageTitle.Halign = Align.End;
+        // pageTitle.MarginStart = 15;
+        pageTitleContainer.SetCenterWidget(pageTitle);
+
+        var searchTrack = Button.NewWithLabel("🔍");
+        pageTitleContainer.SetEndWidget(searchTrack);
+
+        Widget.Append(pageTitleContainer);
 
         var currentTrack = _viewModel.PlaybackViewModel.GetCurrentTrack();
 
