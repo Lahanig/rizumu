@@ -9,6 +9,8 @@ public class PlayerViewModel
 
     private readonly MusicPath _musicPath;
 
+    public PlaybackViewModel PlaybackViewModel;
+
     public string MusicPathText => $"{_musicPath.Path}";
     public string CurrentTrackText =>
         $"Track file path: {_playlistService.GetCurrentTrack()?.FilePath}\n Track title: {_playlistService.GetCurrentTrack()?.Title}\n Track duration: {_playlistService.GetCurrentTrack()?.Duration:mm\\:ss}";
@@ -17,25 +19,15 @@ public class PlayerViewModel
 
     public event Action? OnStateChanged;
 
-    public PlayerViewModel(PlaylistService playlistService, MusicPath musicPath)
+    public PlayerViewModel(
+        PlaylistService playlistService,
+        MusicPath musicPath,
+        PlaybackViewModel playbackViewModel
+    )
     {
         _playlistService = playlistService;
         _musicPath = musicPath;
-    }
-
-    public Track? GetCurrentTrack()
-    {
-        return _playlistService.GetCurrentTrack();
-    }
-
-    public List<Track> GetCurrentPlaylist()
-    {
-        return _playlistService.GetCurrentPlaylist();
-    }
-
-    public bool GetIsPlaying()
-    {
-        return isPlaying;
+        PlaybackViewModel = playbackViewModel;
     }
 
     // public Widget GetCurrentTrackWidget()
@@ -50,45 +42,6 @@ public class PlayerViewModel
     //
     //     return trackRenderer.Root;
     // }
-
-    public void SelectTrack(Track track)
-    {
-        Console.WriteLine($"Selected track: {track.Title}");
-
-        _playlistService.SetCurrentTrack(track);
-
-        PlayCurrentTrack();
-    }
-
-    public void PlayCurrentTrack()
-    {
-        isPlaying = true;
-
-        Console.WriteLine($"Playing current track now: {GetCurrentTrack()?.Title}");
-
-        OnStateChanged?.Invoke();
-    }
-
-    public void PauseCurrentTrack()
-    {
-        isPlaying = false;
-
-        Console.WriteLine("Pause");
-
-        OnStateChanged?.Invoke();
-    }
-
-    public void TogglePlayCurrentTrack()
-    {
-        if (isPlaying == false)
-        {
-            PlayCurrentTrack();
-        }
-        else
-        {
-            PauseCurrentTrack();
-        }
-    }
 
     public void LoadPage()
     {

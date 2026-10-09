@@ -72,7 +72,7 @@ class PlayerPanelWidget
 
         _playBtn.OnClicked += (s, e) =>
         {
-            _viewModel.TogglePlayCurrentTrack();
+            _viewModel.PlaybackViewModel.TogglePlayCurrentTrack();
         };
 
         controlsBoxTop.Append(prevButton);
@@ -152,6 +152,30 @@ class PlayerPanelWidget
         //         }
         //     }
         // };
+
+        _viewModel.PlaybackViewModel.OnTrackSelected += (track) =>
+        {
+            GLib.Functions.IdleAdd(
+                0,
+                () =>
+                {
+                    UpdateSelectedTrack(track);
+                    return false;
+                }
+            );
+        };
+
+        _viewModel.PlaybackViewModel.OnPlayToggled += () =>
+        {
+            GLib.Functions.IdleAdd(
+                0,
+                () =>
+                {
+                    UpdateGui(_viewModel.PlaybackViewModel.GetIsPlaying());
+                    return false;
+                }
+            );
+        };
 
         uint intervalMs = 1000;
         GLib.Functions.TimeoutAdd(0, intervalMs, UpdatePlayerProgress);

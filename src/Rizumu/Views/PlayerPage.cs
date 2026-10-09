@@ -13,6 +13,7 @@ class PlayerPage : IUpdatablePage
 
     // private readonly Label _lblCurrentTrack;
     // private readonly Label _lblMusicPath;
+
     private readonly TrackListWidget _trackListWidget;
     private readonly PlayerPanelWidget _playerPanelWidget;
 
@@ -34,31 +35,7 @@ class PlayerPage : IUpdatablePage
 
         Widget.Append(pageTitle);
 
-        // var btnClick = Button.NewWithLabel("Increment");
-        // btnClick.SetHalign(Align.Center);
-        //
-        // Widget.Append(_lblText);
-        // Widget.Append(btnClick);
-        //
-        // Widget.Append(Label.New("This is player page"));
-        //
-        // _lblMusicPath = Label.New(_viewModel.MusicPathText);
-        //
-        // Widget.Append(_lblMusicPath);
-        //
-        // var currentTrackRenderer = new TrackRowRenderer();
-        // var currentTrack = _viewModel.GetCurrentTrack();
-        // if (currentTrack != null)
-        //     currentTrackRenderer.Bind(currentTrack);
-        //
-        // // currentTrackRenderer.Root.SetVexpand(false);
-        // Widget.Append(currentTrackRenderer.Root);
-        //
-        // _lblCurrentTrack = Label.New(_viewModel.CurrentTrackText);
-
-        // Widget.Append(_lblCurrentTrack);
-
-        var currentTrack = _viewModel.GetCurrentTrack();
+        var currentTrack = _viewModel.PlaybackViewModel.GetCurrentTrack();
 
         if (currentTrack == null)
             currentTrack = new Track();
@@ -72,11 +49,10 @@ class PlayerPage : IUpdatablePage
 
         _trackListWidget.TrackActivated += (track) =>
         {
-            _viewModel.SelectTrack(track);
-            _playerPanelWidget.UpdateSelectedTrack(track);
+            _viewModel.PlaybackViewModel.SelectTrack(track);
         };
 
-        _trackListWidget.UpdateTracks(_viewModel.GetCurrentPlaylist());
+        _trackListWidget.UpdateTracks(_viewModel.PlaybackViewModel.GetCurrentPlaylist());
         // _trackListWidget.Widget.MarginBottom = 20;
 
         Widget.Append(_trackListWidget.Widget);
@@ -90,6 +66,6 @@ class PlayerPage : IUpdatablePage
 
     public void UpdateGui()
     {
-        _playerPanelWidget.UpdateGui(_viewModel.GetIsPlaying());
+        _playerPanelWidget.UpdateGui(_viewModel.PlaybackViewModel.GetIsPlaying());
     }
 }

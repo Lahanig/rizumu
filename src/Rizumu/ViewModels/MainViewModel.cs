@@ -11,6 +11,8 @@ public class MainViewModel
     private readonly MusicPath _musicPath;
     private readonly AppModel _appModel;
 
+    public PlaybackViewModel PlaybackViewModel { get; }
+
     public PlayerViewModel Player { get; }
     public SettingsViewModel Settings { get; }
 
@@ -22,7 +24,9 @@ public class MainViewModel
         _playlistService = new PlaylistService(_musicPath);
         // _audioService = new RayLibAudioService();
 
-        Player = new PlayerViewModel(_playlistService, _musicPath);
+        PlaybackViewModel = new PlaybackViewModel(_playlistService);
+
+        Player = new PlayerViewModel(_playlistService, _musicPath, PlaybackViewModel);
         Settings = new SettingsViewModel(_appModel);
     }
 }
