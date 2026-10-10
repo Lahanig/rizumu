@@ -11,7 +11,7 @@ class PlayerPanelWidget
     private Adjustment _sliderAdjustment;
     private bool _isUserDragging = false;
 
-    private readonly PlayerViewModel _viewModel;
+    private readonly PlaybackViewModel _viewModel;
 
     private readonly SelectedTrackWidget _selectedTrackWidget;
 
@@ -24,7 +24,10 @@ class PlayerPanelWidget
 
     public CenterBox Widget { get; }
 
-    public PlayerPanelWidget(Track track, PlayerViewModel viewModel)
+    public event System.Action? PrevBtnClicked;
+    public event System.Action? NextBtnClicked;
+
+    public PlayerPanelWidget(Track track, PlaybackViewModel viewModel)
     {
         _viewModel = viewModel;
         _currentTrack = track;
@@ -71,9 +74,19 @@ class PlayerPanelWidget
         _playBtn = Button.NewWithLabel("▶");
         var nextButton = Button.NewWithLabel("⏭");
 
+        prevButton.OnClicked += (s, e) =>
+        {
+            PrevBtnClicked?.Invoke();
+        };
+
         _playBtn.OnClicked += (s, e) =>
         {
-            _viewModel.PlaybackViewModel.TogglePlayCurrentTrack();
+            _viewModel.TogglePlayCurrentTrack();
+        };
+
+        nextButton.OnClicked += (s, e) =>
+        {
+            NextBtnClicked?.Invoke();
         };
 
         controlsBoxTop.Append(prevButton);
@@ -154,7 +167,7 @@ class PlayerPanelWidget
         //     }
         // };
 
-        _viewModel.PlaybackViewModel.OnTrackSelected += (track) =>
+        _viewModel.OnTrackSelected += (track) =>
         {
             GLib.Functions.IdleAdd(
                 0,
@@ -166,13 +179,13 @@ class PlayerPanelWidget
             );
         };
 
-        _viewModel.PlaybackViewModel.OnPlayToggled += () =>
+        _viewModel.OnPlayToggled += () =>
         {
             GLib.Functions.IdleAdd(
                 0,
                 () =>
                 {
-                    UpdateGui(_viewModel.PlaybackViewModel.GetIsPlaying());
+                    UpdateGui(_viewModel.GetIsPlaying());
                     return false;
                 }
             );

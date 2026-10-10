@@ -15,6 +15,8 @@ public class PlaylistService
         _musicPath = musicPath;
     }
 
+    public int GetCurrentTrackIndex() => _currentTrackIndex;
+
     public void SetCurrentTrack(Track track)
     {
         _currentTrackIndex = _currentPlaylist.IndexOf(track);

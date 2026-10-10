@@ -30,18 +30,29 @@ public class PlayerViewModel
         PlaybackViewModel = playbackViewModel;
     }
 
-    // public Widget GetCurrentTrackWidget()
-    // {
-    //     var currentTrack = _playlistService.GetCurrentTrack();
-    //     var trackRenderer = new TrackRowRenderer();
-    //
-    //     if (currentTrack != null)
-    //     {
-    //         trackRenderer.Bind(currentTrack);
-    //     }
-    //
-    //     return trackRenderer.Root;
-    // }
+    public int GetCurrentTrackIndex() => _playlistService.GetCurrentTrackIndex();
+
+    public void NextTrack()
+    {
+        var nextTrack = _playlistService.MoveNext();
+
+        if (nextTrack != null)
+        {
+            PlaybackViewModel.SelectTrack(nextTrack);
+            OnStateChanged?.Invoke();
+        }
+    }
+
+    public void PrevTrack()
+    {
+        var prevTrack = _playlistService.MovePrevios();
+
+        if (prevTrack != null)
+        {
+            PlaybackViewModel.SelectTrack(prevTrack);
+            OnStateChanged?.Invoke();
+        }
+    }
 
     public void LoadPage()
     {

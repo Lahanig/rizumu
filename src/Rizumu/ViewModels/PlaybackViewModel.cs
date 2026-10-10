@@ -7,7 +7,7 @@ public class PlaybackViewModel
 {
     private readonly PlaylistService _playlistService;
 
-    private Track CurrentTrack;
+    private Track? CurrentTrack;
     private List<Track> CurrentPlaylist;
 
     private bool isPlaying = false;
@@ -24,6 +24,7 @@ public class PlaybackViewModel
         _playlistService = playlistService;
 
         CurrentTrack = _playlistService.GetCurrentTrack();
+
         CurrentPlaylist = _playlistService.GetCurrentPlaylist();
     }
 

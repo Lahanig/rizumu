@@ -94,6 +94,20 @@ class TrackListWidget
         }
     }
 
+    public void SelectRowByIndex(int index)
+    {
+        if (index < 0)
+            return;
+
+        var currentRow = _trackList.GetRowAtIndex(index);
+        if (currentRow != null && currentRow.GetIndex() == index)
+        {
+            _trackList.SelectRow(currentRow);
+
+            currentRow.GrabFocus();
+        }
+    }
+
     private void OnTrackSelected(Track track)
     {
         TrackActivated?.Invoke(track);
