@@ -7,38 +7,51 @@ public class PlaylistService
 {
     private readonly MusicPath _musicPath;
 
-    private Track CurrentTrack;
-    private readonly List<Track> CurrentPlaylist;
+    private int _currentTrackIndex = -1;
+    private List<Track> _currentPlaylist = [];
 
     public PlaylistService(MusicPath musicPath)
     {
         _musicPath = musicPath;
-
-        CurrentPlaylist = GeneratePlaylist(_musicPath.Path);
-
-        if (CurrentPlaylist.Count != 0)
-        {
-            CurrentTrack = CurrentPlaylist[0];
-        }
-        else
-        {
-            CurrentTrack = new Track();
-        }
     }
 
     public void SetCurrentTrack(Track track)
     {
-        CurrentTrack = track;
+        _currentTrackIndex = _currentPlaylist.IndexOf(track);
     }
 
-    public Track GetCurrentTrack()
-    {
-        return CurrentTrack;
-    }
+    public Track? GetCurrentTrack() =>
+        (_currentTrackIndex >= 0 && _currentTrackIndex < _currentPlaylist.Count)
+            ? _currentPlaylist[_currentTrackIndex]
+            : null;
 
     public List<Track> GetCurrentPlaylist()
     {
-        return CurrentPlaylist;
+        _currentPlaylist = GeneratePlaylist(_musicPath.Path);
+        return _currentPlaylist;
+    }
+
+    public Track? MoveNext()
+    {
+        if (_currentPlaylist.Count == 0)
+            return null;
+
+        _currentTrackIndex = (_currentTrackIndex + 1) % _currentPlaylist.Count;
+
+        return GetCurrentTrack();
+    }
+
+    public Track? MovePrevios()
+    {
+        if (_currentPlaylist.Count == 0)
+            return null;
+
+        _currentTrackIndex--;
+
+        if (_currentTrackIndex < 0)
+            _currentTrackIndex = _currentPlaylist.Count - 1;
+
+        return GetCurrentTrack();
     }
 
     private List<Track> GeneratePlaylist(string musicPath)
