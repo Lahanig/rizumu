@@ -62,6 +62,16 @@ class PlayerPage : IUpdatablePage
 
         _playerPanelWidget = new PlayerPanelWidget(currentTrack, _viewModel.PlaybackViewModel);
 
+        _playerPanelWidget.NextBtnClicked += () =>
+        {
+            _viewModel.NextTrack();
+        };
+
+        _playerPanelWidget.PrevBtnClicked += () =>
+        {
+            _viewModel.PrevTrack();
+        };
+
         _trackListWidget = new TrackListWidget();
 
         _trackListWidget.Widget.SetVexpand(true);
@@ -79,16 +89,6 @@ class PlayerPage : IUpdatablePage
 
         Widget.Append(_playerPanelWidget.Widget);
 
-        _playerPanelWidget.NextBtnClicked += () =>
-        {
-            _viewModel.NextTrack();
-        };
-
-        _playerPanelWidget.PrevBtnClicked += () =>
-        {
-            _viewModel.PrevTrack();
-        };
-
         // btnClick.OnClicked += (s, e) => _viewModel.IncrementCounter();
 
         _viewModel.OnStateChanged += UpdateGui;
@@ -96,8 +96,16 @@ class PlayerPage : IUpdatablePage
 
     public void UpdateGui()
     {
-        _playerPanelWidget.UpdateGui(_viewModel.PlaybackViewModel.GetIsPlaying());
+        GLib.Functions.IdleAdd(
+            0,
+            () =>
+            {
+                _playerPanelWidget.UpdateGui(_viewModel.PlaybackViewModel.GetIsPlaying());
 
-        _trackListWidget.SelectRowByIndex(_viewModel.GetCurrentTrackIndex());
+                _trackListWidget.SelectRowByIndex(_viewModel.GetCurrentTrackIndex());
+
+                return false;
+            }
+        );
     }
 }

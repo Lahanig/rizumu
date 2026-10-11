@@ -26,7 +26,7 @@ public class MainViewModel
 
         PlaybackViewModel = new PlaybackViewModel(_playlistService);
 
-        Player = new PlayerViewModel(_playlistService, _musicPath, PlaybackViewModel);
+        Player = new PlayerViewModel(PlaybackViewModel, _playlistService);
         Settings = new SettingsViewModel(_appModel);
     }
 }
