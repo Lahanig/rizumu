@@ -59,7 +59,7 @@ class SelectedTrackWidget
 
         _trackTitle = Label.New(_currentTrack.Title);
         _trackTitle.Halign = Align.Start;
-        _trackTitle.MaxWidthChars = 46;
+        _trackTitle.MaxWidthChars = 24;
         // _trackTitle.Xalign = 0.0f;
         // _trackTitle.MarginStart = -10;
         _trackTitle.MarginEnd = 50;

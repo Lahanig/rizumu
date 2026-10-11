@@ -7,8 +7,8 @@ public class PlaybackViewModel
 {
     private readonly PlaylistService _playlistService;
 
-    private Track? CurrentTrack;
-    private List<Track> CurrentPlaylist;
+    private Track? _currentTrack;
+    private List<Track> _currentPlaylist;
 
     private bool isPlaying = false;
 
@@ -23,9 +23,9 @@ public class PlaybackViewModel
     {
         _playlistService = playlistService;
 
-        CurrentTrack = _playlistService.GetCurrentTrack();
+        _currentTrack = _playlistService.GetCurrentTrack();
 
-        CurrentPlaylist = _playlistService.GetCurrentPlaylist();
+        _currentPlaylist = _playlistService.GetCurrentPlaylist();
     }
 
     public double GetCurrentProgress()
@@ -35,14 +35,14 @@ public class PlaybackViewModel
 
     public Track? GetCurrentTrack()
     {
-        CurrentTrack = _playlistService.GetCurrentTrack();
-        return CurrentTrack;
+        _currentTrack = _playlistService.GetCurrentTrack();
+        return _currentTrack;
     }
 
     public List<Track> GetCurrentPlaylist()
     {
-        CurrentPlaylist = _playlistService.GetCurrentPlaylist();
-        return CurrentPlaylist;
+        _currentPlaylist = _playlistService.GetCurrentPlaylist();
+        return _currentPlaylist;
     }
 
     public bool GetIsPlaying()
