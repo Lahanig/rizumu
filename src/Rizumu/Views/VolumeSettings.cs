@@ -54,7 +54,7 @@ class VolumeSettingsWidget
         imageWrapper.Append(coverImage);
         vertBox.Append(imageWrapper);
 
-        _sliderAdjustment = Adjustment.New(0.0, 0.0, 100.0, 1.0, 1.0, 0.0);
+        _sliderAdjustment = Adjustment.New(0.0f, 0.0f, 100.0f, 1.0f, 1.0f, 0.0f);
 
         _trackSlider = Scale.New(Orientation.Horizontal, _sliderAdjustment);
         _trackSlider.DrawValue = false;

@@ -5,7 +5,7 @@ namespace Rizumu.ViewModels;
 
 public class MainViewModel
 {
-    // private readonly RaylibAudioService _audioService;
+    private readonly RaylibAudioService _audioService;
     private readonly PlaylistService _playlistService;
 
     private readonly MusicPath _musicPath;
@@ -22,11 +22,13 @@ public class MainViewModel
         _musicPath = new MusicPath();
 
         _playlistService = new PlaylistService(_musicPath);
-        // _audioService = new RayLibAudioService();
+        _audioService = new RaylibAudioService();
 
-        PlaybackViewModel = new PlaybackViewModel(_playlistService);
+        PlaybackViewModel = new PlaybackViewModel(_audioService, _playlistService);
 
         Player = new PlayerViewModel(PlaybackViewModel, _playlistService);
         Settings = new SettingsViewModel(_appModel);
     }
+
+    public void DisposeAudioService() => _audioService.Dispose();
 }

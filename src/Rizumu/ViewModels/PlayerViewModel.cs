@@ -26,7 +26,7 @@ public class PlayerViewModel
 
         if (nextTrack != null)
         {
-            PlaybackViewModel.SelectTrack(nextTrack);
+            PlaybackViewModel.SelectTrackAndPlay(nextTrack);
             OnStateChanged?.Invoke();
         }
     }
@@ -37,7 +37,7 @@ public class PlayerViewModel
 
         if (prevTrack != null)
         {
-            PlaybackViewModel.SelectTrack(prevTrack);
+            PlaybackViewModel.SelectTrackAndPlay(prevTrack);
             OnStateChanged?.Invoke();
         }
     }

@@ -114,6 +114,12 @@ public class MainWindow
                 }
             }
         };
+
+        _window.OnCloseRequest += (s, e) =>
+        {
+            _viewModel.DisposeAudioService();
+            return false;
+        };
     }
 
     public void Present() => _window.Present();

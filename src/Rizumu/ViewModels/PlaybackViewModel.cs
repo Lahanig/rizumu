@@ -5,32 +5,42 @@ namespace Rizumu.ViewModels;
 
 public class PlaybackViewModel
 {
+    private readonly RaylibAudioService _audioService;
     private readonly PlaylistService _playlistService;
 
     private Track? _currentTrack;
     private List<Track> _currentPlaylist;
 
-    private bool isPlaying = false;
+    private bool? _isPlaying = null;
 
-    private double CurrentProgress = 0.0;
+    public float CurrentSeconds => _audioService.GetCurrentSeconds();
+    public float TotalSeconds => _audioService.GetTotalSeconds();
 
     // public event Action? OnStateChanged;
 
     public event Action? OnPlayToggled;
     public event Action<Track>? OnTrackSelected;
+    public event Action? OnTrackFinished;
 
-    public PlaybackViewModel(PlaylistService playlistService)
+    public PlaybackViewModel(RaylibAudioService audioService, PlaylistService playlistService)
     {
+        _audioService = audioService;
         _playlistService = playlistService;
 
         _currentTrack = _playlistService.GetCurrentTrack();
 
         _currentPlaylist = _playlistService.GetCurrentPlaylist();
+
+        _audioService.OnTrackFinished += () =>
+        {
+            _isPlaying = false;
+            OnTrackFinished?.Invoke();
+        };
     }
 
-    public double GetCurrentProgress()
+    public void Seek(float currentSeconds)
     {
-        return CurrentProgress;
+        _audioService.Seek(currentSeconds);
     }
 
     public Track? GetCurrentTrack()
@@ -47,7 +57,27 @@ public class PlaybackViewModel
 
     public bool GetIsPlaying()
     {
-        return isPlaying;
+        if (_isPlaying == null)
+        {
+            _isPlaying = false;
+            return (bool)_isPlaying;
+        }
+        else
+        {
+            return (bool)_isPlaying;
+        }
+    }
+
+    public void SelectTrackAndPlay(Track track)
+    {
+        Console.WriteLine($"Selected track: {track.Title}");
+
+        _playlistService.SetCurrentTrack(track);
+        _audioService.LoadAndPlay(track.FilePath);
+
+        OnTrackSelected?.Invoke(track);
+
+        PlayCurrentTrack();
     }
 
     public void SelectTrack(Track track)
@@ -56,14 +86,16 @@ public class PlaybackViewModel
 
         _playlistService.SetCurrentTrack(track);
 
-        OnTrackSelected?.Invoke(track);
+        _audioService.Load(track.FilePath);
 
-        PlayCurrentTrack();
+        OnTrackSelected?.Invoke(track);
     }
 
     public void PlayCurrentTrack()
     {
-        isPlaying = true;
+        _audioService.PlayMusicStream();
+
+        _isPlaying = true;
 
         Console.WriteLine($"Playing current track now: {GetCurrentTrack()?.Title}");
 
@@ -72,16 +104,28 @@ public class PlaybackViewModel
 
     public void PauseCurrentTrack()
     {
-        isPlaying = false;
+        _isPlaying = false;
+
+        _audioService.PauseMusicStream();
 
         Console.WriteLine("Pause");
 
         OnPlayToggled?.Invoke();
     }
 
+    public void PauseCurrentTrackMusicStream()
+    {
+        _audioService.PauseMusicStream();
+    }
+
+    public void PlayCurrentTrackMusicStream()
+    {
+        _audioService.PlayMusicStream();
+    }
+
     public void TogglePlayCurrentTrack()
     {
-        if (isPlaying == false)
+        if (GetIsPlaying() == false)
         {
             PlayCurrentTrack();
         }

@@ -10,6 +10,9 @@ class PlayerPanelWidget
     private Scale _trackSlider;
     private Adjustment _sliderAdjustment;
     private bool _isUserDragging = false;
+    private bool _isPlaying = false;
+
+    private float _currentSeconds = 0.0f;
 
     private readonly PlaybackViewModel _viewModel;
 
@@ -23,6 +26,8 @@ class PlayerPanelWidget
     private readonly Button _playBtn;
 
     public CenterBox Widget { get; }
+
+    private uint _progressIntervalId = 0;
 
     public event System.Action? PrevBtnClicked;
     public event System.Action? NextBtnClicked;
@@ -105,7 +110,7 @@ class PlayerPanelWidget
         _trackCurrentTimelabel.AddCssClass("time-label");
 
         controlsBoxDown.Append(_trackCurrentTimelabel);
-        _sliderAdjustment = Adjustment.New(0.0, 0.0, 180.0, 1.0, 1.0, 0.0);
+        _sliderAdjustment = Adjustment.New(0.0f, 0.0f, 180.0f, 1.0f, 1.0f, 0.0f);
 
         _trackSlider = Scale.New(Orientation.Horizontal, _sliderAdjustment);
         _trackSlider.DrawValue = false;
@@ -167,6 +172,28 @@ class PlayerPanelWidget
         //     }
         // };
 
+        var dragGesture = Gtk.GestureDrag.New();
+        _trackSlider.AddController(dragGesture);
+
+        dragGesture.OnDragUpdate += (s, e) =>
+        {
+            if (!_isUserDragging)
+            {
+                _isUserDragging = true;
+            }
+
+            // _viewModel.TogglePlayCurrentTrack();
+        };
+
+        dragGesture.OnDragEnd += (sender, args) =>
+        {
+            // _viewModel.PlayCurrentTrackMusicStream();
+
+            float targetSeconds = (float)_trackSlider.GetValue();
+
+            _viewModel.Seek(targetSeconds);
+        };
+
         _viewModel.OnTrackSelected += (track) =>
         {
             GLib.Functions.IdleAdd(
@@ -185,31 +212,82 @@ class PlayerPanelWidget
                 0,
                 () =>
                 {
-                    UpdateGui(_viewModel.GetIsPlaying());
+                    UpdateGui(_viewModel.GetIsPlaying(), _viewModel.CurrentSeconds);
+                    StartPlaying();
                     return false;
                 }
             );
         };
 
+        _viewModel.OnTrackFinished += () =>
+        {
+            GLib.Functions.IdleAdd(
+                0,
+                () =>
+                {
+                    UpdateGui(_viewModel.GetIsPlaying(), _viewModel.CurrentSeconds);
+                    _sliderAdjustment.Value = 0.0f;
+                    return false;
+                }
+            );
+        };
+
+        GLib.Functions.TimeoutAdd(
+            0,
+            100,
+            () =>
+            {
+                UpdateGui(_viewModel.GetIsPlaying(), _viewModel.CurrentSeconds);
+                return true;
+            }
+        );
+    }
+
+    private void StartPlaying()
+    {
         uint intervalMs = 1000;
-        GLib.Functions.TimeoutAdd(0, intervalMs, UpdatePlayerProgress);
+        _isPlaying = true;
+
+        if (_progressIntervalId != 0)
+        {
+            GLib.Functions.SourceRemove(_progressIntervalId);
+
+            _progressIntervalId = 0;
+        }
+
+        _progressIntervalId = GLib.Functions.TimeoutAdd(0, intervalMs, UpdatePlayerProgress);
+    }
+
+    private void StopPlaying()
+    {
+        _isPlaying = false;
+        if (_progressIntervalId == 0)
+            return;
+
+        GLib.Functions.SourceRemove(_progressIntervalId);
+
+        _progressIntervalId = 0;
     }
 
     private bool UpdatePlayerProgress()
     {
-        if (!_isUserDragging)
+        if (_isUserDragging == false)
         {
-            double currentSeconds = _sliderAdjustment.GetValue() + 1;
+            _currentSeconds = (float)_sliderAdjustment.Value + 1;
 
-            if (currentSeconds <= _sliderAdjustment.GetUpper())
+            if (
+                _viewModel.GetIsPlaying() == true
+                && _currentSeconds <= _sliderAdjustment.GetUpper()
+            )
             {
-                _sliderAdjustment.SetValue(currentSeconds);
+                _sliderAdjustment.SetValue(_currentSeconds);
             }
             else
             {
                 return false;
             }
         }
+
         return true;
     }
 
@@ -219,13 +297,15 @@ class PlayerPanelWidget
 
         _trackCurrentTimelabel.SetText("0:00");
         _trackTimeTotalLabel.SetText($"{track.Duration:mm\\:ss}");
-        _trackSlider.SetValue(0.0);
+        _trackSlider.SetValue(0.0f);
 
-        _sliderAdjustment.Upper = track.Duration.TotalSeconds;
-        _sliderAdjustment.Value = 0;
+        _sliderAdjustment.Upper = _viewModel.TotalSeconds;
+        _sliderAdjustment.Value = 0.0f;
+
+        StartPlaying();
     }
 
-    public void UpdateGui(bool isPlaying)
+    public void UpdateGui(bool isPlaying, float CurrentSeconds)
     {
         if (isPlaying == true)
         {
@@ -235,5 +315,17 @@ class PlayerPanelWidget
         {
             _playBtn.Label = "▶";
         }
+
+        _trackCurrentTimelabel.SetText(FormatTime(CurrentSeconds));
+    }
+
+    public string FormatTime(float seconds)
+    {
+        if (float.IsNaN(seconds) || seconds < 0)
+            return "00:00";
+
+        TimeSpan time = TimeSpan.FromSeconds(seconds);
+
+        return time.ToString(@"mm\:ss");
     }
 }

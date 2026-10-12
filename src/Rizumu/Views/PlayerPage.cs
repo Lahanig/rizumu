@@ -79,7 +79,7 @@ class PlayerPage : IUpdatablePage
 
         _trackListWidget.TrackActivated += (track) =>
         {
-            _viewModel.PlaybackViewModel.SelectTrack(track);
+            _viewModel.PlaybackViewModel.SelectTrackAndPlay(track);
         };
 
         _trackListWidget.UpdateTracks(_viewModel.PlaybackViewModel.GetCurrentPlaylist());
@@ -100,7 +100,10 @@ class PlayerPage : IUpdatablePage
             0,
             () =>
             {
-                _playerPanelWidget.UpdateGui(_viewModel.PlaybackViewModel.GetIsPlaying());
+                _playerPanelWidget.UpdateGui(
+                    _viewModel.PlaybackViewModel.GetIsPlaying(),
+                    _viewModel.PlaybackViewModel.CurrentSeconds
+                );
 
                 _trackListWidget.SelectRowByIndex(_viewModel.GetCurrentTrackIndex());
 
