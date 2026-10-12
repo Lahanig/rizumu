@@ -10,7 +10,8 @@ class PlayerPanelWidget
     private Scale _trackSlider;
     private Adjustment _sliderAdjustment;
     private bool _isUserDragging = false;
-    private bool _isPlaying = false;
+
+    // private bool _isPlaying;
 
     private float _currentSeconds = 0.0f;
 
@@ -36,6 +37,8 @@ class PlayerPanelWidget
     {
         _viewModel = viewModel;
         _currentTrack = track;
+
+        // _isPlaying = false;
 
         Widget = CenterBox.New();
         Widget.Hexpand = true;
@@ -246,7 +249,6 @@ class PlayerPanelWidget
     private void StartPlaying()
     {
         uint intervalMs = 1000;
-        _isPlaying = true;
 
         if (_progressIntervalId != 0)
         {
@@ -260,7 +262,6 @@ class PlayerPanelWidget
 
     private void StopPlaying()
     {
-        _isPlaying = false;
         if (_progressIntervalId == 0)
             return;
 
@@ -295,7 +296,7 @@ class PlayerPanelWidget
     {
         _selectedTrackWidget.UpdateSelectedTrack(track);
 
-        _trackCurrentTimelabel.SetText("0:00");
+        _trackCurrentTimelabel.SetText("00:00");
         _trackTimeTotalLabel.SetText($"{track.Duration:mm\\:ss}");
         _trackSlider.SetValue(0.0f);
 

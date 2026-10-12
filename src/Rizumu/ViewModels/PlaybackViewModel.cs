@@ -93,7 +93,8 @@ public class PlaybackViewModel
 
     public void PlayCurrentTrack()
     {
-        _audioService.PlayMusicStream();
+        if (_isPlaying == false)
+            _audioService.PlayMusicStream();
 
         _isPlaying = true;
 

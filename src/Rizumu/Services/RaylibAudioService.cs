@@ -6,7 +6,7 @@ public class RaylibAudioService
 {
     private Music? _currentMusic;
     private float _volume = 0.1f;
-    private string _lastFilePath;
+    private string _lastFilePath = "Unknown";
     private bool _isPaused = false;
     private readonly CancellationTokenSource _cts = new();
     private readonly object _lock = new();
@@ -33,8 +33,8 @@ public class RaylibAudioService
 
                     Raylib.UpdateMusicStream(music);
 
-                    float currentTime = Raylib.GetMusicTimePlayed(music);
-                    float totalTime = Raylib.GetMusicTimeLength(music);
+                    float currentTime = GetCurrentSeconds();
+                    float totalTime = GetTotalSeconds();
 
                     // OnProgressChanged?.Invoke(currentTime, totalTime);
 
@@ -44,14 +44,16 @@ public class RaylibAudioService
                         // Stop();
                         Load(_lastFilePath);
 
-                        GLib.Functions.IdleAdd(
-                            0,
-                            () =>
-                            {
-                                OnTrackFinished?.Invoke();
-                                return false;
-                            }
-                        );
+                        OnTrackFinished?.Invoke();
+
+                        // GLib.Functions.IdleAdd(
+                        //     0,
+                        //     () =>
+                        //     {
+                        //         OnTrackFinished?.Invoke();
+                        //         return false;
+                        //     }
+                        // );
                     }
                     else
                     {
