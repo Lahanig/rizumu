@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using Gtk;
 
-namespace Rizumu.Services
+namespace Rizumu.Utility
 {
     public static class WindowsThemeService
     {

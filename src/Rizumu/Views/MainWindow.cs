@@ -25,7 +25,7 @@ public class MainWindow
 
         if (OperatingSystem.IsWindows())
         {
-            Rizumu.Services.WindowsThemeService.ApplyWindowsFixes();
+            Rizumu.Utility.WindowsThemeService.ApplyWindowsFixes();
             // Rizumu.Services.WindowsThemeService.ApplyDarkTitlebar(_window);
         }
 
