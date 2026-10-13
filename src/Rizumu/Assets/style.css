@@ -1,3 +1,5 @@
+
+
 @keyframes ripple {
   to {
     background-size: 1000% 1000%;
@@ -19,6 +21,63 @@
   }
 }
 
+headerbar {
+    background-color: #252836; /* Цвет вашей боковой панели или плеера */
+    border-bottom: 1px solid #33394a; /* Тонкая красивая разделительная линия */
+    padding: 6px;
+}
+
+/* Красим текст названия приложения в белый цвет */
+headerbar windowtitle label {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Красим кнопки свернуть/закрыть на заголовке, чтобы они не были белыми квадратами */
+headerbar windowcontrols button {
+    background-color: #252836;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%; /* Сделает кнопки круглыми и аккуратными */
+}
+
+headerbar windowcontrols button:hover {
+    background-color: #35394f; /* Подсветка кнопок при наведении */
+}
+
+headerbar windowcontrols button.close:hover {
+    background-color: #e81123; /* Классический красный цвет для кнопки закрытия */
+    color: white;
+}
+
+.titlebar,
+headerbar,
+windowcontrols {
+    background-color: #252836 !important; /* Цвет вашей панели плеера */
+    background-image: none !important;    /* Сбрасываем градиенты, если они есть */
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* 2. Фикс для самого верхнего контейнера окна Windows в GTK4 */
+window .titlebar,
+window headerbar {
+    background-color: #252836 !important;
+}
+
+/* 3. Фикс на случай, если GTK4 накладывает белый цвет на корневой фон декораций */
+decoration, 
+.decoration {
+    background-color: #252836 !important;
+    box-shadow: none !important;
+}
+
+/* 4. Закрашиваем название приложения (лейбл), если оно там выводится */
+.titlebar label,
+headerbar label {
+    color: #ffffff !important;
+}
+
 /***************
  * Base States *
  ***************/
@@ -28,7 +87,7 @@
 }
 
 #desktopwindow.background {
-  background-color: transparent;
+  background-color: #252836;
 }
 
 dnd {
@@ -2096,7 +2155,7 @@ row headerbar label.subtitle:backdrop {
 }
 
 headerbar .titlebar {
-  background-color: transparent;
+  background-color: (233, 233, 237, 0.04);
   box-shadow: none;
 }
 
@@ -2217,6 +2276,7 @@ headerbar.default-decoration windowcontrols > button {
   min-height: 16px;
   margin: 0 4px;
   padding: 0;
+  background-color: #252836;
   /* @if $window_button == 'mac' { */
   /* 	min-width: 16px; */
   /* 	min-height: 16px; */
@@ -2232,6 +2292,7 @@ headerbar.default-decoration windowcontrols > button {
 
 headerbar.default-decoration windowcontrols menubutton button {
   min-height: 20px;
+  background-color: #252836;
   min-width: 20px;
   margin: 0;
   padding: 4px;
@@ -2252,6 +2313,8 @@ headerbar.default-decoration windowcontrols menubutton button {
 
 .titlebar:not(headerbar) {
   box-shadow: none;
+
+  background-color: (233, 233, 237, 0.04);
 }
 
 window.devel headerbar {
@@ -5437,6 +5500,7 @@ windowcontrols > button:not(.suggested-action):not(.destructive-action) {
   padding: 9px 0;
   margin-left: 0px;
   margin-right: 0px;
+  background-color: #252836;
   /* min-height: 22px; */
   /* min-width: 22px; */
   /* padding: ($medium-size - 22px) / 2 0; */
@@ -5484,6 +5548,7 @@ windowcontrols > button.minimize:backdrop:not(.suggested-action):not(.destructiv
 
 windowcontrols > button.minimize:backdrop:hover:not(.suggested-action):not(.destructive-action), windowcontrols > button.maximize:backdrop:hover:not(.suggested-action):not(.destructive-action), windowcontrols > button.close:backdrop:hover:not(.suggested-action):not(.destructive-action) {
   color: #e9e9ed;
+  background-color: #252836;
 }
 
 windowcontrols > button.minimize:backdrop:hover:not(.suggested-action):not(.destructive-action) > image, windowcontrols > button.maximize:backdrop:hover:not(.suggested-action):not(.destructive-action) > image, windowcontrols > button.close:backdrop:hover:not(.suggested-action):not(.destructive-action) > image {
@@ -5493,21 +5558,25 @@ windowcontrols > button.minimize:backdrop:hover:not(.suggested-action):not(.dest
 /* $window-space: if($window_button == 'mac', $space-size * 1.5, $space-size); */
 windowcontrols {
   border-spacing: 6px;
+  background-color: #252836;
 }
 
 windowcontrols:not(.empty).start:dir(ltr), windowcontrols:not(.empty).end:dir(rtl) {
   margin-right: 6px;
   margin-left: 6px;
+  background-color: #252836;
 }
 
 windowcontrols:not(.empty).start:dir(rtl), windowcontrols:not(.empty).end:dir(ltr) {
   margin-left: 6px;
   margin-right: 6px;
+  background-color: #252836;
 }
 
 windowcontrols > button:not(.suggested-action):not(.destructive-action) > image {
   border-radius: 100%;
   padding: 0;
+  background-color: #252836;
 }
 
 
@@ -7424,6 +7493,7 @@ calendar-view {
 .sidebar-pane toolbarview > scrolledwindow .dim-label,
 .sidebar-pane navigation-view-page stack > scrolledwindow .dim-label, .sidebar-pane .dim-label, filechooser paned > box .dim-label, placessidebar > scrolledwindow .dim-label, agenda-view list.background .dim-label, .tweak-titlebar-left .dim-label, leaflet.unfolded > box > scrolledwindow .dim-label, leaflet.unfolded .contacts-contact-list > scrolledwindow .dim-label, .sidebar-pane row label.subtitle, row .sidebar-pane label.subtitle, filechooser paned > box row label.subtitle, row filechooser paned > box label.subtitle, placessidebar > scrolledwindow row label.subtitle, row placessidebar > scrolledwindow label.subtitle, agenda-view list.background row label.subtitle, row agenda-view list.background label.subtitle, .tweak-titlebar-left row label.subtitle, row .tweak-titlebar-left label.subtitle, leaflet.unfolded > box > scrolledwindow row label.subtitle, row leaflet.unfolded > box > scrolledwindow label.subtitle, leaflet.unfolded .contacts-contact-list > scrolledwindow row label.subtitle, row leaflet.unfolded .contacts-contact-list > scrolledwindow label.subtitle, .sidebar-pane row.property > box.header > box.title > .title, placessidebar > scrolledwindow row.property > box.header > box.title > .title, agenda-view list.background row.property > box.header > box.title > .title, .tweak-titlebar-left row.property > box.header > box.title > .title, leaflet.unfolded > box > scrolledwindow row.property > box.header > box.title > .title, leaflet.unfolded .contacts-contact-list > scrolledwindow row.property > box.header > box.title > .title, .sidebar-pane row.expander image.expander-row-arrow, row.expander .sidebar-pane image.expander-row-arrow, filechooser paned > box row.expander image.expander-row-arrow, row.expander filechooser paned > box image.expander-row-arrow, placessidebar > scrolledwindow row.expander image.expander-row-arrow, row.expander placessidebar > scrolledwindow image.expander-row-arrow, agenda-view list.background row.expander image.expander-row-arrow, row.expander agenda-view list.background image.expander-row-arrow, .tweak-titlebar-left row.expander image.expander-row-arrow, row.expander .tweak-titlebar-left image.expander-row-arrow, leaflet.unfolded > box > scrolledwindow row.expander image.expander-row-arrow, row.expander leaflet.unfolded > box > scrolledwindow image.expander-row-arrow, leaflet.unfolded .contacts-contact-list > scrolledwindow row.expander image.expander-row-arrow, row.expander leaflet.unfolded .contacts-contact-list > scrolledwindow image.expander-row-arrow {
   color: rgba(26, 27, 38, 0.38);
+  background-color: (233, 233, 237, 0.04);
 }
 
 .sidebar-pane .sidebar > scrolledwindow > scrollbar > range > trough > slider,

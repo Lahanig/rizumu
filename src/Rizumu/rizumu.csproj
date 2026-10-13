@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>WinExe</OutputType>
+    <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -41,7 +41,8 @@
     <EmbeddedResource Include="Assets/track-icon-2.png" />
     <EmbeddedResource Include="Assets/volume-icon.png" />
 
-    <EmbeddedResource Include="Assets/gtk4/gtk-dark.css" Condition="'$(RuntimeIdentifier)' == 'win-x64'" />
+    <EmbeddedResource Include="Assets/style.css" />
+    <EmbeddedResource Include="Assets/gtk4/gtk.css" />
   </ItemGroup>
 
    <Target Name="DeleteLocalRaylib" AfterTargets="Publish">

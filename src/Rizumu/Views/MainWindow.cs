@@ -18,15 +18,16 @@ public class MainWindow
     {
         _viewModel = viewModel;
 
-        if (OperatingSystem.IsWindows())
-        {
-            Rizumu.Services.WindowsThemeService.ApplyWindowsFixes();
-        }
-
         _window = ApplicationWindow.New();
         _window.SetApplication(app);
         _window.SetTitle("Rizumu");
         _window.SetDefaultSize(400, 400);
+
+        if (OperatingSystem.IsWindows())
+        {
+            Rizumu.Services.WindowsThemeService.ApplyWindowsFixes();
+            // Rizumu.Services.WindowsThemeService.ApplyDarkTitlebar(_window);
+        }
 
         var mainLayout = Box.New(Orientation.Horizontal, 0);
         // rootBox.SetMarginTop(30);
