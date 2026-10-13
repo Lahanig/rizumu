@@ -9,6 +9,7 @@ class TrackRowRenderer
     private readonly Box _rootBox;
     private readonly Label _titleLabel;
     private readonly Label _durationLabel;
+    private readonly Picture _coverImage;
 
     public Widget Root => _rootBox;
 
@@ -34,31 +35,25 @@ class TrackRowRenderer
         _durationLabel.SetHalign(Align.End);
         _durationLabel.SetHexpand(true);
 
-        var coverImage = Gtk.Picture.New();
+        _coverImage = Gtk.Picture.New();
 
-        coverImage.GetStyleContext().AddClass("track-cover");
+        _coverImage.GetStyleContext().AddClass("track-cover");
 
-        coverImage.SetSizeRequest(50, 50);
-        coverImage.SetHexpand(false);
-        coverImage.SetVexpand(false);
-        coverImage.SetHalign(Align.Center);
-        coverImage.SetValign(Align.Center);
+        _coverImage.SetSizeRequest(50, 50);
+        _coverImage.SetHexpand(false);
+        _coverImage.SetVexpand(false);
+        _coverImage.SetHalign(Align.Center);
+        _coverImage.SetValign(Align.Center);
 
-        coverImage.SetKeepAspectRatio(true);
+        _coverImage.SetContentFit(ContentFit.Cover);
 
-        byte[] coverBytes = AssetLoader.GetResizedBytes("Assets.track-icon-2.png", 50, 50);
-        if (coverBytes != null && coverBytes.Length > 0)
-        {
-            var gBytes = GLib.Bytes.New(coverBytes);
-            var texture = Gdk.Texture.NewFromBytes(gBytes);
-
-            coverImage.SetPaintable(texture);
-        }
+        _coverImage.SetKeepAspectRatio(true);
+        _coverImage.SetOverflow(Gtk.Overflow.Hidden);
 
         _titleLabel.Ellipsize = Pango.EllipsizeMode.End;
         _durationLabel.Ellipsize = Pango.EllipsizeMode.End;
 
-        _rootBox.Append(coverImage);
+        _rootBox.Append(_coverImage);
         _rootBox.Append(_titleLabel);
         _rootBox.Append(_durationLabel);
     }
@@ -69,6 +64,15 @@ class TrackRowRenderer
 
         _titleLabel.SetText(track.Title);
         _durationLabel.SetText($"{track.Duration:mm\\:ss}");
+
+        byte[] coverBytes = AssetLoader.GetTrackCoverBytes(track.FilePath, 128, 128);
+        if (coverBytes != null && coverBytes.Length > 0)
+        {
+            var gBytes = GLib.Bytes.New(coverBytes);
+            var texture = Gdk.Texture.NewFromBytes(gBytes);
+
+            _coverImage.SetPaintable(texture);
+        }
     }
 
     // private static byte[]? GetEmbeddedProductResource(string resourceName)

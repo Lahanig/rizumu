@@ -9,6 +9,7 @@ class SelectedTrackWidget
     private readonly Track _currentTrack;
     private readonly Label _trackTitle;
     private readonly Label _artistTitle;
+    private readonly Picture _coverImage;
 
     public Box Widget { get; }
 
@@ -26,29 +27,33 @@ class SelectedTrackWidget
 
         Widget.Visible = true;
 
-        var coverImage = Gtk.Picture.New();
+        _coverImage = Gtk.Picture.New();
 
-        coverImage.GetStyleContext().AddClass("track-cover");
+        _coverImage.GetStyleContext().AddClass("track-cover");
 
-        coverImage.SetSizeRequest(60, 60);
-        coverImage.SetHexpand(false);
-        coverImage.SetVexpand(false);
-        coverImage.SetHalign(Align.Center);
-        coverImage.SetValign(Align.Center);
-        coverImage.MarginEnd = 10;
+        _coverImage.SetSizeRequest(60, 60);
+        _coverImage.SetHexpand(false);
+        _coverImage.SetVexpand(false);
+        _coverImage.SetHalign(Align.Center);
+        _coverImage.SetValign(Align.Center);
+        _coverImage.MarginEnd = 10;
 
-        coverImage.SetKeepAspectRatio(true);
+        _coverImage.SetContentFit(ContentFit.Cover);
 
-        byte[] coverBytes = AssetLoader.GetResizedBytes("Assets.track-icon-2.png", 60, 60);
+        _coverImage.SetKeepAspectRatio(true);
+
+        _coverImage.SetOverflow(Gtk.Overflow.Hidden);
+
+        byte[] coverBytes = AssetLoader.GetTrackCoverBytes(track.FilePath, 60, 60);
         if (coverBytes != null && coverBytes.Length > 0)
         {
             var gBytes = GLib.Bytes.New(coverBytes);
             var texture = Gdk.Texture.NewFromBytes(gBytes);
 
-            coverImage.SetPaintable(texture);
+            _coverImage.SetPaintable(texture);
         }
 
-        Widget.Append(coverImage);
+        Widget.Append(_coverImage);
 
         var vertBox = Box.New(Orientation.Vertical, 0);
         vertBox.Valign = Align.Center;
@@ -84,5 +89,14 @@ class SelectedTrackWidget
     public void UpdateSelectedTrack(Track track)
     {
         _trackTitle.SetText(track.Title);
+
+        byte[] coverBytes = AssetLoader.GetTrackCoverBytes(track.FilePath, 60, 60);
+        if (coverBytes != null && coverBytes.Length > 0)
+        {
+            var gBytes = GLib.Bytes.New(coverBytes);
+            var texture = Gdk.Texture.NewFromBytes(gBytes);
+
+            _coverImage.SetPaintable(texture);
+        }
     }
 }

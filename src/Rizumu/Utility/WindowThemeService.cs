@@ -77,7 +77,7 @@ namespace Rizumu.Utility
 
                 // var cssProvider = Gtk.CssProvider.New();
 
-                var cssData = WindowsCssData.Value;
+                var cssData = WindowsFixCssData.Value;
                 cssProvider.LoadFromData(cssData, cssData.Length);
 
                 var display = Gdk.Display.GetDefault();
@@ -103,7 +103,7 @@ namespace Rizumu.Utility
     }
 }
 
-public static class WindowsCssData
+public static class WindowsFixCssData
 {
     public static string Value =
         @"
