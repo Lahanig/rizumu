@@ -7,18 +7,29 @@ internal class Program
 {
     static int Main(string[] args)
     {
-        var viewModel = new MainViewModel();
+        App.Run(args);
 
-        var app = Application.New("org.lahanig.rizumu", Gio.ApplicationFlags.FlagsNone);
+        return 0;
+    }
 
-        app.OnActivate += (sender, e) =>
+    public static class App
+    {
+        public static void Run(string[] args)
         {
-            var mainWindow = new MainWindow(app, viewModel);
+            Console.WriteLine("[App] Starting...");
 
-            var cssProvider = Gtk.CssProvider.New();
+            var viewModel = new MainViewModel();
 
-            var cssData =
-                @"
+            var app = Application.New("org.lahanig.rizumu", Gio.ApplicationFlags.FlagsNone);
+
+            app.OnActivate += (sender, e) =>
+            {
+                var mainWindow = new MainWindow(app, viewModel);
+
+                var cssProvider = Gtk.CssProvider.New();
+
+                var cssData =
+                    @"
                 .unified-sidebar-title {
                     border-right: 1px solid @borders;
 
@@ -102,17 +113,18 @@ internal class Program
                 }
             ";
 
-            cssProvider.LoadFromData(cssData, cssData.Length);
+                cssProvider.LoadFromData(cssData, cssData.Length);
 
-            Gtk.StyleContext.AddProviderForDisplay(
-                Gdk.Display.GetDefault()!,
-                cssProvider,
-                Gtk.Constants.STYLE_PROVIDER_PRIORITY_APPLICATION
-            );
+                Gtk.StyleContext.AddProviderForDisplay(
+                    Gdk.Display.GetDefault()!,
+                    cssProvider,
+                    Gtk.Constants.STYLE_PROVIDER_PRIORITY_APPLICATION
+                );
 
-            mainWindow.Present();
-        };
+                mainWindow.Present();
+            };
 
-        return app.Run(args);
+            app.Run(args);
+        }
     }
 }

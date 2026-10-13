@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
+    <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -30,7 +30,9 @@
     <!-- <TrimmerRootDescriptor Condition="'$(PublishAot)' == 'true' Or '$(Configuration)' == 'NativeAOT'" Include="./Roots.xml" /> -->
     <PackageReference Include="Raylib-cs" Version="8.1.0" />
     <PackageReference Include="SkiaSharp" Version="4.153.1" />
-    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.153.1" /> 
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.153.1" Condition="'$(RuntimeIdentifier)' == 'linux-x64' Or '$(RuntimeIdentifier)' == ''" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="4.153.1" Condition="'$(RuntimeIdentifier)' == 'win-x64'" />
+
     <!-- <DirectPInvoke Include="libSkiaSharp" />   -->
     <PackageReference Include="TagLibSharp" Version="2.3.0" />
     
@@ -38,6 +40,8 @@
     <EmbeddedResource Include="Assets/track-icon.jpg" />
     <EmbeddedResource Include="Assets/track-icon-2.png" />
     <EmbeddedResource Include="Assets/volume-icon.png" />
+
+    <EmbeddedResource Include="Assets/gtk4/gtk-dark.css" Condition="'$(RuntimeIdentifier)' == 'win-x64'" />
   </ItemGroup>
 
    <Target Name="DeleteLocalRaylib" AfterTargets="Publish">

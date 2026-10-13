@@ -18,6 +18,11 @@ public class MainWindow
     {
         _viewModel = viewModel;
 
+        if (OperatingSystem.IsWindows())
+        {
+            Rizumu.Services.WindowsThemeService.ApplyWindowsFixes();
+        }
+
         _window = ApplicationWindow.New();
         _window.SetApplication(app);
         _window.SetTitle("Rizumu");
