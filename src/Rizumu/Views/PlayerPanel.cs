@@ -1,3 +1,4 @@
+using System.Drawing;
 using Gio;
 using Gtk;
 using Rizumu.Models;
@@ -65,10 +66,13 @@ class PlayerPanelWidget
 
         sizeLimiterLabel.GetStyleContext().AddClass("cl-background");
         sizeLimiterLabel.Ellipsize = Pango.EllipsizeMode.End;
+        if (OperatingSystem.IsWindows())
+            sizeLimiterLabel.Ellipsize = Pango.EllipsizeMode.None;
         sizeLimiterLabel.WidthChars = 30;
         sizeLimiterLabel.MaxWidthChars = 60;
         sizeLimiterLabel.Hexpand = true;
         sizeLimiterLabel.Halign = Gtk.Align.Fill;
+        // sizeLimiterLabel.Visible = false;
 
         // sizeLimiterLabel.SetText();
         centerControlsBox.Append(sizeLimiterLabel);
@@ -79,8 +83,14 @@ class PlayerPanelWidget
         // controlsBoxTop.Halign = Gtk.Align.Fill;
 
         var prevButton = Button.NewWithLabel("⏮");
+        prevButton.GetStyleContext().AddClass("rizumu-btn");
         _playBtn = Button.NewWithLabel("▶");
+        _playBtn.GetStyleContext().AddClass("rizumu-btn");
+        _playBtn.GetStyleContext().AddClass("player-panel-play");
+        _playBtn.Halign = Align.Center;
+        _playBtn.Valign = Align.Center;
         var nextButton = Button.NewWithLabel("⏭");
+        nextButton.GetStyleContext().AddClass("rizumu-btn");
 
         prevButton.OnClicked += (s, e) =>
         {
@@ -310,11 +320,13 @@ class PlayerPanelWidget
     {
         if (isPlaying == true)
         {
-            _playBtn.Label = "⏸";
+            _playBtn.Label = "⏹";
+            _playBtn.GetStyleContext().RemoveClass("player-panel-play");
         }
         else
         {
             _playBtn.Label = "▶";
+            _playBtn.GetStyleContext().AddClass("player-panel-play");
         }
 
         _trackCurrentTimelabel.SetText(FormatTime(CurrentSeconds));

@@ -83,6 +83,8 @@ class VolumeSettingsWidget
 
         sizeLimiterLabel.GetStyleContext().AddClass("cl-background");
         sizeLimiterLabel.Ellipsize = Pango.EllipsizeMode.End;
+        if (OperatingSystem.IsWindows())
+            sizeLimiterLabel.Ellipsize = Pango.EllipsizeMode.None;
         sizeLimiterLabel.WidthChars = 5;
         sizeLimiterLabel.MaxWidthChars = 10;
         sizeLimiterLabel.Hexpand = true;

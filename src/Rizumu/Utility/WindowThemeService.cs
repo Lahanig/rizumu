@@ -59,9 +59,11 @@ namespace Rizumu.Utility
                 var cssProvider = CssProvider.New();
                 var assembly = Assembly.GetExecutingAssembly();
 
-                // var relativePath = "Assets.style.css";
-                var relativePath = "Assets.gtk-4.gtk-dark.css";
+                var relativePath = "Assets.gtk.style.css";
+                // var relativePath = "Assets.gtk.gtk-dark.css";
                 string fullResourceName = $"{RootNamespace}.{relativePath}";
+
+                Console.WriteLine(fullResourceName);
 
                 using Stream? stream = assembly.GetManifestResourceStream(fullResourceName);
                 if (stream == null)

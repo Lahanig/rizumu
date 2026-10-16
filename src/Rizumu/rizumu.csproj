@@ -42,7 +42,7 @@
     <EmbeddedResource Include="Assets/volume-icon.png" />
 
     <EmbeddedResource Include="Assets/style.css" />
-    <EmbeddedResource Include="Assets/gtk-4/gtk-dark.css" />
+    <EmbeddedResource Include="Assets/gtk/style.css" />
   </ItemGroup>
 
    <Target Name="DeleteLocalRaylib" AfterTargets="Publish">

@@ -65,7 +65,7 @@ class TrackRowRenderer
         _titleLabel.SetText(track.Title);
         _durationLabel.SetText($"{track.Duration:mm\\:ss}");
 
-        byte[] coverBytes = AssetLoader.GetTrackCoverBytes(track.FilePath, 128, 128);
+        byte[] coverBytes = AssetLoader.GetTrackCoverBytes(track.FilePath, 60, 60);
         if (coverBytes != null && coverBytes.Length > 0)
         {
             var gBytes = GLib.Bytes.New(coverBytes);

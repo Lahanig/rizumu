@@ -31,33 +31,35 @@ internal class Program
             app.OnActivate += (sender, e) =>
             {
                 var mainWindow = new MainWindow(app, viewModel);
+                
+                if (OperatingSystem.IsWindows() == false) {
+                    var cssProvider = CssProvider.New();
+                    var assembly = Assembly.GetExecutingAssembly();
 
-                var cssProvider = CssProvider.New();
-                var assembly = Assembly.GetExecutingAssembly();
+                    var relativePath = "Assets.style.css";
+                    // var relativePath = "Assets.gtk-4.gtk-dark.css";
+                    string fullResourceName = $"{RootNamespace}.{relativePath}";
 
-                var relativePath = "Assets.style.css";
-                // var relativePath = "Assets.gtk4.gtk.css";
-                string fullResourceName = $"{RootNamespace}.{relativePath}";
+                    using Stream? stream = assembly.GetManifestResourceStream(fullResourceName);
+                    if (stream == null)
+                    {
+                        Console.WriteLine(
+                            "[Styles] Error: resource file Assets/style.css not found in build."
+                        );
+                        return;
+                    }
 
-                using Stream? stream = assembly.GetManifestResourceStream(fullResourceName);
-                if (stream == null)
-                {
-                    Console.WriteLine(
-                        "[Styles] Error: resource file Assets/style.css not found in build."
+                    using StreamReader reader = new StreamReader(stream);
+                    string cssContent = reader.ReadToEnd();
+
+                    cssProvider.LoadFromData(cssContent, cssContent.Length);
+
+                    Gtk.StyleContext.AddProviderForDisplay(
+                        Gdk.Display.GetDefault()!,
+                        cssProvider,
+                        Gtk.Constants.STYLE_PROVIDER_PRIORITY_APPLICATION
                     );
-                    return;
                 }
-
-                using StreamReader reader = new StreamReader(stream);
-                string cssContent = reader.ReadToEnd();
-
-                cssProvider.LoadFromData(cssContent, cssContent.Length);
-
-                Gtk.StyleContext.AddProviderForDisplay(
-                    Gdk.Display.GetDefault()!,
-                    cssProvider,
-                    Gtk.Constants.STYLE_PROVIDER_PRIORITY_APPLICATION
-                );
 
                 mainWindow.Present();
             };

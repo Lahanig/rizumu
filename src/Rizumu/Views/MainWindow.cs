@@ -23,7 +23,7 @@ public class MainWindow
         _window.SetTitle("Rizumu");
         _window.SetDefaultSize(400, 400);
 
-        if (OperatingSystem.IsWindows() == false)
+        if (OperatingSystem.IsWindows())
         {
             Rizumu.Utility.WindowsThemeService.ApplyWindowsFixes();
             // Rizumu.Services.WindowsThemeService.ApplyDarkTitlebar(_window);

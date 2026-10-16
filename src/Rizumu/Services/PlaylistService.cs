@@ -62,6 +62,8 @@ public class PlaylistService
 
         foreach (string trackFile in Directory.GetFiles(musicPath))
         {
+            if (!Path.GetExtension(trackFile).Equals(".mp3", StringComparison.OrdinalIgnoreCase)) continue;
+            
             Track newTrack = new Track();
             newTrack.FilePath = trackFile;
             newTrack.Title = Path.GetFileNameWithoutExtension(trackFile);

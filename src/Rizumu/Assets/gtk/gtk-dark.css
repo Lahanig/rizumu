@@ -1,2 +1,6 @@
 @import url('libadwaita.css');
 @import url('libadwaita-tweaks.css');
+
+:root {
+    --window-bg-color: #fafafb;
+}
