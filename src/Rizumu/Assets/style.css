@@ -1,81 +1,81 @@
 .unified-sidebar-title {
-                    border-right: 1px solid @borders;
+  border-right: 1px solid @borders;
 
-                    padding: 10px 60px;
-                }
+  padding: 10px 60px;
+}
 
-                .background {
-                    background-color: @window_bg_color;
-                }
+.background {
+  background-color: @window_bg_color;
+}
 
-                .sidebar {
-                   background-color: @widow_bg_color; 
-                }
+.sidebar {
+  background-color: @widow_bg_color;
+}
 
-                .track-cover {
-                    border-radius: 8px;
-                    padding: 0;
-                }
+.track-cover {
+  border-radius: 8px;
+  padding: 0;
+}
 
-                .track-list-wrapper {
-                    border-radius: 16px;
-        
-                    /* background-color: #1e1e1e; */
-        
-                    border: 1px solid rgba(255, 255, 255, 0.08); 
-                }
-                
-                .sidebar row { 
-                    padding: 8px 6px; 
-    
-                    border-radius: 6px; 
-    
-                    margin-top: 2px;
-                    margin-bottom: 2px;
-                }
+.track-list-wrapper {
+  border-radius: 16px;
 
-                .sidebar row label {
-                    margin-left: 8px;
-                }
+  /* background-color: #1e1e1e; */
 
-                .player-panel {
-                    border-top: 0px solid @borders;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
 
-                    padding-top: 20px; 
-                }
-    
-                scale slider {
-                    opacity: 1;
+.sidebar row {
+  padding: 8px 6px;
 
-                    min-width: 10px;
-                    min-height: 10px;
-                }
-                
-                scale trough { 
-                    border-radius: 4px;
-                    min-height: 4px;
-                    transition: min-height 0.15s ease; 
-                }
+  border-radius: 6px;
 
-                scale:hover trough {
-                    min-height: 4px; 
-                }
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
 
-                .time-label {
-                    font-size: 11px;
-                    color: rgba(255, 255, 255, 0.5); 
-                    font-family: monospace;
-                }
+.sidebar row label {
+  margin-left: 8px;
+}
 
-                .volume-image-wrapper {
-                    background-color: @window_bg_color;
+.player-panel {
+  border-top: 0px solid @borders;
 
-                    border-radius: 50%;
+  padding-top: 20px;
+}
 
-                    border: 1px solid @borders;
-                }
+scale slider {
+  opacity: 1;
 
-                .cl-background {
-                    background-color: @window_bg_color;
-                    opacity: 0;
-                }
+  min-width: 10px;
+  min-height: 10px;
+}
+
+scale trough {
+  border-radius: 4px;
+  min-height: 4px;
+  transition: min-height 0.15s ease;
+}
+
+scale:hover trough {
+  min-height: 4px;
+}
+
+.time-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: monospace;
+}
+
+.volume-image-wrapper {
+  background-color: @window_bg_color;
+
+  border-radius: 50%;
+
+  border: 1px solid @borders;
+}
+
+.cl-background {
+  background-color: @window_bg_color;
+  opacity: 0;
+}

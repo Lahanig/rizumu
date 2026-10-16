@@ -28,7 +28,6 @@ public static class AssetLoader
             if (originalBitmap == null)
                 return Array.Empty<byte>();
 
-            // 2. Настраиваем параметры нового квадратного размера
             var imageInfo = new SKImageInfo(
                 width,
                 height,
@@ -37,16 +36,11 @@ public static class AssetLoader
             );
             using var resizedBitmap = new SKBitmap(imageInfo);
 
-            // 3. Выполняем высококачественное масштабирование (Bicubic фильтрация)
-            // Картинка пропорционально ужмется прямо в пиксельный буфер
-
-            // High соответствует кубической фильтрации (Bicubic)
             originalBitmap.ScalePixels(
                 resizedBitmap,
                 new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear)
             );
 
-            // 4. Кодируем полученный квадрат обратно в массив байт PNG
             using var image = SKImage.FromBitmap(resizedBitmap);
             using var data = image.Encode(SKEncodedImageFormat.Png, 100);
 
@@ -61,7 +55,6 @@ public static class AssetLoader
 
     public static byte[] GetTrackCoverBytes(string audioFilePath, int width, int height)
     {
-        // 1. Проверяем, существует ли аудиофайл на диске
         if (File.Exists(audioFilePath))
         {
             try
@@ -96,17 +89,16 @@ public static class AssetLoader
                         using var image = SKImage.FromBitmap(resizedBitmap);
                         using var data = image.Encode(SKEncodedImageFormat.Png, 100);
 
-                        return data.ToArray(); // Возвращаем четкую сжатую обложку
+                        return data.ToArray();
                     }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"[AssetLoader] Ошибка чтения тегов TagLib#: {ex.Message}");
+                Console.WriteLine($"[AssetLoader] Error with reading tags TagLib#: {ex.Message}");
             }
         }
 
-        // 2. Если файла нет или в нем нет обложки — отдаем заглушку (сжимаем старым методом)
         return GetResizedBytes("Assets.track-icon-2.png", width, height);
     }
 }

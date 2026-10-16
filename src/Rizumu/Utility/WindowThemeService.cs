@@ -60,24 +60,25 @@ namespace Rizumu.Utility
                 var assembly = Assembly.GetExecutingAssembly();
 
                 // var relativePath = "Assets.style.css";
-                // // var relativePath = "Assets.gtk4.gtk.css";
-                // string fullResourceName = $"{RootNamespace}.{relativePath}";
-                //
-                // using Stream? stream = assembly.GetManifestResourceStream(fullResourceName);
-                // if (stream == null)
-                // {
-                //     Console.WriteLine(
-                //         "[WindowsFix] Error: resource file Assets/style.css not found in build."
-                //     );
-                //     return;
-                // }
-                //
-                // using StreamReader reader = new StreamReader(stream);
-                // string cssContent = reader.ReadToEnd();
+                var relativePath = "Assets.gtk-4.gtk-dark.css";
+                string fullResourceName = $"{RootNamespace}.{relativePath}";
+
+                using Stream? stream = assembly.GetManifestResourceStream(fullResourceName);
+                if (stream == null)
+                {
+                    Console.WriteLine(
+                        "[WindowsFix] Error: resource file Assets/style.css not found in build."
+                    );
+                    return;
+                }
+
+                using StreamReader reader = new StreamReader(stream);
+                string cssContent = reader.ReadToEnd();
 
                 // var cssProvider = Gtk.CssProvider.New();
 
-                var cssData = WindowsFixCssData.Value;
+                var cssData = cssContent;
+                // var cssData = WindowsFixCssData.Value;
                 cssProvider.LoadFromData(cssData, cssData.Length);
 
                 var display = Gdk.Display.GetDefault();
