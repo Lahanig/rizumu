@@ -37,9 +37,10 @@ class PlayerPage : IUpdatablePage
         pageTitleContainer.MarginBottom = 20;
         pageTitleContainer.GetStyleContext().AddClass("player-page-title");
 
-        var toggleSidebarBtn = Button.NewWithLabel("☰");
+        // var toggleSidebarBtn = Button.NewWithLabel("☰");
+        var toggleSidebarBtn = Button.NewFromIconName("open-menu-symbolic");
         toggleSidebarBtn.GetStyleContext().AddClass("rizumu-btn");
-        pageTitleContainer.SetStartWidget(toggleSidebarBtn);        
+        pageTitleContainer.SetStartWidget(toggleSidebarBtn);
 
         toggleSidebarBtn.OnClicked += (s, e) =>
         {
@@ -51,7 +52,8 @@ class PlayerPage : IUpdatablePage
         // pageTitle.MarginStart = 15;
         pageTitleContainer.SetCenterWidget(pageTitle);
 
-        var searchTrack = Button.NewWithLabel("🔍");
+        // var searchTrack = Button.NewWithLabel("🔍");
+        var searchTrack = Button.NewFromIconName("edit-find-symbolic");
         searchTrack.GetStyleContext().AddClass("rizumu-btn");
         pageTitleContainer.SetEndWidget(searchTrack);
 

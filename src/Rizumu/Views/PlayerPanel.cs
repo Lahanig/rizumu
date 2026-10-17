@@ -82,14 +82,18 @@ class PlayerPanelWidget
         controlsBoxTop.Hexpand = true;
         // controlsBoxTop.Halign = Gtk.Align.Fill;
 
-        var prevButton = Button.NewWithLabel("⏮");
+        // var prevButton = Button.NewWithLabel("⏮");
+        var prevButton = Button.NewFromIconName("media-skip-backward-symbolic");
         prevButton.GetStyleContext().AddClass("rizumu-btn");
-        _playBtn = Button.NewWithLabel("▶");
+        _playBtn = Button.NewFromIconName("media-playback-start");
+        // if (OperatingSystem.IsWindows())
+        //     _playBtn = Button.NewWithLabel("▶");
         _playBtn.GetStyleContext().AddClass("rizumu-btn");
         _playBtn.GetStyleContext().AddClass("player-panel-play");
         _playBtn.Halign = Align.Center;
         _playBtn.Valign = Align.Center;
-        var nextButton = Button.NewWithLabel("⏭");
+        var nextButton = Button.NewFromIconName("media-skip-forward-symbolic");
+        // var nextButton = Button.NewWithLabel("⏭");
         nextButton.GetStyleContext().AddClass("rizumu-btn");
 
         prevButton.OnClicked += (s, e) =>
@@ -320,13 +324,15 @@ class PlayerPanelWidget
     {
         if (isPlaying == true)
         {
-            _playBtn.Label = "⏹";
-            _playBtn.GetStyleContext().RemoveClass("player-panel-play");
+            // _playBtn.Label = "⏹";
+            _playBtn.IconName = "media-playback-pause-symbolic";
+            // _playBtn.GetStyleContext().RemoveClass("player-panel-play");
         }
         else
         {
-            _playBtn.Label = "▶";
-            _playBtn.GetStyleContext().AddClass("player-panel-play");
+            // _playBtn.Label = "▶";
+            _playBtn.IconName = "media-playback-start-symbolic";
+            // _playBtn.GetStyleContext().AddClass("player-panel-play");
         }
 
         _trackCurrentTimelabel.SetText(FormatTime(CurrentSeconds));

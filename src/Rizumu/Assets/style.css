@@ -1,3 +1,6 @@
+@import url('libadwaita.css');
+@import url('libadwaita-tweaks.css');
+
 .unified-sidebar-title {
   border-right: 1px solid @borders;
 
