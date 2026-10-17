@@ -8,6 +8,7 @@ class VolumeSettingsWidget
     private Scale _trackSlider;
     private Adjustment _sliderAdjustment;
     private bool _isUserDragging = false;
+    private Image? _volumeIcon;
 
     public Box Widget { get; }
 
@@ -30,28 +31,35 @@ class VolumeSettingsWidget
         imageWrapper.SetSizeRequest(30, 30);
         imageWrapper.GetStyleContext().AddClass("volume-icon-wrapper");
 
-        var coverImage = Gtk.Picture.New();
+        var volumeBtn = Button.NewFromIconName("audio-volume-low-symbolic");
+        volumeBtn.AddCssClass("flat");
 
-        coverImage.GetStyleContext().AddClass("track-cover");
+        _volumeIcon = (Image?)volumeBtn?.Child;
 
-        coverImage.SetSizeRequest(17, 14);
-        coverImage.SetHexpand(false);
-        coverImage.SetVexpand(false);
-        coverImage.SetHalign(Align.End);
-        coverImage.SetValign(Align.Center);
+        // var coverImage = Gtk.Picture.New();
+        //
+        // coverImage.GetStyleContext().AddClass("track-cover");
+        //
+        // coverImage.SetSizeRequest(17, 14);
+        // coverImage.SetHexpand(false);
+        // coverImage.SetVexpand(false);
+        // coverImage.SetHalign(Align.End);
+        // coverImage.SetValign(Align.Center);
+        //
+        // coverImage.SetKeepAspectRatio(true);
 
-        coverImage.SetKeepAspectRatio(true);
+        // byte[] coverBytes = AssetLoader.GetResizedBytes("Assets.volume-icon.png", 17, 14);
+        // if (coverBytes != null && coverBytes.Length > 0)
+        // {
+        //     var gBytes = GLib.Bytes.New(coverBytes);
+        //     var texture = Gdk.Texture.NewFromBytes(gBytes);
+        //
+        //     coverImage.SetPaintable(texture);
+        // }
+        //
+        if (volumeBtn != null)
+            imageWrapper.Append(volumeBtn);
 
-        byte[] coverBytes = AssetLoader.GetResizedBytes("Assets.volume-icon.png", 17, 14);
-        if (coverBytes != null && coverBytes.Length > 0)
-        {
-            var gBytes = GLib.Bytes.New(coverBytes);
-            var texture = Gdk.Texture.NewFromBytes(gBytes);
-
-            coverImage.SetPaintable(texture);
-        }
-
-        imageWrapper.Append(coverImage);
         vertBox.Append(imageWrapper);
 
         _sliderAdjustment = Adjustment.New(0.0f, 0.0f, 100.0f, 1.0f, 1.0f, 0.0f);
@@ -95,5 +103,25 @@ class VolumeSettingsWidget
         Widget.Append(vertBox);
 
         Widget.Append(sizeLimiterLabel);
+    }
+
+    public void UpdateGui(double currentVolume)
+    {
+        if (currentVolume <= 0)
+        {
+            _volumeIcon.IconName = "audio-volume-muted-symbolic";
+        }
+        else if (currentVolume < 33)
+        {
+            _volumeIcon.IconName = "audio-volume-low-symbolic";
+        }
+        else if (currentVolume < 66)
+        {
+            _volumeIcon.IconName = "audio-volume-medium-symbolic";
+        }
+        else
+        {
+            _volumeIcon.IconName = "audio-volume-high-symbolic";
+        }
     }
 }
