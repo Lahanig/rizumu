@@ -70,10 +70,8 @@ public class SettingsService
 
             AppSettings restoredConfig = JsonSerializer.Deserialize<AppSettings>(
                 jsonString,
-                _options
+                AppSettingsJsonContext.Default.AppSettings
             )!;
-
-            var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
 
             UpdateFrom(restoredConfig);
         }
@@ -87,7 +85,10 @@ public class SettingsService
 
     public void Save()
     {
-        string jsonString = JsonSerializer.Serialize(_appSettings, _options);
+        string jsonString = JsonSerializer.Serialize(
+            _appSettings,
+            AppSettingsJsonContext.Default.AppSettings
+        );
 
         if (!File.Exists(_configDirPath))
         {
@@ -99,3 +100,7 @@ public class SettingsService
         Console.WriteLine("[INFO] Config saved");
     }
 }
+
+[JsonSourceGenerationOptions(WriteIndented = true, PropertyNameCaseInsensitive = true)]
+[JsonSerializable(typeof(AppSettings))]
+internal partial class AppSettingsJsonContext : JsonSerializerContext { }

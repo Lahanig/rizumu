@@ -7,7 +7,8 @@ class VolumeSettingsWidget
 {
     private Scale _trackSlider;
     private Adjustment _sliderAdjustment;
-    private bool _isUserDragging = false;
+
+    // private bool _isUserDragging = false;
     private Image? _volumeIcon;
 
     public Box Widget { get; }
