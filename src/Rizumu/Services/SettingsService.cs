@@ -82,7 +82,7 @@ public class SettingsService
             Save();
         }
 
-        Console.WriteLine("[INFO] Config loaded");
+        // Console.WriteLine("[INFO] Config loaded");
     }
 
     public void Save()

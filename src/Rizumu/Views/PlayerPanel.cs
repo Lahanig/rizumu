@@ -19,6 +19,7 @@ class PlayerPanelWidget
     private readonly PlaybackViewModel _viewModel;
 
     private readonly SelectedTrackWidget _selectedTrackWidget;
+    private readonly VolumeSettingsWidget _volumeSettingsWidget;
 
     private readonly Track _currentTrack;
 
@@ -163,10 +164,10 @@ class PlayerPanelWidget
 
         Widget.SetCenterWidget(centerControlsBox);
 
-        var VolumeSettings = new VolumeSettingsWidget().Widget;
-        VolumeSettings.Halign = Align.End;
+        _volumeSettingsWidget = new VolumeSettingsWidget();
+        _volumeSettingsWidget.Widget.Halign = Align.End;
 
-        Widget.SetEndWidget(VolumeSettings);
+        Widget.SetEndWidget(_volumeSettingsWidget.Widget);
 
         // Widget.OnNotify += (sender, args) =>
         // {
@@ -188,6 +189,11 @@ class PlayerPanelWidget
         //         }
         //     }
         // };
+
+        _volumeSettingsWidget.OnVolumeUpdated += (newVolume) =>
+        {
+            _viewModel.SetVolume(newVolume);
+        };
 
         var dragGesture = Gtk.GestureDrag.New();
         _trackSlider.AddController(dragGesture);
@@ -229,7 +235,11 @@ class PlayerPanelWidget
                 0,
                 () =>
                 {
-                    UpdateGui(_viewModel.GetIsPlaying(), _viewModel.CurrentSeconds);
+                    UpdateGui(
+                        _viewModel.GetIsPlaying(),
+                        _viewModel.CurrentSeconds,
+                        _viewModel.CurrentVolume
+                    );
                     StartPlaying();
                     return false;
                 }
@@ -242,7 +252,11 @@ class PlayerPanelWidget
                 0,
                 () =>
                 {
-                    UpdateGui(_viewModel.GetIsPlaying(), _viewModel.CurrentSeconds);
+                    UpdateGui(
+                        _viewModel.GetIsPlaying(),
+                        _viewModel.CurrentSeconds,
+                        _viewModel.CurrentVolume
+                    );
                     _sliderAdjustment.Value = 0.0f;
                     return false;
                 }
@@ -254,7 +268,11 @@ class PlayerPanelWidget
             100,
             () =>
             {
-                UpdateGui(_viewModel.GetIsPlaying(), _viewModel.CurrentSeconds);
+                UpdateGui(
+                    _viewModel.GetIsPlaying(),
+                    _viewModel.CurrentSeconds,
+                    _viewModel.CurrentVolume
+                );
                 return true;
             }
         );
@@ -320,7 +338,7 @@ class PlayerPanelWidget
         StartPlaying();
     }
 
-    public void UpdateGui(bool isPlaying, float CurrentSeconds)
+    public void UpdateGui(bool isPlaying, float CurrentSeconds, float CurrentVolume)
     {
         if (isPlaying == true)
         {
@@ -336,6 +354,9 @@ class PlayerPanelWidget
         }
 
         _trackCurrentTimelabel.SetText(FormatTime(CurrentSeconds));
+
+        _volumeSettingsWidget.UpdateGui(CurrentVolume);
+        _volumeSettingsWidget.UpdateSlider(CurrentVolume);
     }
 
     public string FormatTime(float seconds)

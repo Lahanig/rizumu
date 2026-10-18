@@ -13,9 +13,10 @@ public class MainViewModel
     private readonly AppSettings _appSettings;
 
     public PlaybackViewModel PlaybackViewModel { get; }
+    public SettingsViewModel SettingsViewModel { get; }
 
     public PlayerViewModel Player { get; }
-    public SettingsViewModel Settings { get; }
+    public SettingsPageViewModel Settings { get; }
 
     public MainViewModel()
     {
@@ -24,12 +25,18 @@ public class MainViewModel
 
         _settingsService = new SettingsService(_appSettings);
         _playlistService = new PlaylistService(_settingsService.GetAllSettings().MusicPath);
-        _audioService = new RaylibAudioService();
+        _audioService = new RaylibAudioService(_settingsService.GetAllSettings().CurrentVolume);
 
-        PlaybackViewModel = new PlaybackViewModel(_audioService, _playlistService);
+        SettingsViewModel = new SettingsViewModel(_settingsService);
+
+        PlaybackViewModel = new PlaybackViewModel(
+            _audioService,
+            _playlistService,
+            _settingsService
+        );
 
         Player = new PlayerViewModel(PlaybackViewModel, _playlistService);
-        Settings = new SettingsViewModel(_appModel);
+        Settings = new SettingsPageViewModel(_appModel);
     }
 
     public void DisposeAudioService() => _audioService.Dispose();

@@ -69,7 +69,10 @@ public class MainWindow
         var sidebarRevealer = Revealer.New();
         sidebarRevealer.TransitionType = RevealerTransitionType.SlideLeft;
         sidebarRevealer.TransitionDuration = 250;
-        sidebarRevealer.RevealChild = true;
+
+        sidebarRevealer.RevealChild = _viewModel
+            .SettingsViewModel.GetAllSettings()
+            .ShowSidebarOnStartup;
 
         sidebarRevealer.SetChild(sideBarContainer);
 

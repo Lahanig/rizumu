@@ -14,9 +14,11 @@ public class RaylibAudioService
     // public event Action<float, float>? OnProgressChanged;
     public event Action? OnTrackFinished;
 
-    public RaylibAudioService()
+    public RaylibAudioService(int currentVolume)
     {
         Raylib.InitAudioDevice();
+
+        _volume = currentVolume / 100f;
 
         Task.Run(AudioLoop, _cts.Token);
     }

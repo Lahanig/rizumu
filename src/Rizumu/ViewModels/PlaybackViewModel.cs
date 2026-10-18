@@ -7,6 +7,7 @@ public class PlaybackViewModel
 {
     private readonly RaylibAudioService _audioService;
     private readonly PlaylistService _playlistService;
+    private readonly SettingsService _settingsService;
 
     private Track? _currentTrack;
     private List<Track> _currentPlaylist;
@@ -15,6 +16,7 @@ public class PlaybackViewModel
 
     public float CurrentSeconds => _audioService.GetCurrentSeconds();
     public float TotalSeconds => _audioService.GetTotalSeconds();
+    public float CurrentVolume => _settingsService.GetAllSettings().CurrentVolume;
 
     // public event Action? OnStateChanged;
 
@@ -22,10 +24,15 @@ public class PlaybackViewModel
     public event Action<Track>? OnTrackSelected;
     public event Action? OnTrackFinished;
 
-    public PlaybackViewModel(RaylibAudioService audioService, PlaylistService playlistService)
+    public PlaybackViewModel(
+        RaylibAudioService audioService,
+        PlaylistService playlistService,
+        SettingsService settingsService
+    )
     {
         _audioService = audioService;
         _playlistService = playlistService;
+        _settingsService = settingsService;
 
         _currentTrack = _playlistService.GetCurrentTrack();
 
@@ -134,5 +141,13 @@ public class PlaybackViewModel
         {
             PauseCurrentTrack();
         }
+    }
+
+    public void SetVolume(float newVolume)
+    {
+        _settingsService.GetAllSettings().CurrentVolume = (int)newVolume;
+        _settingsService.Save();
+
+        _audioService.SetVolume(newVolume / 100f);
     }
 }

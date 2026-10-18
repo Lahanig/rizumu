@@ -8,10 +8,10 @@ class SettingsPage : IUpdatablePage
 {
     public Box Widget { get; }
 
-    private readonly SettingsViewModel _viewModel;
+    private readonly SettingsPageViewModel _viewModel;
     private readonly Label _lblText;
 
-    public SettingsPage(SettingsViewModel viewModel)
+    public SettingsPage(SettingsPageViewModel viewModel)
     {
         _viewModel = viewModel;
 

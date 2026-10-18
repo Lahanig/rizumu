@@ -106,7 +106,8 @@ class PlayerPage : IUpdatablePage
             {
                 _playerPanelWidget.UpdateGui(
                     _viewModel.PlaybackViewModel.GetIsPlaying(),
-                    _viewModel.PlaybackViewModel.CurrentSeconds
+                    _viewModel.PlaybackViewModel.CurrentSeconds,
+                    _viewModel.PlaybackViewModel.CurrentVolume
                 );
 
                 _trackListWidget.SelectRowByIndex(_viewModel.GetCurrentTrackIndex());

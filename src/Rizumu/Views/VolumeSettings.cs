@@ -12,6 +12,8 @@ class VolumeSettingsWidget
 
     public Box Widget { get; }
 
+    public event Action<float>? OnVolumeUpdated;
+
     public VolumeSettingsWidget()
     {
         Widget = Box.New(Orientation.Vertical, 0);
@@ -77,12 +79,16 @@ class VolumeSettingsWidget
 
         _trackSlider.OnValueChanged += (s, args) =>
         {
-            if (_isUserDragging)
-            {
-                double targetSeconds = _trackSlider.GetValue();
+            // if (_isUserDragging)
+            // {
+            float volume = (float)_trackSlider.GetValue();
 
-                Console.WriteLine($"Перемотка на: {targetSeconds} сек.");
-            }
+            OnVolumeUpdated?.Invoke(volume);
+
+            UpdateGui(volume);
+
+            Console.WriteLine($"[INFO] Volume updated on {volume}");
+            // }
         };
 
         vertBox.Append(_trackSlider);
@@ -105,17 +111,22 @@ class VolumeSettingsWidget
         Widget.Append(sizeLimiterLabel);
     }
 
-    public void UpdateGui(double currentVolume)
+    public void UpdateSlider(float currentVolume)
     {
-        if (currentVolume <= 0)
+        _trackSlider.SetValue(currentVolume);
+    }
+
+    public void UpdateGui(float currentVolume)
+    {
+        if (currentVolume <= 0f)
         {
             _volumeIcon?.IconName = "audio-volume-muted-symbolic";
         }
-        else if (currentVolume < 33)
+        else if (currentVolume < 33f)
         {
             _volumeIcon?.IconName = "audio-volume-low-symbolic";
         }
-        else if (currentVolume < 66)
+        else if (currentVolume < 66f)
         {
             _volumeIcon?.IconName = "audio-volume-medium-symbolic";
         }

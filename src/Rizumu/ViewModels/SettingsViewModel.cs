@@ -1,28 +1,16 @@
 using Rizumu.Models;
+using Rizumu.Services;
 
 namespace Rizumu.ViewModels;
 
 public class SettingsViewModel
 {
-    private readonly AppModel _model;
+    private readonly SettingsService _settingsService;
 
-    public string LabelText => $"Counter count: {_model.Counter}";
-
-    public event Action? OnStateChanged;
-
-    public SettingsViewModel(AppModel model)
+    public SettingsViewModel(SettingsService settingsService)
     {
-        _model = model;
+        _settingsService = settingsService;
     }
 
-    public void IncrementCounter()
-    {
-        _model.Counter++;
-        OnStateChanged?.Invoke();
-    }
-
-    public void LoadPage()
-    {
-        OnStateChanged?.Invoke();
-    }
+    public AppSettings GetAllSettings() => _settingsService.GetAllSettings();
 }
