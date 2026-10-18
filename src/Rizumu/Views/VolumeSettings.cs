@@ -36,6 +36,7 @@ class VolumeSettingsWidget
 
         var volumeBtn = Button.NewFromIconName("audio-volume-low-symbolic");
         volumeBtn.AddCssClass("flat");
+        volumeBtn.AddCssClass("volume-btn");
 
         _volumeIcon = (Image?)volumeBtn?.Child;
 

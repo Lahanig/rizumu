@@ -377,6 +377,30 @@ scale:hover trough {
   border: 1px solid rgba(233, 233, 237, 0.12);
 }
 
+button.volume-btn {
+  color: #e9e9ed;
+
+  background-image: none;
+  
+  background-color: #1a1b26;
+}
+
+button.volume-btn:hover {
+  color: #e9e9ed;
+
+  background-image: none;
+  
+  background-color: #1a1b26;
+}
+
+button.volume-btn:active {
+  color: #e9e9ed;
+
+  background-image: none;
+  
+  background-color: #1a1b26;
+}
+
 .cl-background {
   background-color: transparent !important;
   opacity: 0 !important;
