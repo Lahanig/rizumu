@@ -5,12 +5,12 @@ namespace Rizumu.Services;
 
 public class PlaylistService
 {
-    private readonly MusicPath _musicPath;
+    private readonly String _musicPath;
 
     private int _currentTrackIndex = -1;
     private List<Track> _currentPlaylist = [];
 
-    public PlaylistService(MusicPath musicPath)
+    public PlaylistService(String musicPath)
     {
         _musicPath = musicPath;
     }
@@ -29,7 +29,7 @@ public class PlaylistService
 
     public List<Track> GetCurrentPlaylist()
     {
-        _currentPlaylist = GeneratePlaylist(_musicPath.Path);
+        _currentPlaylist = GeneratePlaylist(_musicPath);
         return _currentPlaylist;
     }
 
@@ -62,8 +62,9 @@ public class PlaylistService
 
         foreach (string trackFile in Directory.GetFiles(musicPath))
         {
-            if (!Path.GetExtension(trackFile).Equals(".mp3", StringComparison.OrdinalIgnoreCase)) continue;
-            
+            if (!Path.GetExtension(trackFile).Equals(".mp3", StringComparison.OrdinalIgnoreCase))
+                continue;
+
             Track newTrack = new Track();
             newTrack.FilePath = trackFile;
             newTrack.Title = Path.GetFileNameWithoutExtension(trackFile);

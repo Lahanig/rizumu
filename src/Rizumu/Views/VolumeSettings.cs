@@ -109,19 +109,19 @@ class VolumeSettingsWidget
     {
         if (currentVolume <= 0)
         {
-            _volumeIcon.IconName = "audio-volume-muted-symbolic";
+            _volumeIcon?.IconName = "audio-volume-muted-symbolic";
         }
         else if (currentVolume < 33)
         {
-            _volumeIcon.IconName = "audio-volume-low-symbolic";
+            _volumeIcon?.IconName = "audio-volume-low-symbolic";
         }
         else if (currentVolume < 66)
         {
-            _volumeIcon.IconName = "audio-volume-medium-symbolic";
+            _volumeIcon?.IconName = "audio-volume-medium-symbolic";
         }
         else
         {
-            _volumeIcon.IconName = "audio-volume-high-symbolic";
+            _volumeIcon?.IconName = "audio-volume-high-symbolic";
         }
     }
 }

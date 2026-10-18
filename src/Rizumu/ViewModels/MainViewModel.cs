@@ -7,9 +7,10 @@ public class MainViewModel
 {
     private readonly RaylibAudioService _audioService;
     private readonly PlaylistService _playlistService;
+    private readonly SettingsService _settingsService;
 
-    private readonly MusicPath _musicPath;
     private readonly AppModel _appModel;
+    private readonly AppSettings _appSettings;
 
     public PlaybackViewModel PlaybackViewModel { get; }
 
@@ -19,9 +20,10 @@ public class MainViewModel
     public MainViewModel()
     {
         _appModel = new AppModel();
-        _musicPath = new MusicPath();
+        _appSettings = new AppSettings();
 
-        _playlistService = new PlaylistService(_musicPath);
+        _settingsService = new SettingsService(_appSettings);
+        _playlistService = new PlaylistService(_settingsService.GetAllSettings().MusicPath);
         _audioService = new RaylibAudioService();
 
         PlaybackViewModel = new PlaybackViewModel(_audioService, _playlistService);
