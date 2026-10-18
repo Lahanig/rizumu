@@ -14,12 +14,12 @@ public class SettingsService
 
     private static readonly string _configFilePath = Path.Combine(_configDirPath, "settings.json");
 
-    private static readonly JsonSerializerOptions _options = new JsonSerializerOptions
-    {
-        WriteIndented = true,
-        PropertyNameCaseInsensitive = true,
-        AllowTrailingCommas = true,
-    };
+    // private static readonly JsonSerializerOptions _options = new JsonSerializerOptions
+    // {
+    //     WriteIndented = true,
+    //     PropertyNameCaseInsensitive = true,
+    //     AllowTrailingCommas = true,
+    // };
 
     private AppSettings _appSettings;
 
@@ -29,10 +29,10 @@ public class SettingsService
 
         Load();
 
-        Console.WriteLine(_configFilePath);
+        // Console.WriteLine(_configFilePath);
 
         // Console.WriteLine(GetAllSettings().CurrentVolume, GetAllSettings().MusicPath);
-        Console.WriteLine($"{_appSettings.CurrentVolume} {_appSettings.MusicPath}");
+        // Console.WriteLine($"{_appSettings.CurrentVolume} {_appSettings.MusicPath}");
     }
 
     public void UpdateFrom(AppSettings freshData)

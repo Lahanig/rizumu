@@ -2,8 +2,8 @@
 @import url('libadwaita-tweaks.css');
 
 :root {
-    --window-bg-color: #1a1b26!important;
-    --borders: rgba(233, 233, 237, 0.12);
+  --window-bg-color: #1a1b26 !important;
+  --borders: rgba(233, 233, 237, 0.12);
 }
 
 @define-color window_bg_color #1a1b26;
@@ -63,43 +63,49 @@
 
 /* Базовый стиль кнопки */
 button.rizumu-btn {
-    background-image: none; /* Убираем стандартный градиент GTK */
-    background-color: #252836; /* Синий цвет */
-    color: white;
-    border-radius: 8px;
-    padding: 8px 16px;
-    text-align: center;
-    border: 1px solid #252836;
-    line-height: 1em; 
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    transition: all 0.2s ease; /* Плавная анимация */
+  background-image: none;
+  /* Убираем стандартный градиент GTK */
+  background-color: #252836;
+  /* Синий цвет */
+  color: white;
+  border-radius: 8px;
+  padding: 8px 16px;
+  text-align: center;
+  border: 1px solid #252836;
+  line-height: 1em;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  /* Плавная анимация */
 
-    /* font-family: "monospace", "JetBrains Nerd Font", "Courier New"; */
-    font-size: 18px; /* Выравниваем размер */
-    font-weight: bold;
+  /* font-family: "monospace", "JetBrains Nerd Font", "Courier New"; */
+  font-size: 18px;
+  /* Выравниваем размер */
+  font-weight: bold;
 }
 
 /* При наведении мыши */
 button.rizumu-btn:hover {
-    background-color: #323449; /* Более светлый/яркий синий */
-    cursor: pointer;
+  background-color: #323449;
+  /* Более светлый/яркий синий */
+  cursor: pointer;
 }
 
 /* При нажатии */
 button.rizumu-btn:active {
-    background-color: #323449; /* Темно-синий */
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  background-color: #323449;
+  /* Темно-синий */
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 /* Стилизация текста внутри кнопки */
 button.rizumu-btn label {
-    font-weight: bold;
-    font-size: 14px;
+  font-weight: bold;
+  font-size: 14px;
 }
 
 button.player-panel-play {
-    line-height: 1m;
-    /* font-size: 20px; */
+  line-height: 1m;
+  /* font-size: 20px; */
 }
 
 /* button.rizumu-btn {
@@ -169,7 +175,7 @@ button.player-panel-play {
   margin-bottom: 2px;
 
   background-color: #252836;
-  
+
   transition: all 0.2s ease;
 }
 
@@ -210,36 +216,36 @@ scale.vertical {
   padding: 12px 16px;
 }
 
-scale > trough {
+scale>trough {
   transition: background-color 75ms cubic-bezier(0, 0, 0.2, 1);
   outline: none;
   background-color: rgba(233, 233, 237, 0.3);
 }
 
-scale > trough:disabled {
+scale>trough:disabled {
   background-color: rgba(233, 233, 237, 0.12);
 }
 
-scale > trough > highlight {
+scale>trough>highlight {
   transition: background-image 75ms cubic-bezier(0, 0, 0.2, 1);
   background-image: image(#27a1b9);
 }
 
-scale > trough > highlight:disabled {
+scale>trough>highlight:disabled {
   background-color: #1a1b26;
   background-image: image(rgba(233, 233, 237, 0.32));
 }
 
-scale > trough > fill {
+scale>trough>fill {
   transition: background-color 75ms cubic-bezier(0, 0, 0.2, 1);
   background-color: rgba(233, 233, 237, 0.3);
 }
 
-scale > trough > fill:disabled {
+scale>trough>fill:disabled {
   background-color: transparent;
 }
 
-scale > trough > slider {
+scale>trough>slider {
   min-height: 18px;
   min-width: 18px;
   margin: -8px;
@@ -250,15 +256,15 @@ scale > trough > slider {
   box-shadow: inset 0 0 0 2px #27a1b9;
 }
 
-scale > trough > slider:hover {
+scale>trough>slider:hover {
   box-shadow: inset 0 0 0 2px #27a1b9, 0 0 0 8px rgba(233, 233, 237, 0.12);
 }
 
-scale > trough > slider:active {
+scale>trough>slider:active {
   box-shadow: inset 0 0 0 4px #27a1b9, 0 0 0 8px rgba(233, 233, 237, 0.12);
 }
 
-scale > trough > slider:disabled {
+scale>trough>slider:disabled {
   box-shadow: inset 0 0 0 2px rgba(233, 233, 237, 0.32);
 }
 
@@ -274,12 +280,12 @@ scale.fine-tune.vertical {
   padding-right: 15px;
 }
 
-scale.fine-tune > trough > slider {
+scale.fine-tune>trough>slider {
   margin: -7px;
 }
 
-scale > marks,
-scale > value {
+scale>marks,
+scale>value {
   color: rgba(233, 233, 237, 0.7);
 }
 
@@ -288,7 +294,8 @@ scale indicator {
   color: transparent;
 }
 
-scale.marks-before:not(.marks-after) > trough > slider, scale.marks-after:not(.marks-before) > trough > slider {
+scale.marks-before:not(.marks-after)>trough>slider,
+scale.marks-after:not(.marks-before)>trough>slider {
   transform: rotate(45deg);
   border-bottom-right-radius: 0;
 }
@@ -312,7 +319,8 @@ scale.color.horizontal {
   padding: 0 0 12px 0;
 }
 
-scale.color.horizontal > trough > slider:dir(ltr), scale.color.horizontal > trough > slider:dir(rtl) {
+scale.color.horizontal>trough>slider:dir(ltr),
+scale.color.horizontal>trough>slider:dir(rtl) {
   margin-bottom: -13.5px;
   margin-top: 11.5px;
 }
@@ -330,7 +338,7 @@ scale.color.vertical:dir(rtl) {
   padding: 0 12px 0 0;
 }
 
-scale.color.vertical:dir(rtl) > trough > slider {
+scale.color.vertical:dir(rtl)>trough>slider {
   margin-right: -13.5px;
   margin-left: 11.5px;
 }
@@ -346,7 +354,7 @@ scale trough {
   border-radius: 4px;
   min-height: 4px;
   transition: min-height 0.15s ease;
-  background-color: #252836!important;
+  background-color: #252836 !important;
 }
 
 scale:hover trough {
@@ -362,15 +370,17 @@ scale:hover trough {
 .volume-image-wrapper {
   background-color: #1a1b26;
 
+  color: #e9e9ed;
+
   border-radius: 50%;
 
   border: 1px solid rgba(233, 233, 237, 0.12);
 }
 
 .cl-background {
-  background-color: transparent!important;
-  opacity: 0!important;
-  color: transparent!important;
+  background-color: transparent !important;
+  opacity: 0 !important;
+  color: transparent !important;
 
-  text-overflow: clip; 
+  text-overflow: clip;
 }
