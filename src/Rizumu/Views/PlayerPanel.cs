@@ -211,10 +211,10 @@ class PlayerPanelWidget
         var dragGesture = Gtk.GestureDrag.New();
         _trackSlider.AddController(dragGesture);
 
-        _trackSlider.OnValueChanged += (s, e) =>
+        _trackSlider.OnChangeValue += (s, e) =>
         {
             _seekDebouncer.Run(
-                50,
+                300,
                 () =>
                 {
                     float targetSeconds = (float)_trackSlider.GetValue();
@@ -222,6 +222,8 @@ class PlayerPanelWidget
                     _viewModel.Seek(targetSeconds);
                 }
             );
+
+            return false;
         };
 
         _viewModel.OnTrackSelected += (track) =>
