@@ -214,7 +214,7 @@ class PlayerPanelWidget
         _trackSlider.OnValueChanged += (s, e) =>
         {
             _seekDebouncer.Run(
-                250,
+                50,
                 () =>
                 {
                     float targetSeconds = (float)_trackSlider.GetValue();

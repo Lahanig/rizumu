@@ -42,7 +42,34 @@ public class PlaybackViewModel
         {
             _isPlaying = false;
             OnTrackFinished?.Invoke();
+
+            if (_settingsService.GetAllSettings().PlayNextTrackOnFinish)
+            {
+                NextTrack();
+            }
         };
+    }
+
+    public void NextTrack()
+    {
+        var nextTrack = _playlistService.MoveNext();
+
+        if (nextTrack != null)
+        {
+            SelectTrackAndPlay(nextTrack);
+            // OnStateChanged?.Invoke();
+        }
+    }
+
+    public void PrevTrack()
+    {
+        var prevTrack = _playlistService.MovePrevios();
+
+        if (prevTrack != null)
+        {
+            SelectTrackAndPlay(prevTrack);
+            // OnStateChanged?.Invoke();
+        }
     }
 
     public void Seek(float currentSeconds)

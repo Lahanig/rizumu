@@ -11,6 +11,9 @@ public class AppSettings
     [JsonPropertyName("show_sidebar_on_startup")]
     public bool ShowSidebarOnStartup { get; set; } = true;
 
+    [JsonPropertyName("play_next_track_on_finish")]
+    public bool PlayNextTrackOnFinish { get; set; } = false;
+
     // [JsonIgnore]
     [JsonPropertyName("volume")]
     public int CurrentVolume { get; set; } = 33;

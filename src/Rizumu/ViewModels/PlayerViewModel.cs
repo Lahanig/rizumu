@@ -22,24 +22,14 @@ public class PlayerViewModel
 
     public void NextTrack()
     {
-        var nextTrack = _playlistService.MoveNext();
-
-        if (nextTrack != null)
-        {
-            PlaybackViewModel.SelectTrackAndPlay(nextTrack);
-            OnStateChanged?.Invoke();
-        }
+        PlaybackViewModel.NextTrack();
+        OnStateChanged?.Invoke();
     }
 
     public void PrevTrack()
     {
-        var prevTrack = _playlistService.MovePrevios();
-
-        if (prevTrack != null)
-        {
-            PlaybackViewModel.SelectTrackAndPlay(prevTrack);
-            OnStateChanged?.Invoke();
-        }
+        PlaybackViewModel.PrevTrack();
+        OnStateChanged?.Invoke();
     }
 
     public void LoadPage()
