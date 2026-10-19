@@ -2,6 +2,7 @@ using System.Drawing;
 using Gio;
 using Gtk;
 using Rizumu.Models;
+using Rizumu.Utility;
 using Rizumu.ViewModels;
 
 namespace Rizumu.Views;
@@ -31,6 +32,9 @@ class PlayerPanelWidget
     public CenterBox Widget { get; }
 
     private uint _progressIntervalId = 0;
+
+    private readonly Debouncer _seekDebouncer = new();
+    private readonly Debouncer _volumeDebouncer = new();
 
     public event System.Action? PrevBtnClicked;
     public event System.Action? NextBtnClicked;
@@ -192,29 +196,32 @@ class PlayerPanelWidget
 
         _volumeSettingsWidget.OnVolumeUpdated += (newVolume) =>
         {
-            _viewModel.SetVolume(newVolume);
+            _volumeDebouncer.Run(
+                200,
+                () =>
+                {
+                    _viewModel.SetVolume(newVolume);
+
+                    _volumeSettingsWidget.UpdateGui(newVolume);
+                    _volumeSettingsWidget.UpdateSlider(newVolume);
+                }
+            );
         };
 
         var dragGesture = Gtk.GestureDrag.New();
         _trackSlider.AddController(dragGesture);
 
-        dragGesture.OnDragUpdate += (s, e) =>
+        _trackSlider.OnValueChanged += (s, e) =>
         {
-            if (!_isUserDragging)
-            {
-                _isUserDragging = true;
-            }
+            _seekDebouncer.Run(
+                250,
+                () =>
+                {
+                    float targetSeconds = (float)_trackSlider.GetValue();
 
-            // _viewModel.TogglePlayCurrentTrack();
-        };
-
-        dragGesture.OnDragEnd += (sender, args) =>
-        {
-            // _viewModel.PlayCurrentTrackMusicStream();
-
-            float targetSeconds = (float)_trackSlider.GetValue();
-
-            _viewModel.Seek(targetSeconds);
+                    _viewModel.Seek(targetSeconds);
+                }
+            );
         };
 
         _viewModel.OnTrackSelected += (track) =>
@@ -274,6 +281,16 @@ class PlayerPanelWidget
                     _viewModel.CurrentVolume
                 );
                 return true;
+            }
+        );
+
+        GLib.Functions.IdleAdd(
+            0,
+            () =>
+            {
+                _volumeSettingsWidget.UpdateGui(_viewModel.CurrentVolume);
+                _volumeSettingsWidget.UpdateSlider(_viewModel.CurrentVolume);
+                return false;
             }
         );
     }
@@ -355,8 +372,8 @@ class PlayerPanelWidget
 
         _trackCurrentTimelabel.SetText(FormatTime(CurrentSeconds));
 
-        _volumeSettingsWidget.UpdateGui(CurrentVolume);
-        _volumeSettingsWidget.UpdateSlider(CurrentVolume);
+        // _volumeSettingsWidget.UpdateGui(CurrentVolume);
+        // _volumeSettingsWidget.UpdateSlider(CurrentVolume);
     }
 
     public string FormatTime(float seconds)
