@@ -16,6 +16,8 @@ public class PlayerViewModel
     {
         _playlistService = playlistService;
         PlaybackViewModel = playbackViewModel;
+
+        PlaybackViewModel.OnTrackChanged += () => OnStateChanged?.Invoke();
     }
 
     public int GetCurrentTrackIndex() => _playlistService.GetCurrentTrackIndex();
@@ -23,13 +25,11 @@ public class PlayerViewModel
     public void NextTrack()
     {
         PlaybackViewModel.NextTrack();
-        OnStateChanged?.Invoke();
     }
 
     public void PrevTrack()
     {
         PlaybackViewModel.PrevTrack();
-        OnStateChanged?.Invoke();
     }
 
     public void LoadPage()

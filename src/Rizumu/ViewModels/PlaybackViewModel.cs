@@ -22,6 +22,7 @@ public class PlaybackViewModel
 
     public event Action? OnPlayToggled;
     public event Action<Track>? OnTrackSelected;
+    public event Action? OnTrackChanged;
     public event Action? OnTrackFinished;
 
     public PlaybackViewModel(
@@ -57,7 +58,7 @@ public class PlaybackViewModel
         if (nextTrack != null)
         {
             SelectTrackAndPlay(nextTrack);
-            // OnStateChanged?.Invoke();
+            OnTrackChanged?.Invoke();
         }
     }
 
@@ -68,7 +69,7 @@ public class PlaybackViewModel
         if (prevTrack != null)
         {
             SelectTrackAndPlay(prevTrack);
-            // OnStateChanged?.Invoke();
+            OnTrackChanged?.Invoke();
         }
     }
 
