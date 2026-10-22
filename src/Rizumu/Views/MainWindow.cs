@@ -45,7 +45,7 @@ public class MainWindow
         var playerPage = new PlayerPage(_viewModel.Player);
         var settingsPage = new SettingsPage(_viewModel.Settings);
 
-        _appPages.AddTitled(playerPage.Widget, "player_screen", "Player");
+        _appPages.AddTitled(playerPage.Widget, "player_screen", "Media library");
         _appPages.AddTitled(settingsPage.Widget, "settins_page", "Settings");
 
         var sideBarTitle = Label.New("Rizumu");

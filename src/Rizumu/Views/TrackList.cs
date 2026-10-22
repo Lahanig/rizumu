@@ -11,6 +11,7 @@ class TrackListWidget
     private readonly Gio.ListStore _trackStore;
 
     private readonly Dictionary<int, Track> _tracksIndexCache = new();
+    private string _currentSearchQuery = string.Empty;
 
     public ScrolledWindow Widget { get; }
 
@@ -43,6 +44,8 @@ class TrackListWidget
         listWrapper.Append(_trackList);
 
         Widget.SetChild(listWrapper);
+
+        _trackList.SetFilterFunc(FilterRow);
     }
 
     private Widget CreateTrackRowWidget(GObject.Object gobject)
@@ -106,6 +109,52 @@ class TrackListWidget
 
             currentRow.GrabFocus();
         }
+    }
+
+    private bool FilterRow(ListBoxRow row)
+    {
+        if (string.IsNullOrEmpty(_currentSearchQuery))
+            return true;
+
+        Label? targetLabel = FindFirstLabel(row.GetChild());
+
+        if (targetLabel != null)
+        {
+            string text = targetLabel.GetText().ToLower();
+            return text.Contains(_currentSearchQuery);
+        }
+
+        return true;
+    }
+
+    private Label? FindFirstLabel(Widget? parent)
+    {
+        if (parent == null)
+            return null;
+        if (parent is Label label)
+            return label;
+
+        Widget? child = parent.GetFirstChild();
+        while (child != null)
+        {
+            Label? found = FindFirstLabel(child);
+            if (found != null)
+                return found;
+
+            child = child.GetNextSibling();
+        }
+
+        return null;
+    }
+
+    public void UpdateSearchQuery(string newQuery)
+    {
+        _currentSearchQuery = newQuery;
+    }
+
+    public void InvalidateFilter()
+    {
+        _trackList.InvalidateFilter();
     }
 
     private void OnTrackSelected(Track track)

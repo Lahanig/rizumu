@@ -53,9 +53,34 @@ class PlayerPage : IUpdatablePage
         pageTitleContainer.SetCenterWidget(pageTitle);
 
         // var searchTrack = Button.NewWithLabel("🔍");
-        var searchTrack = Button.NewFromIconName("edit-find-symbolic");
-        searchTrack.GetStyleContext().AddClass("rizumu-btn");
-        pageTitleContainer.SetEndWidget(searchTrack);
+        var searchTrackBtn = Button.NewFromIconName("edit-find-symbolic");
+        searchTrackBtn.GetStyleContext().AddClass("rizumu-btn");
+        pageTitleContainer.SetEndWidget(searchTrackBtn);
+
+        var SearchPopover = Popover.New();
+        SearchPopover.SetParent(searchTrackBtn);
+        SearchPopover.SetPosition(PositionType.Top);
+        SearchPopover.SetAutohide(true);
+        SearchPopover.SetHasArrow(false);
+
+        var searchEntry = SearchEntry.New();
+        searchEntry.SetWidthChars(15);
+        searchEntry.SetPlaceholderText("Search track...");
+
+        SearchPopover.SetChild(searchEntry);
+
+        // searchEntry.OnSearchChanged += HandleSearchChanged;
+
+        searchTrackBtn.OnClicked += (s, e) =>
+        {
+            SearchPopover.Popup();
+            searchEntry.GrabFocus();
+        };
+
+        searchEntry.OnActivate += (sender, args) =>
+        {
+            SearchPopover.Popdown();
+        };
 
         Widget.Append(pageTitleContainer);
 
@@ -94,6 +119,15 @@ class PlayerPage : IUpdatablePage
         Widget.Append(_playerPanelWidget.Widget);
 
         // btnClick.OnClicked += (s, e) => _viewModel.IncrementCounter();
+
+        searchEntry.OnSearchChanged += (sender, args) =>
+        {
+            _trackListWidget?.UpdateSearchQuery(searchEntry.GetText().Trim().ToLower());
+
+            _trackListWidget?.InvalidateFilter();
+
+            //TODO: Make update current playlist
+        };
 
         _viewModel.OnStateChanged += UpdateGui;
     }

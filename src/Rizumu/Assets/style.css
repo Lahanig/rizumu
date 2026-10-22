@@ -82,3 +82,45 @@ scale:hover trough {
   background-color: @window_bg_color;
   opacity: 0;
 }
+
+popover {
+  background-image: none;
+  background: transparent !important;
+  box-shadow: none;
+  margin: 0px;
+  padding: 0px;
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+popover contents {
+  padding: 10px 10px;
+  margin: 0px;
+  background-color: transparent !important;
+  border-radius: 15px;
+  /* border: none; */
+  box-shadow: none;
+  overflow: hidden;
+
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+popover arrow {
+  background-color: @borders;
+  min-width: 0px;
+  min-height: 0px;
+  border: none;
+  overflow: hidden;
+  /* box-shadow: none; */
+}
+
+popover,
+popover.background {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
