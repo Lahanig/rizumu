@@ -16,6 +16,8 @@ class PlayerPage : IUpdatablePage
 
     private readonly TrackListWidget _trackListWidget;
     private readonly PlayerPanelWidget _playerPanelWidget;
+    private readonly SearchEntry _searchEntry;
+    private readonly Popover _searchPopover;
 
     public event Action? ToggleSidebarRequested;
 
@@ -57,29 +59,29 @@ class PlayerPage : IUpdatablePage
         searchTrackBtn.GetStyleContext().AddClass("rizumu-btn");
         pageTitleContainer.SetEndWidget(searchTrackBtn);
 
-        var SearchPopover = Popover.New();
-        SearchPopover.SetParent(searchTrackBtn);
-        SearchPopover.SetPosition(PositionType.Top);
-        SearchPopover.SetAutohide(true);
-        SearchPopover.SetHasArrow(false);
+        _searchPopover = Popover.New();
+        _searchPopover.SetParent(searchTrackBtn);
+        _searchPopover.SetPosition(PositionType.Top);
+        _searchPopover.SetAutohide(true);
+        _searchPopover.SetHasArrow(false);
 
-        var searchEntry = SearchEntry.New();
-        searchEntry.SetWidthChars(15);
-        searchEntry.SetPlaceholderText("Search track...");
+        _searchEntry = SearchEntry.New();
+        _searchEntry.SetWidthChars(15);
+        _searchEntry.SetPlaceholderText("Search track...");
 
-        SearchPopover.SetChild(searchEntry);
+        _searchPopover.SetChild(_searchEntry);
 
         // searchEntry.OnSearchChanged += HandleSearchChanged;
 
         searchTrackBtn.OnClicked += (s, e) =>
         {
-            SearchPopover.Popup();
-            searchEntry.GrabFocus();
+            _searchPopover.Popup();
+            _searchEntry.GrabFocus();
         };
 
-        searchEntry.OnActivate += (sender, args) =>
+        _searchEntry.OnActivate += (sender, args) =>
         {
-            SearchPopover.Popdown();
+            _searchPopover.Popdown();
         };
 
         Widget.Append(pageTitleContainer);
@@ -120,9 +122,9 @@ class PlayerPage : IUpdatablePage
 
         // btnClick.OnClicked += (s, e) => _viewModel.IncrementCounter();
 
-        searchEntry.OnSearchChanged += (sender, args) =>
+        _searchEntry.OnSearchChanged += (sender, args) =>
         {
-            _trackListWidget?.UpdateSearchQuery(searchEntry.GetText().Trim().ToLower());
+            _trackListWidget?.UpdateSearchQuery(_searchEntry.GetText().Trim().ToLower());
 
             _trackListWidget?.InvalidateFilter();
 
@@ -130,6 +132,69 @@ class PlayerPage : IUpdatablePage
         };
 
         _viewModel.OnStateChanged += UpdateGui;
+
+        this.Widget.OnRealize += HandleRealize;
+    }
+
+    public void HandleRealize(Widget sender, EventArgs args)
+    {
+        Root? root = this.Widget.GetRoot();
+
+        if (root is Window mainWindow)
+        {
+            // _searchEntry.SetKeyCaptureWidget(mainWindow);
+            AddSearchShortcut(mainWindow);
+            _playerPanelWidget.AddPlaybackShortcuts(mainWindow);
+        }
+    }
+
+    public void AddSearchShortcut(Window mainWindow)
+    {
+        var controller = ShortcutController.New();
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("<Control>f"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        _searchPopover.Popup();
+                        _searchEntry.GrabFocus();
+                        return true;
+                    }
+                )
+            )
+        );
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("<Alt>f"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        _searchPopover.Popup();
+                        _searchEntry.GrabFocus();
+                        return true;
+                    }
+                )
+            )
+        );
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("slash"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        _searchPopover.Popup();
+                        _searchEntry.GrabFocus();
+                        return true;
+                    }
+                )
+            )
+        );
+
+        mainWindow.AddController(controller);
     }
 
     public void UpdateGui()

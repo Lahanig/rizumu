@@ -387,4 +387,50 @@ class PlayerPanelWidget
 
         return time.ToString(@"mm\:ss");
     }
+
+    public void AddPlaybackShortcuts(Window mainWindow)
+    {
+        var controller = ShortcutController.New();
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("<Alt>n"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        NextBtnClicked?.Invoke();
+                        return true;
+                    }
+                )
+            )
+        );
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("<Alt>b"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        PrevBtnClicked?.Invoke();
+                        return true;
+                    }
+                )
+            )
+        );
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("space"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        _viewModel.TogglePlayCurrentTrack();
+                        return true;
+                    }
+                )
+            )
+        );
+
+        mainWindow.AddController(controller);
+    }
 }

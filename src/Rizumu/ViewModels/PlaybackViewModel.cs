@@ -105,7 +105,7 @@ public class PlaybackViewModel
 
     public void SelectTrackAndPlay(Track track)
     {
-        Console.WriteLine($"Selected track: {track.Title}");
+        Console.WriteLine($"INFO: Selected track: {track.Title}");
 
         _playlistService.SetCurrentTrack(track);
         _audioService.LoadAndPlay(track.FilePath);
@@ -117,7 +117,7 @@ public class PlaybackViewModel
 
     public void SelectTrack(Track track)
     {
-        Console.WriteLine($"Selected track: {track.Title}");
+        Console.WriteLine($"INFO: Selected track: {track.Title}");
 
         _playlistService.SetCurrentTrack(track);
 
@@ -133,7 +133,7 @@ public class PlaybackViewModel
 
         _isPlaying = true;
 
-        Console.WriteLine($"Playing current track now: {GetCurrentTrack()?.Title}");
+        Console.WriteLine($"INFO: Playing current track now: {GetCurrentTrack()?.Title}");
 
         OnPlayToggled?.Invoke();
     }
