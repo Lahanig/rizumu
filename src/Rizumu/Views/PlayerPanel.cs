@@ -31,6 +31,9 @@ class PlayerPanelWidget
 
     public CenterBox Widget { get; }
 
+    private const float SeekStepSeconds = 5.0f;
+    private const float SeekValumeStep = 1.0f;
+
     private uint _progressIntervalId = 0;
 
     private readonly Debouncer _seekDebouncer = new();
@@ -38,6 +41,8 @@ class PlayerPanelWidget
 
     public event System.Action? PrevBtnClicked;
     public event System.Action? NextBtnClicked;
+
+    public event System.Action<float>? OnSliderSeeked;
 
     public PlayerPanelWidget(Track track, PlaybackViewModel viewModel)
     {
@@ -146,15 +151,15 @@ class PlayerPanelWidget
 
         _trackSlider.GetStyleContext().AddClass("player-slider");
 
-        _trackSlider.OnValueChanged += (s, args) =>
-        {
-            if (_isUserDragging)
-            {
-                double targetSeconds = _trackSlider.GetValue();
-
-                Console.WriteLine($"Перемотка на: {targetSeconds} сек.");
-            }
-        };
+        // _trackSlider.OnValueChanged += (s, args) =>
+        // {
+        //     if (_isUserDragging)
+        //     {
+        //         double targetSeconds = _trackSlider.GetValue();
+        //
+        //         Console.WriteLine($"INFO: Seek to: {targetSeconds} sec.");
+        //     }
+        // };
 
         controlsBoxDown.Append(_trackSlider);
 
@@ -224,6 +229,18 @@ class PlayerPanelWidget
             );
 
             return false;
+        };
+
+        OnSliderSeeked += (value) =>
+        {
+            GLib.Functions.IdleAdd(
+                0,
+                () =>
+                {
+                    _viewModel.Seek(value);
+                    return false;
+                }
+            );
         };
 
         _viewModel.OnTrackSelected += (track) =>
@@ -386,6 +403,115 @@ class PlayerPanelWidget
         TimeSpan time = TimeSpan.FromSeconds(seconds);
 
         return time.ToString(@"mm\:ss");
+    }
+
+    private void SeekSlider(float step, Scale slider)
+    {
+        Adjustment adjustment = slider.GetAdjustment();
+
+        double currentValue = adjustment.GetValue();
+        double minValue = adjustment.GetLower();
+        double maxValue = adjustment.GetUpper();
+
+        double newValue = currentValue + step;
+
+        if (newValue < minValue)
+            newValue = minValue;
+        if (newValue > maxValue)
+            newValue = maxValue;
+
+        adjustment.SetValue(newValue);
+
+        Console.WriteLine($"INFO: Seek slider to: {newValue} sec.");
+    }
+
+    public void AddSliderShortcuts(Window mainWindow)
+    {
+        var controller = ShortcutController.New();
+
+        controller.SetPropagationPhase(PropagationPhase.Capture);
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("<Control>Up"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        SeekSlider(SeekValumeStep, _volumeSettingsWidget.GetScale());
+                        return true;
+                    }
+                )
+            )
+        );
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("<Control>Down"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        SeekSlider(-SeekValumeStep, _volumeSettingsWidget.GetScale());
+                        return true;
+                    }
+                )
+            )
+        );
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("<Alt>Up"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        SeekSlider(SeekValumeStep, _volumeSettingsWidget.GetScale());
+                        return true;
+                    }
+                )
+            )
+        );
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("<Alt>Down"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        SeekSlider(-SeekValumeStep, _volumeSettingsWidget.GetScale());
+                        return true;
+                    }
+                )
+            )
+        );
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("Right"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        SeekSlider(SeekStepSeconds, _trackSlider);
+                        OnSliderSeeked?.Invoke((float)_trackSlider.GetValue() + SeekStepSeconds);
+                        return true;
+                    }
+                )
+            )
+        );
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("Left"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        SeekSlider(-SeekStepSeconds, _trackSlider);
+                        OnSliderSeeked?.Invoke((float)_trackSlider.GetValue() - SeekStepSeconds);
+                        return true;
+                    }
+                )
+            )
+        );
+
+        mainWindow.AddController(controller);
     }
 
     public void AddPlaybackShortcuts(Window mainWindow)

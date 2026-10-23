@@ -145,6 +145,7 @@ class PlayerPage : IUpdatablePage
             // _searchEntry.SetKeyCaptureWidget(mainWindow);
             AddSearchShortcut(mainWindow);
             _playerPanelWidget.AddPlaybackShortcuts(mainWindow);
+            _playerPanelWidget.AddSliderShortcuts(mainWindow);
         }
     }
 

@@ -113,6 +113,11 @@ class VolumeSettingsWidget
         Widget.Append(sizeLimiterLabel);
     }
 
+    public Scale GetScale()
+    {
+        return _trackSlider;
+    }
+
     public void UpdateSlider(float currentVolume)
     {
         _trackSlider.SetValue(currentVolume);
