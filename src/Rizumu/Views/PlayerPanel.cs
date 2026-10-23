@@ -408,20 +408,17 @@ class PlayerPanelWidget
     {
         Adjustment adjustment = slider.GetAdjustment();
 
-        double currentValue = adjustment.GetValue();
-        double minValue = adjustment.GetLower();
-        double maxValue = adjustment.GetUpper();
+        float currentValue = (float)adjustment.GetValue();
+        float minValue = (float)adjustment.GetLower();
+        float maxValue = (float)adjustment.GetUpper();
 
-        double newValue = currentValue + step;
+        float targetPosition = Math.Clamp(currentValue + step, minValue, maxValue - 1.0f);
 
-        if (newValue < minValue)
-            newValue = minValue;
-        if (newValue > maxValue)
-            newValue = maxValue;
+        adjustment.SetValue(targetPosition);
 
-        adjustment.SetValue(newValue);
+        Console.WriteLine($"INFO: Seek slider to: {targetPosition}.");
 
-        Console.WriteLine($"INFO: Seek slider to: {newValue}.");
+        OnSliderSeeked?.Invoke(targetPosition);
     }
 
     public void AddSliderShortcuts(Window mainWindow)
@@ -489,7 +486,6 @@ class PlayerPanelWidget
                     (windget, args) =>
                     {
                         SeekSlider(SeekStepSeconds, _trackSlider);
-                        OnSliderSeeked?.Invoke((float)_trackSlider.GetValue() + SeekStepSeconds);
                         return true;
                     }
                 )
@@ -503,7 +499,6 @@ class PlayerPanelWidget
                     (windget, args) =>
                     {
                         SeekSlider(-SeekStepSeconds, _trackSlider);
-                        OnSliderSeeked?.Invoke((float)_trackSlider.GetValue() - SeekStepSeconds);
                         return true;
                     }
                 )
