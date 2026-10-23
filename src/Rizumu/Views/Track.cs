@@ -8,6 +8,7 @@ class TrackRowRenderer
 {
     private readonly Box _rootBox;
     private readonly Label _titleLabel;
+    private readonly Label _artistLabel;
     private readonly Label _durationLabel;
     private readonly Picture _coverImage;
 
@@ -23,12 +24,17 @@ class TrackRowRenderer
 
         _rootBox.SetValign(Align.Center);
 
+        var vBox = Box.New(Orientation.Vertical, 1);
+        vBox.Valign = Align.Center;
+        vBox.Halign = Align.Start;
+
         _titleLabel = Label.New(String.Empty);
         _titleLabel.SetValign(Align.Center);
         _titleLabel.SetHalign(Align.Start);
 
-        // _artistLabel = Label.New(string.Empty);
-        // _artistLabel.AddCssClass("dim-label");
+        _artistLabel = Label.New(string.Empty);
+        _artistLabel.Halign = Align.Start;
+        _artistLabel.AddCssClass("dim-label");
 
         _durationLabel = Label.New(TimeSpan.Zero.ToString());
         _durationLabel.SetValign(Align.Center);
@@ -54,7 +60,9 @@ class TrackRowRenderer
         _durationLabel.Ellipsize = Pango.EllipsizeMode.End;
 
         _rootBox.Append(_coverImage);
-        _rootBox.Append(_titleLabel);
+        vBox.Append(_titleLabel);
+        vBox.Append(_artistLabel);
+        _rootBox.Append(vBox);
         _rootBox.Append(_durationLabel);
     }
 
@@ -63,6 +71,7 @@ class TrackRowRenderer
         ArgumentNullException.ThrowIfNull(track);
 
         _titleLabel.SetText(track.Title);
+        _artistLabel.SetText(track.Artist);
         _durationLabel.SetText($"{track.Duration:mm\\:ss}");
 
         byte[] coverBytes = AssetLoader.GetTrackCoverBytes(track.FilePath, 60, 60);

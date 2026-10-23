@@ -116,35 +116,33 @@ class TrackListWidget
         if (string.IsNullOrEmpty(_currentSearchQuery))
             return true;
 
-        Label? targetLabel = FindFirstLabel(row.GetChild());
+        string allRowText = CollectAllText(row.GetChild()).ToLower();
 
-        if (targetLabel != null)
-        {
-            string text = targetLabel.GetText().ToLower();
-            return text.Contains(_currentSearchQuery);
-        }
+        string query = _currentSearchQuery.ToLower();
 
-        return true;
+        return allRowText.Contains(query);
     }
 
-    private Label? FindFirstLabel(Widget? parent)
+    private string CollectAllText(Widget? parent)
     {
         if (parent == null)
-            return null;
+            return string.Empty;
+
+        string combinedText = string.Empty;
+
         if (parent is Label label)
-            return label;
+        {
+            combinedText += label.GetText() + " ";
+        }
 
         Widget? child = parent.GetFirstChild();
         while (child != null)
         {
-            Label? found = FindFirstLabel(child);
-            if (found != null)
-                return found;
-
+            combinedText += CollectAllText(child);
             child = child.GetNextSibling();
         }
 
-        return null;
+        return combinedText;
     }
 
     public void UpdateSearchQuery(string newQuery)

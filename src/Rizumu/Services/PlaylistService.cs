@@ -68,6 +68,7 @@ public class PlaylistService
             Track newTrack = new Track();
             newTrack.FilePath = trackFile;
             newTrack.Title = Path.GetFileNameWithoutExtension(trackFile);
+            newTrack.Artist = "Unknown";
 
             try
             {
@@ -76,6 +77,16 @@ public class PlaylistService
                     TimeSpan duration = tfile.Properties.Duration;
 
                     newTrack.Duration = duration;
+
+                    if (!string.IsNullOrWhiteSpace(tfile.Tag.Title))
+                    {
+                        newTrack.Title = tfile.Tag.Title;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(tfile.Tag.FirstPerformer))
+                    {
+                        newTrack.Artist = tfile.Tag.FirstPerformer;
+                    }
 
                     // Console.WriteLine($"Длительность: {duration:mm\\:ss}");
                 }

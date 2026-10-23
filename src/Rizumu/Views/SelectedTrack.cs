@@ -89,6 +89,7 @@ class SelectedTrackWidget
     public void UpdateSelectedTrack(Track track)
     {
         _trackTitle.SetText(track.Title);
+        _artistTitle.SetText(track.Artist);
 
         byte[] coverBytes = AssetLoader.GetTrackCoverBytes(track.FilePath, 60, 60);
         if (coverBytes != null && coverBytes.Length > 0)
