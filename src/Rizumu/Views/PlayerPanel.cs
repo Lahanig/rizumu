@@ -208,7 +208,6 @@ class PlayerPanelWidget
                     _viewModel.SetVolume(newVolume);
 
                     _volumeSettingsWidget.UpdateGui(newVolume);
-                    _volumeSettingsWidget.UpdateSlider(newVolume);
                 }
             );
         };
@@ -422,7 +421,7 @@ class PlayerPanelWidget
 
         adjustment.SetValue(newValue);
 
-        Console.WriteLine($"INFO: Seek slider to: {newValue} sec.");
+        Console.WriteLine($"INFO: Seek slider to: {newValue}.");
     }
 
     public void AddSliderShortcuts(Window mainWindow)
