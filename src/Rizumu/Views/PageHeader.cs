@@ -41,7 +41,7 @@ public class PageHeader
 
         _searchPopover = Popover.New();
         _searchPopover.SetParent(searchTrackBtn);
-        _searchPopover.SetPosition(PositionType.Top);
+        _searchPopover.SetPosition(PositionType.Bottom);
         _searchPopover.SetAutohide(true);
         _searchPopover.SetHasArrow(false);
 
