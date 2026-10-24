@@ -14,6 +14,9 @@ public class AppSettings
     [JsonPropertyName("play_next_track_on_finish")]
     public bool PlayNextTrackOnFinish { get; set; } = false;
 
+    [JsonPropertyName("unknown_placeholder")]
+    public string UnknownPlaceholder { get; set; } = "Unknown";
+
     // [JsonIgnore]
     [JsonPropertyName("volume")]
     public int CurrentVolume { get; set; } = 33;

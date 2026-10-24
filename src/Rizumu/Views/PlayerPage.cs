@@ -40,7 +40,7 @@ class PlayerPage : IUpdatablePage
         var currentTrack = _viewModel.PlaybackViewModel.GetCurrentTrack();
 
         if (currentTrack == null)
-            currentTrack = new Track();
+            currentTrack = new Track(_viewModel.SettingsViewModel.GetAllSettings());
 
         _playerPanelWidget = new PlayerPanelWidget(currentTrack, _viewModel.PlaybackViewModel);
 

@@ -24,7 +24,7 @@ class TrackRowRenderer
 
         _rootBox.SetValign(Align.Center);
 
-        var vBox = Box.New(Orientation.Vertical, 1);
+        var vBox = Box.New(Orientation.Vertical, 2);
         vBox.Valign = Align.Center;
         vBox.Halign = Align.Start;
 

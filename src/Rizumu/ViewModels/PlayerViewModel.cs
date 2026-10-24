@@ -6,16 +6,22 @@ public class PlayerViewModel
 {
     private readonly PlaylistService _playlistService;
 
+    public SettingsViewModel SettingsViewModel;
     public PlaybackViewModel PlaybackViewModel;
 
     public bool isPlaying = false;
 
     public event Action? OnStateChanged;
 
-    public PlayerViewModel(PlaybackViewModel playbackViewModel, PlaylistService playlistService)
+    public PlayerViewModel(
+        PlaybackViewModel playbackViewModel,
+        SettingsViewModel settingsViewModel,
+        PlaylistService playlistService
+    )
     {
         _playlistService = playlistService;
         PlaybackViewModel = playbackViewModel;
+        SettingsViewModel = settingsViewModel;
 
         PlaybackViewModel.OnTrackChanged += () => OnStateChanged?.Invoke();
     }

@@ -5,14 +5,16 @@ namespace Rizumu.Services;
 
 public class PlaylistService
 {
+    private readonly AppSettings _appSettings;
     private readonly String _musicPath;
 
     private int _currentTrackIndex = -1;
     private List<Track> _currentPlaylist = [];
 
-    public PlaylistService(String musicPath)
+    public PlaylistService(AppSettings appSettings)
     {
-        _musicPath = musicPath;
+        _appSettings = appSettings;
+        _musicPath = appSettings.MusicPath;
     }
 
     public int GetCurrentTrackIndex() => _currentTrackIndex;
@@ -65,10 +67,10 @@ public class PlaylistService
             if (!Path.GetExtension(trackFile).Equals(".mp3", StringComparison.OrdinalIgnoreCase))
                 continue;
 
-            Track newTrack = new Track();
+            Track newTrack = new Track(_appSettings);
             newTrack.FilePath = trackFile;
             newTrack.Title = Path.GetFileNameWithoutExtension(trackFile);
-            newTrack.Artist = "Unknown";
+            newTrack.Artist = _appSettings.UnknownPlaceholder;
 
             try
             {

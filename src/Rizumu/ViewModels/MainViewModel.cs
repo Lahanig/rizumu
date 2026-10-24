@@ -24,7 +24,7 @@ public class MainViewModel
         _appSettings = new AppSettings();
 
         _settingsService = new SettingsService(_appSettings);
-        _playlistService = new PlaylistService(_settingsService.GetAllSettings().MusicPath);
+        _playlistService = new PlaylistService(_settingsService.GetAllSettings());
         _audioService = new RaylibAudioService(_settingsService.GetAllSettings().CurrentVolume);
 
         SettingsViewModel = new SettingsViewModel(_settingsService);
@@ -35,7 +35,11 @@ public class MainViewModel
             _settingsService
         );
 
-        Player = new PlayerViewModel(PlaybackViewModel, _playlistService);
+        Player = new PlayerViewModel(
+            playbackViewModel: PlaybackViewModel,
+            settingsViewModel: SettingsViewModel,
+            playlistService: _playlistService
+        );
         Settings = new SettingsPageViewModel(_appModel);
     }
 

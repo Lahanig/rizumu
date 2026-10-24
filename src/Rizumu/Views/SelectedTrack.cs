@@ -69,7 +69,7 @@ class SelectedTrackWidget
         // _trackTitle.MarginStart = -10;
         _trackTitle.MarginEnd = 50;
 
-        _artistTitle = Label.New("Unknown");
+        _artistTitle = Label.New(_currentTrack.Artist);
         _artistTitle.AddCssClass("dim-label");
         _artistTitle.Halign = Align.Start;
         // _artistTitle.Xalign = 0.0f;
