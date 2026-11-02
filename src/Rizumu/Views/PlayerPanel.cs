@@ -9,13 +9,7 @@ namespace Rizumu.Views;
 
 class PlayerPanelWidget
 {
-    private Scale _trackSlider;
-    private Adjustment _sliderAdjustment;
-    private bool _isUserDragging = false;
-
-    // private bool _isPlaying;
-
-    private float _currentSeconds = 0.0f;
+    private readonly CenterBox _rootBox;
 
     private readonly PlaybackViewModel _viewModel;
 
@@ -29,7 +23,14 @@ class PlayerPanelWidget
 
     private readonly Button _playBtn;
 
-    public CenterBox Widget { get; }
+    private Scale _trackSlider;
+    private Adjustment _sliderAdjustment;
+
+    public Widget Widget => _rootBox;
+
+    private bool _isUserDragging = false;
+
+    private float _currentSeconds = 0.0f;
 
     private const float SeekStepSeconds = 5.0f;
     private const float SeekValumeStep = 1.0f;
@@ -51,17 +52,17 @@ class PlayerPanelWidget
 
         // _isPlaying = false;
 
-        Widget = CenterBox.New();
-        Widget.Hexpand = true;
-        Widget.Valign = Align.Center;
+        _rootBox = CenterBox.New();
+        _rootBox.Hexpand = true;
+        _rootBox.Valign = Align.Center;
         // Widget.HeightRequest = 150;
         // Widget.Halign = Gtk.Align.Fill;
 
-        Widget.GetStyleContext().AddClass("player-panel");
+        _rootBox.GetStyleContext().AddClass("player-panel");
 
         _selectedTrackWidget = new SelectedTrackWidget(_currentTrack);
 
-        Widget.SetStartWidget(_selectedTrackWidget.Widget);
+        _rootBox.SetStartWidget(_selectedTrackWidget.Widget);
 
         var centerControlsBox = Box.New(Orientation.Vertical, 0);
         centerControlsBox.Hexpand = true;
@@ -171,12 +172,12 @@ class PlayerPanelWidget
         centerControlsBox.Append(controlsBoxTop);
         centerControlsBox.Append(controlsBoxDown);
 
-        Widget.SetCenterWidget(centerControlsBox);
+        _rootBox.SetCenterWidget(centerControlsBox);
 
         _volumeSettingsWidget = new VolumeSettingsWidget();
         _volumeSettingsWidget.Widget.Halign = Align.End;
 
-        Widget.SetEndWidget(_volumeSettingsWidget.Widget);
+        _rootBox.SetEndWidget(_volumeSettingsWidget.Widget);
 
         // Widget.OnNotify += (sender, args) =>
         // {

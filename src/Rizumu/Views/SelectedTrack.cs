@@ -6,26 +6,27 @@ namespace Rizumu.Views;
 
 class SelectedTrackWidget
 {
+    private readonly Box _rootBox;
     private readonly Track _currentTrack;
     private readonly Label _trackTitle;
     private readonly Label _artistTitle;
     private readonly Picture _coverImage;
 
-    public Box Widget { get; }
+    public Widget Widget => _rootBox;
 
     public SelectedTrackWidget(Track track)
     {
         _currentTrack = track;
 
-        Widget = Box.New(Orientation.Horizontal, 0);
-        Widget.MarginStart = 8;
-        Widget.Halign = Align.Start;
+        _rootBox = Box.New(Orientation.Horizontal, 0);
+        _rootBox.MarginStart = 8;
+        _rootBox.Halign = Align.Start;
         // Widget.Valign = Align.Center;
-        Widget.Hexpand = false;
+        _rootBox.Hexpand = false;
         // Widget.WidthRequest = 150;
-        Widget.SetSizeRequest(150, -1);
+        _rootBox.SetSizeRequest(150, -1);
 
-        Widget.Visible = true;
+        _rootBox.Visible = true;
 
         _coverImage = Gtk.Picture.New();
 
@@ -53,7 +54,7 @@ class SelectedTrackWidget
             _coverImage.SetPaintable(texture);
         }
 
-        Widget.Append(_coverImage);
+        _rootBox.Append(_coverImage);
 
         var vertBox = Box.New(Orientation.Vertical, 0);
         vertBox.Valign = Align.Center;
@@ -84,7 +85,7 @@ class SelectedTrackWidget
         vertBox.Append(_trackTitle);
         vertBox.Append(_artistTitle);
 
-        Widget.Append(vertBox);
+        _rootBox.Append(vertBox);
     }
 
     public void UpdateSelectedTrack(Track track)

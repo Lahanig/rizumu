@@ -4,25 +4,26 @@ namespace Rizumu.Views;
 
 public class PageHeader
 {
+    private readonly CenterBox _rootBox;
     private readonly SearchEntry _searchEntry;
     private readonly Popover _searchPopover;
 
-    public CenterBox Widget;
+    public Widget Widget => _rootBox;
 
     public event Action? ToggleSidebarRequested;
     public event Action<string>? OnSearchChanged;
 
     public PageHeader(string pageTitle)
     {
-        Widget = CenterBox.New();
+        _rootBox = CenterBox.New();
         // pageTitleContainer.Halign = Align.Center;
-        Widget.MarginBottom = 20;
-        Widget.GetStyleContext().AddClass("player-page-title");
+        _rootBox.MarginBottom = 20;
+        _rootBox.GetStyleContext().AddClass("player-page-title");
 
         // var toggleSidebarBtn = Button.NewWithLabel("☰");
         var toggleSidebarBtn = Button.NewFromIconName("open-menu-symbolic");
         toggleSidebarBtn.GetStyleContext().AddClass("rizumu-btn");
-        Widget.SetStartWidget(toggleSidebarBtn);
+        _rootBox.SetStartWidget(toggleSidebarBtn);
 
         toggleSidebarBtn.OnClicked += (s, e) =>
         {
@@ -32,12 +33,12 @@ public class PageHeader
         var pageTitleLabel = Label.New(pageTitle);
         pageTitleLabel.Halign = Align.End;
         // pageTitle.MarginStart = 15;
-        Widget.SetCenterWidget(pageTitleLabel);
+        _rootBox.SetCenterWidget(pageTitleLabel);
 
         // var searchTrack = Button.NewWithLabel("🔍");
         var searchTrackBtn = Button.NewFromIconName("edit-find-symbolic");
         searchTrackBtn.GetStyleContext().AddClass("rizumu-btn");
-        Widget.SetEndWidget(searchTrackBtn);
+        _rootBox.SetEndWidget(searchTrackBtn);
 
         _searchPopover = Popover.New();
         _searchPopover.SetParent(searchTrackBtn);

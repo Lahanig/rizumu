@@ -7,25 +7,26 @@ namespace Rizumu.Views;
 
 class TrackListWidget
 {
+    private readonly ScrolledWindow _rootBox;
     private readonly ListBox _trackList;
     private readonly Gio.ListStore _trackStore;
 
     private readonly Dictionary<int, Track> _tracksIndexCache = new();
     private string _currentSearchQuery = string.Empty;
 
-    public ScrolledWindow Widget { get; }
+    public Widget Widget => _rootBox;
 
     public event Action<Track>? TrackActivated;
 
     public TrackListWidget()
     {
-        Widget = ScrolledWindow.New();
-        Widget.SetPolicy(PolicyType.Never, PolicyType.Automatic);
-        Widget.PropagateNaturalHeight = false;
+        _rootBox = ScrolledWindow.New();
+        _rootBox.SetPolicy(PolicyType.Never, PolicyType.Automatic);
+        _rootBox.PropagateNaturalHeight = false;
         // Widget.MaxContentHeight = 400;
-        Widget.HeightRequest = 150;
-        Widget.Hexpand = true;
-        Widget.Halign = Align.Fill;
+        _rootBox.HeightRequest = 150;
+        _rootBox.Hexpand = true;
+        _rootBox.Halign = Align.Fill;
 
         _trackList = ListBox.New();
         _trackList.SelectionMode = SelectionMode.Single;
@@ -43,7 +44,7 @@ class TrackListWidget
 
         listWrapper.Append(_trackList);
 
-        Widget.SetChild(listWrapper);
+        _rootBox.SetChild(listWrapper);
 
         _trackList.SetFilterFunc(FilterRow);
     }

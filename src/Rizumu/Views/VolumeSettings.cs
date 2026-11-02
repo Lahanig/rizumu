@@ -5,22 +5,23 @@ namespace Rizumu.Views;
 
 class VolumeSettingsWidget
 {
-    private Scale _trackSlider;
-    private Adjustment _sliderAdjustment;
+    private readonly Box _rootBox;
+    private readonly Scale _trackSlider;
+    private readonly Adjustment _sliderAdjustment;
 
     // private bool _isUserDragging = false;
-    private Image? _volumeIcon;
+    private readonly Image? _volumeIcon;
 
-    public Box Widget { get; }
+    public Widget Widget => _rootBox;
 
     public event Action<float>? OnVolumeUpdated;
 
     public VolumeSettingsWidget()
     {
-        Widget = Box.New(Orientation.Vertical, 0);
+        _rootBox = Box.New(Orientation.Vertical, 0);
 
-        Widget.Halign = Align.End;
-        Widget.Valign = Align.Center;
+        _rootBox.Halign = Align.End;
+        _rootBox.Valign = Align.Center;
 
         // Widget.SetSizeRequest(150, -1);
 
@@ -108,9 +109,9 @@ class VolumeSettingsWidget
 
         // sizeLimiterLabel.SetText();
 
-        Widget.Append(vertBox);
+        _rootBox.Append(vertBox);
 
-        Widget.Append(sizeLimiterLabel);
+        _rootBox.Append(sizeLimiterLabel);
     }
 
     public Scale GetScale()
