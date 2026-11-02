@@ -46,13 +46,7 @@ class SelectedTrackWidget
         _coverImage.SetOverflow(Gtk.Overflow.Hidden);
 
         byte[] coverBytes = AssetLoader.GetTrackCoverBytes(track.FilePath, 60, 60);
-        if (coverBytes != null && coverBytes.Length > 0)
-        {
-            var gBytes = GLib.Bytes.New(coverBytes);
-            var texture = Gdk.Texture.NewFromBytes(gBytes);
-
-            _coverImage.SetPaintable(texture);
-        }
+        GtkImageHelper.DisplayPictureFromBytes(_coverImage, coverBytes);
 
         _rootBox.Append(_coverImage);
 
