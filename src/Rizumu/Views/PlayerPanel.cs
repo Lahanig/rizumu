@@ -163,7 +163,7 @@ class PlayerPanelWidget
 
         controlsBoxDown.Append(_trackSlider);
 
-        _trackTimeTotalLabel = Label.New("0:00");
+        _trackTimeTotalLabel = Label.New("00:00");
         _trackTimeTotalLabel.AddCssClass("time-label");
 
         controlsBoxDown.Append(_trackTimeTotalLabel);

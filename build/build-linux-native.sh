@@ -2,7 +2,7 @@
 
 cd "$(dirname "$0")/.."
 
-echo "Build Rizumu with GCC for Linux..."
+echo "Building Rizumu with GCC for Linux..."
 
 dotnet publish src/Rizumu/rizumu.csproj \
   -c Release -r linux-x64 \

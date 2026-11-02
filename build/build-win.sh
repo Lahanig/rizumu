@@ -1,7 +1,7 @@
 #!/bin/bash
 cd "$(dirname "$0")"/..
 
-echo "Build Rizumu for Windows..."
+echo "Building Rizumu for Windows..."
 
 dotnet publish src/Rizumu/rizumu.csproj \
   -c Release \
