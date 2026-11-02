@@ -78,16 +78,4 @@ class TrackRowRenderer
 
         GtkImageHelper.DisplayPictureFromBytes(_coverImage, coverBytes);
     }
-
-    // private static byte[]? GetEmbeddedProductResource(string resourceName)
-    // {
-    //     var assembly = System.Reflection.Assembly.GetExecutingAssembly();
-    //     string fullResourceName = $"{assembly.GetName().Name}.{resourceName}";
-    //     using var stream = assembly.GetManifestResourceStream(fullResourceName);
-    //     if (stream == null)
-    //         return null;
-    //     using var ms = new System.IO.MemoryStream();
-    //     stream.CopyTo(ms);
-    //     return ms.ToArray();
-    // }
 }
