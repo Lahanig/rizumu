@@ -73,6 +73,11 @@ class PlayerPage : IUpdatablePage
 
         // btnClick.OnClicked += (s, e) => _viewModel.IncrementCounter();
 
+        _viewModel.OnCurrentPlayListSorted += () =>
+        {
+            _trackListWidget.UpdateTracks(_viewModel.PlaybackViewModel.GetCurrentPlaylist());
+        };
+
         _pageHeader.OnSearchChanged += (text) =>
         {
             _trackListWidget?.UpdateSearchQuery(text.Trim().ToLower());

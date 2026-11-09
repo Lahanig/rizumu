@@ -31,8 +31,9 @@ internal class Program
             app.OnActivate += (sender, e) =>
             {
                 var mainWindow = new MainWindow(app, viewModel);
-                
-                if (OperatingSystem.IsWindows() == false) {
+
+                if (OperatingSystem.IsWindows() == false)
+                {
                     var cssProvider = CssProvider.New();
                     var assembly = Assembly.GetExecutingAssembly();
 

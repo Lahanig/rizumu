@@ -86,6 +86,32 @@ public class MainWindow
             sidebarRevealer.RevealChild = !sidebarRevealer.RevealChild;
         };
 
+        var sortAction = Gio.SimpleAction.NewStateful(
+            name: "sort",
+            parameterType: GLib.VariantType.New("s"),
+            state: GLib.Variant.NewString("name") //default variant
+        );
+
+        sortAction.OnActivate += (sender, e) =>
+        {
+            if (e.Parameter is not null)
+            {
+                string selectedTarget = e.Parameter.GetString(out nuint length);
+                sortAction.SetState(e.Parameter);
+
+                GLib.Functions.IdleAdd(
+                    0,
+                    () =>
+                    {
+                        _viewModel.Player.ExecutePlaylistSort(selectedTarget);
+                        return false;
+                    }
+                );
+            }
+        };
+
+        app.AddAction(sortAction);
+
         //OnLoadPage
         _appPages.OnNotify += (sender, e) =>
         {

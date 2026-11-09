@@ -8,6 +8,8 @@ public class PageHeader
     private readonly SearchEntry _searchEntry;
     private readonly Popover _searchPopover;
 
+    // private readonly Popover _sortPopover;
+
     public Widget Widget => _rootBox;
 
     public event Action? ToggleSidebarRequested;
@@ -35,10 +37,35 @@ public class PageHeader
         // pageTitle.MarginStart = 15;
         _rootBox.SetCenterWidget(pageTitleLabel);
 
+        var horiznotalBox = Box.New(Orientation.Horizontal, 6);
+
+        _rootBox.SetEndWidget(horiznotalBox);
+
+        var menuModel = Gio.Menu.New();
+
+        menuModel.Append("By name(A-Z)", "app.sort('name')");
+        menuModel.Append("By name(Z-A)", "app.sort('name-reverse')");
+        menuModel.Append("By artist", "app.sort('artist')");
+        menuModel.Append("By duration", "app.sort('duration')");
+
+        var sortPlaylistBtn = Gtk.MenuButton.New();
+        // Button.NewFromIconName("view-list-ordered-symbolic");
+        sortPlaylistBtn.SetIconName("view-list-ordered-symbolic");
+        sortPlaylistBtn.AddCssClass("rizumu-btn");
+        horiznotalBox.Append(sortPlaylistBtn);
+
+        sortPlaylistBtn.SetMenuModel(menuModel);
+
+        // _sortPopover = Popover.New();
+        // _sortPopover.SetParent(sortPlaylistBtn);
+        // _sortPopover.SetPosition(PositionType.Bottom);
+        // _sortPopover.SetAutohide(true);
+        // _sortPopover.SetHasArrow(false);
+
         // var searchTrack = Button.NewWithLabel("🔍");
         var searchTrackBtn = Button.NewFromIconName("edit-find-symbolic");
         searchTrackBtn.GetStyleContext().AddClass("rizumu-btn");
-        _rootBox.SetEndWidget(searchTrackBtn);
+        horiznotalBox.Append(searchTrackBtn);
 
         _searchPopover = Popover.New();
         _searchPopover.SetParent(searchTrackBtn);
@@ -51,8 +78,6 @@ public class PageHeader
         _searchEntry.SetPlaceholderText("Search track...");
 
         _searchPopover.SetChild(_searchEntry);
-
-        // searchEntry.OnSearchChanged += HandleSearchChanged;
 
         searchTrackBtn.OnClicked += (s, e) =>
         {

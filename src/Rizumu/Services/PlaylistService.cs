@@ -15,6 +15,9 @@ public class PlaylistService
     {
         _appSettings = appSettings;
         _musicPath = appSettings.MusicPath;
+
+        _currentPlaylist = GeneratePlaylist(_musicPath);
+        SortCurrentPlaylistByName();
     }
 
     public int GetCurrentTrackIndex() => _currentTrackIndex;
@@ -29,9 +32,46 @@ public class PlaylistService
             ? _currentPlaylist[_currentTrackIndex]
             : null;
 
+    public List<Track> SortCurrentPlaylistByName()
+    {
+        _currentPlaylist.Sort(
+            (trackA, trackB) =>
+                string.Compare(trackA.Title, trackB.Title, StringComparison.OrdinalIgnoreCase)
+        );
+
+        return _currentPlaylist;
+    }
+
+    public List<Track> ReverseSortCurrentPlaylistByName()
+    {
+        _currentPlaylist.Sort(
+            (trackA, trackB) =>
+                string.Compare(trackB.Title, trackA.Title, StringComparison.OrdinalIgnoreCase)
+        );
+
+        return _currentPlaylist;
+    }
+
+    public List<Track> SortCurrentPlaylistByDuration()
+    {
+        _currentPlaylist.Sort((trackA, trackB) => trackA.Duration.CompareTo(trackB.Duration));
+
+        return _currentPlaylist;
+    }
+
+    public List<Track> SortCurrentPlaylistByArtist()
+    {
+        _currentPlaylist.Sort(
+            (trackA, trackB) =>
+                string.Compare(trackA.Artist, trackB.Artist, StringComparison.OrdinalIgnoreCase)
+        );
+
+        return _currentPlaylist;
+    }
+
     public List<Track> GetCurrentPlaylist()
     {
-        _currentPlaylist = GeneratePlaylist(_musicPath);
+        // _currentPlaylist = GeneratePlaylist(_musicPath);
         return _currentPlaylist;
     }
 
