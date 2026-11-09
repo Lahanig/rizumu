@@ -44,6 +44,11 @@ public class PlayerViewModel
         OnStateChanged?.Invoke();
     }
 
+    public void SetCurrentSortCriteria(string criteria)
+    {
+        SettingsViewModel.SetCurrentSortCriteria(criteria);
+    }
+
     public void ExecutePlaylistSort(string criteria)
     {
         switch (criteria)
@@ -66,6 +71,7 @@ public class PlayerViewModel
                 break;
         }
 
+        SetCurrentSortCriteria(criteria);
         OnCurrentPlayListSorted?.Invoke(criteria);
     }
 }

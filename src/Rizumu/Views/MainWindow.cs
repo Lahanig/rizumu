@@ -89,7 +89,9 @@ public class MainWindow
         var sortAction = Gio.SimpleAction.NewStateful(
             name: "sort",
             parameterType: GLib.VariantType.New("s"),
-            state: GLib.Variant.NewString("name") //default variant
+            state: GLib.Variant.NewString(
+                _viewModel.SettingsViewModel.GetAllSettings().CurrentSortCriteria
+            ) //default variant
         );
 
         sortAction.OnActivate += (sender, e) =>

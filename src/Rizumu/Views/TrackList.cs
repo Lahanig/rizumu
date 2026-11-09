@@ -14,12 +14,16 @@ class TrackListWidget
     private readonly Dictionary<int, Track> _tracksIndexCache = new();
     private string _currentSearchQuery = string.Empty;
 
+    private string _currentSortCriteria;
+
     public Widget Widget => _rootBox;
 
     public event Action<Track>? TrackActivated;
 
-    public TrackListWidget()
+    public TrackListWidget(string currentSortCriteria)
     {
+        _currentSortCriteria = currentSortCriteria;
+
         _rootBox = ScrolledWindow.New();
         _rootBox.SetPolicy(PolicyType.Never, PolicyType.Automatic);
         _rootBox.PropagateNaturalHeight = false;
@@ -47,6 +51,110 @@ class TrackListWidget
         _rootBox.SetChild(listWrapper);
 
         _trackList.SetFilterFunc(FilterRow);
+
+        _trackList.SetSortFunc(
+            (rowA, rowB) =>
+            {
+                return _currentSortCriteria switch
+                {
+                    "name" => string.Compare(
+                        GetTitleFromRow(rowA),
+                        GetTitleFromRow(rowB),
+                        StringComparison.OrdinalIgnoreCase
+                    ),
+                    "name-reverse" => string.Compare(
+                        GetTitleFromRow(rowB),
+                        GetTitleFromRow(rowA),
+                        StringComparison.OrdinalIgnoreCase
+                    ),
+                    "artist" => string.Compare(
+                        GetArtistFromRow(rowA),
+                        GetArtistFromRow(rowB),
+                        StringComparison.OrdinalIgnoreCase
+                    ),
+                    "artist-reverse" => string.Compare(
+                        GetArtistFromRow(rowB),
+                        GetArtistFromRow(rowA),
+                        StringComparison.OrdinalIgnoreCase
+                    ),
+
+                    "duration" => GetTrackDurationFromRow(rowA)
+                        .CompareTo(GetTrackDurationFromRow(rowB)),
+
+                    "duration-reverse" => GetTrackDurationFromRow(rowB)
+                        .CompareTo(GetTrackDurationFromRow(rowA)),
+                    _ => 0,
+                };
+            }
+        );
+    }
+
+    private string GetTitleFromRow(Gtk.ListBoxRow row)
+    {
+        if (row.Child is Gtk.Box rootBox)
+        {
+            var currentChild = rootBox.GetFirstChild();
+            while (currentChild != null)
+            {
+                if (currentChild is Gtk.Box vBox)
+                {
+                    if (vBox.GetFirstChild() is Gtk.Label titleLabel)
+                    {
+                        return titleLabel.GetText() ?? string.Empty;
+                    }
+                }
+                currentChild = currentChild.GetNextSibling();
+            }
+        }
+        return string.Empty;
+    }
+
+    private string GetArtistFromRow(Gtk.ListBoxRow row)
+    {
+        if (row.Child is Gtk.Box rootBox)
+        {
+            var currentChild = rootBox.GetFirstChild();
+            while (currentChild != null)
+            {
+                if (currentChild is Gtk.Box vBox)
+                {
+                    if (vBox.GetFirstChild()?.GetNextSibling() is Gtk.Label artistLabel)
+                    {
+                        return artistLabel.GetText() ?? string.Empty;
+                    }
+                }
+                currentChild = currentChild.GetNextSibling();
+            }
+        }
+        return string.Empty;
+    }
+
+    private TimeSpan GetTrackDurationFromRow(Gtk.ListBoxRow row)
+    {
+        if (row.Child is Gtk.Box rootBox)
+        {
+            Gtk.Label? durationLabel = null;
+            var currentChild = rootBox.GetFirstChild();
+            while (currentChild != null)
+            {
+                if (currentChild is Gtk.Label label)
+                {
+                    durationLabel = label;
+                }
+                currentChild = currentChild.GetNextSibling();
+            }
+
+            if (durationLabel != null)
+            {
+                string timeStr = durationLabel.GetText() ?? "00:00";
+
+                if (TimeSpan.TryParseExact(timeStr, @"mm\:ss", null, out TimeSpan result))
+                {
+                    return result;
+                }
+            }
+        }
+        return TimeSpan.Zero;
     }
 
     private Widget CreateTrackRowWidget(GObject.Object gobject)
@@ -98,6 +206,53 @@ class TrackListWidget
         }
     }
 
+    private void RebuildIndexCache()
+    {
+        _tracksIndexCache.Clear();
+
+        int totalItems = (int)_trackStore.GetNItems();
+
+        for (int i = 0; i < totalItems; i++)
+        {
+            Gtk.ListBoxRow? visualRow = _trackList.GetRowAtIndex(i);
+
+            if (visualRow != null)
+            {
+                string title = GetTitleFromRow(visualRow);
+                string artist = GetArtistFromRow(visualRow);
+
+                Track? actualTrack = null;
+                for (uint j = 0; j < _trackStore.GetNItems(); j++)
+                {
+                    var itemHandle = _trackStore.GetItem(j);
+                    var gObj = (TrackGObject)
+                        GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(
+                            itemHandle,
+                            false
+                        );
+
+                    if (
+                        string.Equals(gObj.Model.Title, title, StringComparison.OrdinalIgnoreCase)
+                        && string.Equals(
+                            gObj.Model.Artist,
+                            artist,
+                            StringComparison.OrdinalIgnoreCase
+                        )
+                    )
+                    {
+                        actualTrack = gObj.Model;
+                        break;
+                    }
+                }
+
+                if (actualTrack != null)
+                {
+                    _tracksIndexCache[i] = actualTrack;
+                }
+            }
+        }
+    }
+
     public void SelectRowByIndex(int index)
     {
         if (index < 0)
@@ -124,106 +279,11 @@ class TrackListWidget
         return allRowText.Contains(query);
     }
 
-    private void RebuildIndexCache()
+    public void SortUIByCriteria(string sortCriteria)
     {
-        _tracksIndexCache.Clear();
+        _currentSortCriteria = sortCriteria;
 
-        for (uint i = 0; i < _trackStore.GetNItems(); i++)
-        {
-            nint itemHandle = _trackStore.GetItem(i);
-
-            var gObj = (TrackGObject)
-                GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(itemHandle, false);
-
-            _tracksIndexCache[(int)i] = gObj.Model;
-        }
-    }
-
-    public void SortUIByName()
-    {
-        _trackStore.Sort(
-            (objA, objB) =>
-            {
-                var gObjA = (TrackGObject)
-                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objA, false);
-                var gObjB = (TrackGObject)
-                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objB, false);
-
-                var trackA = gObjA.Model;
-                var trackB = gObjB.Model;
-
-                return string.Compare(
-                    trackA.Title,
-                    trackB.Title,
-                    StringComparison.OrdinalIgnoreCase
-                );
-            }
-        );
-
-        RebuildIndexCache();
-    }
-
-    public void SortUIByNameReverse()
-    {
-        _trackStore.Sort(
-            (objA, objB) =>
-            {
-                var gObjA = (TrackGObject)
-                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objA, false);
-                var gObjB = (TrackGObject)
-                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objB, false);
-
-                var trackA = gObjA.Model;
-                var trackB = gObjB.Model;
-
-                return string.Compare(
-                    trackB.Title,
-                    trackA.Title,
-                    StringComparison.OrdinalIgnoreCase
-                );
-            }
-        );
-
-        RebuildIndexCache();
-    }
-
-    public void SortUIByArtist()
-    {
-        _trackStore.Sort(
-            (objA, objB) =>
-            {
-                var gObjA = (TrackGObject)
-                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objA, false);
-                var gObjB = (TrackGObject)
-                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objB, false);
-
-                var trackA = gObjA.Model;
-                var trackB = gObjB.Model;
-
-                return string.Compare(
-                    trackA.Artist,
-                    trackB.Artist,
-                    StringComparison.OrdinalIgnoreCase
-                );
-            }
-        );
-
-        RebuildIndexCache();
-    }
-
-    public void SortUIByDuration()
-    {
-        _trackStore.Sort(
-            (objA, objB) =>
-            {
-                var gObjA = (TrackGObject)
-                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objA, false);
-                var gObjB = (TrackGObject)
-                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objB, false);
-
-                return gObjA.Model.Duration.CompareTo(gObjB.Model.Duration);
-            }
-        );
+        _trackList.InvalidateSort();
 
         RebuildIndexCache();
     }

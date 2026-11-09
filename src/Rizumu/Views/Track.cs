@@ -12,6 +12,8 @@ class TrackRowRenderer
     private readonly Label _durationLabel;
     private readonly Picture _coverImage;
 
+    public Track? CurrentTrack { get; private set; }
+
     public Widget Root => _rootBox;
 
     public TrackRowRenderer()
@@ -69,6 +71,8 @@ class TrackRowRenderer
     public void Bind(Track track)
     {
         ArgumentNullException.ThrowIfNull(track);
+
+        CurrentTrack = track;
 
         _titleLabel.SetText(track.Title);
         _artistLabel.SetText(track.Artist);

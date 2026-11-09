@@ -54,7 +54,9 @@ class PlayerPage : IUpdatablePage
             _viewModel.PrevTrack();
         };
 
-        _trackListWidget = new TrackListWidget();
+        _trackListWidget = new TrackListWidget(
+            _viewModel.SettingsViewModel.GetAllSettings().CurrentSortCriteria
+        );
 
         _trackListWidget.Widget.SetVexpand(true);
         _trackListWidget.Widget.SetValign(Gtk.Align.Fill);
@@ -75,21 +77,7 @@ class PlayerPage : IUpdatablePage
 
         _viewModel.OnCurrentPlayListSorted += (criteria) =>
         {
-            switch (criteria)
-            {
-                case "name":
-                    _trackListWidget.SortUIByName();
-                    break;
-                case "name-reverse":
-                    _trackListWidget.SortUIByNameReverse();
-                    break;
-                case "artist":
-                    _trackListWidget.SortUIByArtist();
-                    break;
-                case "duration":
-                    _trackListWidget.SortUIByDuration();
-                    break;
-            }
+            _trackListWidget.SortUIByCriteria(criteria);
         };
 
         _pageHeader.OnSearchChanged += (text) =>

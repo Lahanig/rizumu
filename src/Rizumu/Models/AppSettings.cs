@@ -20,4 +20,7 @@ public class AppSettings
     // [JsonIgnore]
     [JsonPropertyName("volume")]
     public int CurrentVolume { get; set; } = 33;
+
+    [JsonPropertyName("current_sort_criteria")]
+    public string CurrentSortCriteria { get; set; } = "name";
 }
