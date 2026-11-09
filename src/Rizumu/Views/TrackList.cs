@@ -124,6 +124,110 @@ class TrackListWidget
         return allRowText.Contains(query);
     }
 
+    private void RebuildIndexCache()
+    {
+        _tracksIndexCache.Clear();
+
+        for (uint i = 0; i < _trackStore.GetNItems(); i++)
+        {
+            nint itemHandle = _trackStore.GetItem(i);
+
+            var gObj = (TrackGObject)
+                GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(itemHandle, false);
+
+            _tracksIndexCache[(int)i] = gObj.Model;
+        }
+    }
+
+    public void SortUIByName()
+    {
+        _trackStore.Sort(
+            (objA, objB) =>
+            {
+                var gObjA = (TrackGObject)
+                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objA, false);
+                var gObjB = (TrackGObject)
+                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objB, false);
+
+                var trackA = gObjA.Model;
+                var trackB = gObjB.Model;
+
+                return string.Compare(
+                    trackA.Title,
+                    trackB.Title,
+                    StringComparison.OrdinalIgnoreCase
+                );
+            }
+        );
+
+        RebuildIndexCache();
+    }
+
+    public void SortUIByNameReverse()
+    {
+        _trackStore.Sort(
+            (objA, objB) =>
+            {
+                var gObjA = (TrackGObject)
+                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objA, false);
+                var gObjB = (TrackGObject)
+                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objB, false);
+
+                var trackA = gObjA.Model;
+                var trackB = gObjB.Model;
+
+                return string.Compare(
+                    trackB.Title,
+                    trackA.Title,
+                    StringComparison.OrdinalIgnoreCase
+                );
+            }
+        );
+
+        RebuildIndexCache();
+    }
+
+    public void SortUIByArtist()
+    {
+        _trackStore.Sort(
+            (objA, objB) =>
+            {
+                var gObjA = (TrackGObject)
+                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objA, false);
+                var gObjB = (TrackGObject)
+                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objB, false);
+
+                var trackA = gObjA.Model;
+                var trackB = gObjB.Model;
+
+                return string.Compare(
+                    trackA.Artist,
+                    trackB.Artist,
+                    StringComparison.OrdinalIgnoreCase
+                );
+            }
+        );
+
+        RebuildIndexCache();
+    }
+
+    public void SortUIByDuration()
+    {
+        _trackStore.Sort(
+            (objA, objB) =>
+            {
+                var gObjA = (TrackGObject)
+                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objA, false);
+                var gObjB = (TrackGObject)
+                    GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(objB, false);
+
+                return gObjA.Model.Duration.CompareTo(gObjB.Model.Duration);
+            }
+        );
+
+        RebuildIndexCache();
+    }
+
     private string CollectAllText(Widget? parent)
     {
         if (parent == null)

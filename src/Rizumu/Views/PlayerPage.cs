@@ -73,9 +73,23 @@ class PlayerPage : IUpdatablePage
 
         // btnClick.OnClicked += (s, e) => _viewModel.IncrementCounter();
 
-        _viewModel.OnCurrentPlayListSorted += () =>
+        _viewModel.OnCurrentPlayListSorted += (criteria) =>
         {
-            _trackListWidget.UpdateTracks(_viewModel.PlaybackViewModel.GetCurrentPlaylist());
+            switch (criteria)
+            {
+                case "name":
+                    _trackListWidget.SortUIByName();
+                    break;
+                case "name-reverse":
+                    _trackListWidget.SortUIByNameReverse();
+                    break;
+                case "artist":
+                    _trackListWidget.SortUIByArtist();
+                    break;
+                case "duration":
+                    _trackListWidget.SortUIByDuration();
+                    break;
+            }
         };
 
         _pageHeader.OnSearchChanged += (text) =>
