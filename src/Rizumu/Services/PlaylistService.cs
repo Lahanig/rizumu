@@ -17,7 +17,21 @@ public class PlaylistService
         _musicPath = appSettings.MusicPath;
 
         _currentPlaylist = GeneratePlaylist(_musicPath);
-        SortCurrentPlaylistByName();
+        switch (appSettings.CurrentSortCriteria)
+        {
+            case "name":
+                SortCurrentPlaylistByName();
+                break;
+            case "name-reverse":
+                ReverseSortCurrentPlaylistByName();
+                break;
+            case "artist":
+                SortCurrentPlaylistByArtist();
+                break;
+            case "duration":
+                SortCurrentPlaylistByDuration();
+                break;
+        }
     }
 
     public int GetCurrentTrackIndex() => _currentTrackIndex;

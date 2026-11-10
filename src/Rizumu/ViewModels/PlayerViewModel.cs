@@ -1,3 +1,4 @@
+using Rizumu.Models;
 using Rizumu.Services;
 
 namespace Rizumu.ViewModels;
@@ -49,7 +50,7 @@ public class PlayerViewModel
         SettingsViewModel.SetCurrentSortCriteria(criteria);
     }
 
-    public void ExecutePlaylistSort(string criteria)
+    public void ExecutePlaylistSort(string criteria, Track? currentTrack)
     {
         switch (criteria)
         {
@@ -71,6 +72,8 @@ public class PlayerViewModel
                 break;
         }
 
+        if (currentTrack != null)
+            PlaybackViewModel.SetCurrentTrackIndex(currentTrack);
         SetCurrentSortCriteria(criteria);
         OnCurrentPlayListSorted?.Invoke(criteria);
     }

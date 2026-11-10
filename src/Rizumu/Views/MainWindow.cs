@@ -105,7 +105,10 @@ public class MainWindow
                     0,
                     () =>
                     {
-                        _viewModel.Player.ExecutePlaylistSort(selectedTarget);
+                        _viewModel.Player.ExecutePlaylistSort(
+                            selectedTarget,
+                            _viewModel.PlaybackViewModel.GetCurrentTrack()
+                        );
                         return false;
                     }
                 );
