@@ -60,15 +60,23 @@ public class PlayerViewModel
                 break;
             case "name-reverse":
                 Console.WriteLine("Sort by name(Z-A)");
-                _playlistService.ReverseSortCurrentPlaylistByName();
+                _playlistService.SortCurrentPlaylistByNameReverse();
                 break;
             case "artist":
                 Console.WriteLine("Sort by artist");
                 _playlistService.SortCurrentPlaylistByArtist();
                 break;
+            case "artist-reverse":
+                Console.WriteLine("Sort by artist desc");
+                _playlistService.SortCurrentPlaylistByArtistReverse();
+                break;
             case "duration":
                 Console.WriteLine("Sort by duration");
                 _playlistService.SortCurrentPlaylistByDuration();
+                break;
+            case "duration-reverse":
+                Console.WriteLine("Sort by duration desc");
+                _playlistService.SortCurrentPlaylistByDurationReverse();
                 break;
         }
 

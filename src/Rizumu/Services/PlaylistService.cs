@@ -23,13 +23,19 @@ public class PlaylistService
                 SortCurrentPlaylistByName();
                 break;
             case "name-reverse":
-                ReverseSortCurrentPlaylistByName();
+                SortCurrentPlaylistByNameReverse();
                 break;
             case "artist":
                 SortCurrentPlaylistByArtist();
                 break;
+            case "artist-reverse":
+                SortCurrentPlaylistByArtistReverse();
+                break;
             case "duration":
                 SortCurrentPlaylistByDuration();
+                break;
+            case "duration-reverse":
+                SortCurrentPlaylistByDurationReverse();
                 break;
         }
     }
@@ -56,7 +62,7 @@ public class PlaylistService
         return _currentPlaylist;
     }
 
-    public List<Track> ReverseSortCurrentPlaylistByName()
+    public List<Track> SortCurrentPlaylistByNameReverse()
     {
         _currentPlaylist.Sort(
             (trackA, trackB) =>
@@ -73,11 +79,28 @@ public class PlaylistService
         return _currentPlaylist;
     }
 
+    public List<Track> SortCurrentPlaylistByDurationReverse()
+    {
+        _currentPlaylist.Sort((trackA, trackB) => trackB.Duration.CompareTo(trackA.Duration));
+
+        return _currentPlaylist;
+    }
+
     public List<Track> SortCurrentPlaylistByArtist()
     {
         _currentPlaylist.Sort(
             (trackA, trackB) =>
                 string.Compare(trackA.Artist, trackB.Artist, StringComparison.OrdinalIgnoreCase)
+        );
+
+        return _currentPlaylist;
+    }
+
+    public List<Track> SortCurrentPlaylistByArtistReverse()
+    {
+        _currentPlaylist.Sort(
+            (trackA, trackB) =>
+                string.Compare(trackB.Artist, trackA.Artist, StringComparison.OrdinalIgnoreCase)
         );
 
         return _currentPlaylist;

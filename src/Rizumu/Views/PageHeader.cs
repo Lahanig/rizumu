@@ -46,7 +46,9 @@ public class PageHeader
         menuModel.Append("By name(A-Z)", "app.sort('name')");
         menuModel.Append("By name(Z-A)", "app.sort('name-reverse')");
         menuModel.Append("By artist", "app.sort('artist')");
+        menuModel.Append("By artist(desc)", "app.sort('artist-reverse')");
         menuModel.Append("By duration", "app.sort('duration')");
+        menuModel.Append("By duration(desc)", "app.sort('duration-reverse')");
 
         var sortPlaylistBtn = Gtk.MenuButton.New();
         // Button.NewFromIconName("view-list-ordered-symbolic");
