@@ -7,6 +7,7 @@ public class PageHeader
     private readonly CenterBox _rootBox;
     private readonly SearchEntry _searchEntry;
     private readonly Popover _searchPopover;
+    private readonly MenuButton _sortPlaylistBtn;
 
     // private readonly Popover _sortPopover;
 
@@ -50,13 +51,14 @@ public class PageHeader
         menuModel.Append("By duration", "app.sort('duration')");
         menuModel.Append("By duration(desc)", "app.sort('duration-reverse')");
 
-        var sortPlaylistBtn = Gtk.MenuButton.New();
-        // Button.NewFromIconName("view-list-ordered-symbolic");
-        sortPlaylistBtn.SetIconName("view-list-ordered-symbolic");
-        sortPlaylistBtn.AddCssClass("rizumu-btn");
-        horiznotalBox.Append(sortPlaylistBtn);
+        _sortPlaylistBtn = Gtk.MenuButton.New();
 
-        sortPlaylistBtn.SetMenuModel(menuModel);
+        // Button.NewFromIconName("view-list-ordered-symbolic");
+        _sortPlaylistBtn.SetIconName("view-list-ordered-symbolic");
+        _sortPlaylistBtn.AddCssClass("rizumu-btn");
+        horiznotalBox.Append(_sortPlaylistBtn);
+
+        _sortPlaylistBtn.SetMenuModel(menuModel);
 
         // _sortPopover = Popover.New();
         // _sortPopover.SetParent(sortPlaylistBtn);
@@ -101,6 +103,32 @@ public class PageHeader
     public void AddSearchShortcut(Window mainWindow)
     {
         var controller = ShortcutController.New();
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("<Control>s"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        _sortPlaylistBtn.Activate();
+                        return true;
+                    }
+                )
+            )
+        );
+
+        controller.AddShortcut(
+            Shortcut.New(
+                ShortcutTrigger.ParseString("<Alt>s"),
+                CallbackAction.New(
+                    (windget, args) =>
+                    {
+                        _sortPlaylistBtn.Activate();
+                        return true;
+                    }
+                )
+            )
+        );
 
         controller.AddShortcut(
             Shortcut.New(
