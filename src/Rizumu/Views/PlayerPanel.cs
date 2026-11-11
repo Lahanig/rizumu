@@ -405,7 +405,7 @@ class PlayerPanelWidget
         return time.ToString(@"mm\:ss");
     }
 
-    private void SeekSlider(float step, Scale slider)
+    private void SeekSlider(float step, Scale slider, bool isSeekTrack = false)
     {
         Adjustment adjustment = slider.GetAdjustment();
 
@@ -419,7 +419,8 @@ class PlayerPanelWidget
 
         Console.WriteLine($"INFO: Seek slider to: {targetPosition}.");
 
-        OnSliderSeeked?.Invoke(targetPosition);
+        if (isSeekTrack)
+            OnSliderSeeked?.Invoke(targetPosition);
     }
 
     public void AddSliderShortcuts(Window mainWindow)
@@ -486,7 +487,7 @@ class PlayerPanelWidget
                 CallbackAction.New(
                     (windget, args) =>
                     {
-                        SeekSlider(SeekStepSeconds, _trackSlider);
+                        SeekSlider(SeekStepSeconds, _trackSlider, isSeekTrack: true);
                         return true;
                     }
                 )
@@ -499,7 +500,7 @@ class PlayerPanelWidget
                 CallbackAction.New(
                     (windget, args) =>
                     {
-                        SeekSlider(-SeekStepSeconds, _trackSlider);
+                        SeekSlider(-SeekStepSeconds, _trackSlider, isSeekTrack: true);
                         return true;
                     }
                 )
