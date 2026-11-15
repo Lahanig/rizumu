@@ -16,8 +16,8 @@ public class MainViewModel
     public PlaybackViewModel PlaybackViewModel { get; }
     public SettingsViewModel SettingsViewModel { get; }
 
-    public PlayerViewModel Player { get; }
-    public SettingsPageViewModel Settings { get; }
+    public PlayerViewModel PlayerPage { get; }
+    public SettingsPageViewModel SettingsPage { get; }
 
     public MainViewModel()
     {
@@ -38,12 +38,12 @@ public class MainViewModel
             _settingsService
         );
 
-        Player = new PlayerViewModel(
+        PlayerPage = new PlayerViewModel(
             playbackViewModel: PlaybackViewModel,
             settingsViewModel: SettingsViewModel,
             playlistService: _playlistService
         );
-        Settings = new SettingsPageViewModel(_appModel);
+        SettingsPage = new SettingsPageViewModel(_appModel);
     }
 
     public void DisposeAudioService() => _audioService.Dispose();

@@ -58,10 +58,7 @@ class PlayerPage : IUpdatablePage
             "CurrentSortCriteria"
         );
 
-        if (sortCriteria == null)
-            sortCriteria = "name";
-
-        _trackListWidget = new TrackListWidget(sortCriteria);
+        _trackListWidget = new TrackListWidget(sortCriteria ?? "name");
 
         _trackListWidget.Widget.SetVexpand(true);
         _trackListWidget.Widget.SetValign(Gtk.Align.Fill);

@@ -42,8 +42,8 @@ public class MainWindow
         _appPages.SetHexpand(true);
         _appPages.SetVexpand(true);
 
-        var playerPage = new PlayerPage(_viewModel.Player);
-        var settingsPage = new SettingsPage(_viewModel.Settings);
+        var playerPage = new PlayerPage(_viewModel.PlayerPage);
+        var settingsPage = new SettingsPage(_viewModel.SettingsPage);
 
         _appPages.AddTitled(playerPage.Widget, "player_screen", "Media library");
         _appPages.AddTitled(settingsPage.Widget, "settins_page", "Settings");
@@ -90,7 +90,9 @@ public class MainWindow
             name: "sort",
             parameterType: GLib.VariantType.New("s"),
             state: GLib.Variant.NewString(
-                _viewModel.SettingsViewModel.GetAllSettings().CurrentSortCriteria
+                _viewModel.SettingsViewModel.GetSettingsPropertyByName<string>(
+                    "CurrentSortCriteria"
+                ) ?? "name"
             ) //default variant
         );
 
@@ -105,7 +107,7 @@ public class MainWindow
                     0,
                     () =>
                     {
-                        _viewModel.Player.ExecutePlaylistSort(
+                        _viewModel.PlayerPage.ExecutePlaylistSort(
                             selectedTarget,
                             _viewModel.PlaybackViewModel.GetCurrentTrack()
                         );
