@@ -151,7 +151,7 @@ public class SettingsService
 
         File.WriteAllText(_configFilePath, jsonString);
 
-        Console.WriteLine("[INFO] Config saved");
+        Console.WriteLine("INFO: Config saved");
     }
 }
 

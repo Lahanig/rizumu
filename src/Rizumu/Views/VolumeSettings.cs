@@ -82,16 +82,13 @@ class VolumeSettingsWidget
 
         _trackSlider.OnValueChanged += (s, args) =>
         {
-            // if (_isUserDragging)
-            // {
             float volume = (float)_trackSlider.GetValue();
 
             OnVolumeUpdated?.Invoke(volume);
 
             UpdateGui(volume);
 
-            Console.WriteLine($"[INFO] Volume updated on {volume}");
-            // }
+            Console.WriteLine($"INFO: Volume updated on {volume}");
         };
 
         vertBox.Append(_trackSlider);

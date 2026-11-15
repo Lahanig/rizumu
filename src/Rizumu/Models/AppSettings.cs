@@ -1,7 +1,12 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json.Serialization;
 
 namespace Rizumu.Models;
 
+[DynamicallyAccessedMembers(
+    DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.NonPublicProperties
+)]
 public class AppSettings
 {
     [JsonPropertyName("music_path")]
