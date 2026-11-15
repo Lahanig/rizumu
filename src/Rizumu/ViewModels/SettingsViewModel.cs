@@ -14,14 +14,9 @@ public class SettingsViewModel
 
     public AppSettings GetAllSettings() => _settingsService.GetAllSettings();
 
-    private void SetSettingsByName(string settingsName)
-    {
-        //todo: make this
-    }
+    public T? GetSettingsPropertyByName<T>(string propertyName) =>
+        _settingsService.GetSettingsPropertyByName<T>(propertyName);
 
-    public void SetCurrentSortCriteria(string sortCriteria)
-    {
-        _settingsService.GetAllSettings().CurrentSortCriteria = sortCriteria;
-        _settingsService.Save();
-    }
+    public void SetSettingsPropertyByName(string propertyName, object value) =>
+        _settingsService.SetSettingsPropertyByName(propertyName, value);
 }

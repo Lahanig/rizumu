@@ -47,7 +47,7 @@ public class PlayerViewModel
 
     public void SetCurrentSortCriteria(string criteria)
     {
-        SettingsViewModel.SetCurrentSortCriteria(criteria);
+        SettingsViewModel.SetSettingsPropertyByName("CurrentSortCriteria", criteria);
     }
 
     public void ExecutePlaylistSort(string criteria, Track? currentTrack)

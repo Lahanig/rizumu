@@ -54,9 +54,14 @@ class PlayerPage : IUpdatablePage
             _viewModel.PrevTrack();
         };
 
-        _trackListWidget = new TrackListWidget(
-            _viewModel.SettingsViewModel.GetAllSettings().CurrentSortCriteria
+        string? sortCriteria = _viewModel.SettingsViewModel.GetSettingsPropertyByName<string>(
+            "CurrentSortCriteria"
         );
+
+        if (sortCriteria == null)
+            sortCriteria = "name";
+
+        _trackListWidget = new TrackListWidget(sortCriteria);
 
         _trackListWidget.Widget.SetVexpand(true);
         _trackListWidget.Widget.SetValign(Gtk.Align.Fill);

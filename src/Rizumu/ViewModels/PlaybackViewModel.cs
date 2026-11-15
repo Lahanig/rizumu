@@ -16,7 +16,7 @@ public class PlaybackViewModel
 
     public float CurrentSeconds => _audioService.GetCurrentSeconds();
     public float TotalSeconds => _audioService.GetTotalSeconds();
-    public float CurrentVolume => _settingsService.GetAllSettings().CurrentVolume;
+    public float CurrentVolume => _settingsService.GetSettingsPropertyByName<int>("CurrentVolume");
 
     // public event Action? OnStateChanged;
 
@@ -44,7 +44,7 @@ public class PlaybackViewModel
             _isPlaying = false;
             OnTrackFinished?.Invoke();
 
-            if (_settingsService.GetAllSettings().PlayNextTrackOnFinish)
+            if (_settingsService.GetSettingsPropertyByName<bool>("PlayNextTrackOnFinish"))
             {
                 NextTrack();
             }
@@ -176,8 +176,7 @@ public class PlaybackViewModel
 
     public void SetVolume(float newVolume)
     {
-        _settingsService.GetAllSettings().CurrentVolume = (int)newVolume;
-        _settingsService.Save();
+        _settingsService.SetSettingsPropertyByName("CurrentVolume", (int)newVolume);
 
         _audioService.SetVolume(newVolume / 100f);
     }

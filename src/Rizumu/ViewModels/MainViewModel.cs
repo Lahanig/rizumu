@@ -1,3 +1,4 @@
+using System.Reflection;
 using Rizumu.Models;
 using Rizumu.Services;
 
@@ -25,7 +26,9 @@ public class MainViewModel
 
         _settingsService = new SettingsService(_appSettings);
         _playlistService = new PlaylistService(_settingsService.GetAllSettings());
-        _audioService = new RaylibAudioService(_settingsService.GetAllSettings().CurrentVolume);
+        _audioService = new RaylibAudioService(
+            _settingsService.GetSettingsPropertyByName<int>("CurrentVolume")
+        );
 
         SettingsViewModel = new SettingsViewModel(_settingsService);
 

@@ -35,6 +35,60 @@ public class SettingsService
         // Console.WriteLine($"{_appSettings.CurrentVolume} {_appSettings.MusicPath}");
     }
 
+    public T? GetSettingsPropertyByName<T>(string propertyName)
+    {
+        Load();
+
+        if (_appSettings == null)
+            throw new ArgumentNullException(nameof(_appSettings));
+
+        BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+        PropertyInfo? prop = _appSettings.GetType().GetProperty(propertyName, flags);
+
+        if (prop == null)
+            throw new ArgumentException(
+                $"Property '{propertyName}' not found on {_appSettings.GetType().Name}."
+            );
+
+        object? value = prop.GetValue(_appSettings);
+
+        return value == null ? default : (T)value;
+    }
+
+    public void SetSettingsPropertyByName(string propertyName, object value)
+    {
+        if (_appSettings == null)
+            throw new ArgumentNullException(nameof(_appSettings));
+
+        if (string.IsNullOrWhiteSpace(propertyName))
+            throw new ArgumentException("Property name cannot be empty.", nameof(propertyName));
+
+        BindingFlags flags =
+            BindingFlags.Public
+            | BindingFlags.NonPublic
+            | BindingFlags.Instance
+            | BindingFlags.IgnoreCase;
+        PropertyInfo? prop = _appSettings.GetType().GetProperty(propertyName, flags);
+
+        if (prop == null)
+            throw new ArgumentException(
+                $"Property '{propertyName}' not found on {_appSettings.GetType().Name}."
+            );
+
+        if (!prop.CanWrite)
+            throw new InvalidOperationException(
+                $"Property '{propertyName}' is read-only and cannot be set."
+            );
+
+        Type targetType = Nullable.GetUnderlyingType(prop.PropertyType) ?? prop.PropertyType;
+
+        object? safeValue = (value == null) ? null : Convert.ChangeType(value, targetType);
+
+        prop.SetValue(_appSettings, safeValue);
+
+        Save();
+    }
+
     public void UpdateFrom(AppSettings freshData)
     {
         if (freshData == null)

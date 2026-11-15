@@ -13,9 +13,14 @@ public class Track
     {
         var settingsService = new SettingsService(appSettings);
 
-        string unknownPlaceholder = settingsService.GetAllSettings().UnknownPlaceholder;
+        string? unknownPlaceholder = settingsService.GetSettingsPropertyByName<string>(
+            "UnknownPlaceholder"
+        );
 
-        Title = unknownPlaceholder;
-        Artist = unknownPlaceholder;
+        if (unknownPlaceholder != null)
+        {
+            Title = unknownPlaceholder;
+            Artist = unknownPlaceholder;
+        }
     }
 }
