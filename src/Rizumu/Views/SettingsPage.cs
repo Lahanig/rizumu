@@ -1,5 +1,6 @@
 using Gtk;
 using Rizumu.Interfaces;
+using Rizumu.Models;
 using Rizumu.ViewModels;
 
 namespace Rizumu.Views;
@@ -9,7 +10,8 @@ class SettingsPage : IUpdatablePage
     public Box Widget { get; }
 
     private readonly SettingsPageViewModel _viewModel;
-    private readonly Label _lblText;
+
+    public event System.Action? ToggleSidebarRequested;
 
     public SettingsPage(SettingsPageViewModel viewModel)
     {
@@ -21,24 +23,36 @@ class SettingsPage : IUpdatablePage
         Widget.MarginStart = 20;
         Widget.MarginEnd = 20;
 
-        _lblText = Label.New(_viewModel.LabelText);
+        PageHeader pageHeader = new("Settings", showSortButton: false, showSearch: false);
+        Widget.Append(pageHeader.Widget);
 
-        Widget.Append(_lblText);
+        pageHeader.ToggleSidebarRequested += () =>
+        {
+            ToggleSidebarRequested?.Invoke();
+        };
 
-        var btnIncrement = Button.NewWithLabel("Increment");
-        btnIncrement.SetHalign(Align.Center);
+        SettingsListFieldRow SettingsListField = new(
+            _viewModel.SettingsViewModel,
+            SettingsListType.Switch,
+            "PlayNextTrackOnFinish",
+            title: "Play Next Track On Finish",
+            description: "Description"
+        );
+        // SettingsListField.Widget.AddCssClass("frame");
+        Widget.Append(SettingsListField.Widget);
 
-        Widget.Append(btnIncrement);
-
-        Widget.Append(Label.New("This is settings page"));
-
-        btnIncrement.OnClicked += (s, e) => _viewModel.IncrementCounter();
+        SettingsListFieldRow SettingsListField2 = new(
+            _viewModel.SettingsViewModel,
+            SettingsListType.Switch
+        );
+        // SettingsListField2.Widget.AddCssClass("frame");
+        Widget.Append(SettingsListField2.Widget);
 
         _viewModel.OnStateChanged += UpdateGui;
     }
 
     public void UpdateGui()
     {
-        _lblText.SetText(_viewModel.LabelText);
+        //some
     }
 }

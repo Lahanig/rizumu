@@ -16,7 +16,7 @@ public class PageHeader
     public event Action? ToggleSidebarRequested;
     public event Action<string>? OnSearchChanged;
 
-    public PageHeader(string pageTitle)
+    public PageHeader(string pageTitle, bool showSortButton = true, bool showSearch = true)
     {
         _rootBox = CenterBox.New();
         // pageTitleContainer.Halign = Align.Center;
@@ -56,7 +56,9 @@ public class PageHeader
         // Button.NewFromIconName("view-list-ordered-symbolic");
         _sortPlaylistBtn.SetIconName("view-list-ordered-symbolic");
         _sortPlaylistBtn.AddCssClass("rizumu-btn");
-        horiznotalBox.Append(_sortPlaylistBtn);
+
+        if (showSortButton)
+            horiznotalBox.Append(_sortPlaylistBtn);
 
         _sortPlaylistBtn.SetMenuModel(menuModel);
 
@@ -69,7 +71,9 @@ public class PageHeader
         // var searchTrack = Button.NewWithLabel("🔍");
         var searchTrackBtn = Button.NewFromIconName("edit-find-symbolic");
         searchTrackBtn.GetStyleContext().AddClass("rizumu-btn");
-        horiznotalBox.Append(searchTrackBtn);
+
+        if (showSearch)
+            horiznotalBox.Append(searchTrackBtn);
 
         _searchPopover = Popover.New();
         _searchPopover.SetParent(searchTrackBtn);

@@ -70,9 +70,9 @@ public class MainWindow
         sidebarRevealer.TransitionType = RevealerTransitionType.SlideLeft;
         sidebarRevealer.TransitionDuration = 250;
 
-        sidebarRevealer.RevealChild = _viewModel
-            .SettingsViewModel.GetAllSettings()
-            .ShowSidebarOnStartup;
+        sidebarRevealer.RevealChild = _viewModel.SettingsViewModel.GetSettingsPropertyByName<bool>(
+            "ShowSidebarOnStartup"
+        );
 
         sidebarRevealer.SetChild(sideBarContainer);
 
@@ -82,6 +82,11 @@ public class MainWindow
         _window.SetChild(mainLayout);
 
         playerPage.ToggleSidebarRequested += () =>
+        {
+            sidebarRevealer.RevealChild = !sidebarRevealer.RevealChild;
+        };
+
+        settingsPage.ToggleSidebarRequested += () =>
         {
             sidebarRevealer.RevealChild = !sidebarRevealer.RevealChild;
         };

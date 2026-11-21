@@ -43,7 +43,7 @@ public class MainViewModel
             settingsViewModel: SettingsViewModel,
             playlistService: _playlistService
         );
-        SettingsPage = new SettingsPageViewModel(_appModel);
+        SettingsPage = new SettingsPageViewModel(SettingsViewModel);
     }
 
     public void DisposeAudioService() => _audioService.Dispose();
