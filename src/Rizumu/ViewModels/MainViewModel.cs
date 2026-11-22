@@ -10,7 +10,6 @@ public class MainViewModel
     private readonly PlaylistService _playlistService;
     private readonly SettingsService _settingsService;
 
-    private readonly AppModel _appModel;
     private readonly AppSettings _appSettings;
 
     public PlaybackViewModel PlaybackViewModel { get; }
@@ -21,7 +20,6 @@ public class MainViewModel
 
     public MainViewModel()
     {
-        _appModel = new AppModel();
         _appSettings = new AppSettings();
 
         _settingsService = new SettingsService(_appSettings);

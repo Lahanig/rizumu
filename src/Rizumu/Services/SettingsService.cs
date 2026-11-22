@@ -35,6 +35,17 @@ public class SettingsService
         // Console.WriteLine($"{_appSettings.CurrentVolume} {_appSettings.MusicPath}");
     }
 
+    public bool CheckPathIsValid(string path)
+    {
+        bool result = false;
+        if (Directory.Exists(path))
+        {
+            return true;
+        }
+
+        return result;
+    }
+
     public T? GetSettingsPropertyByName<T>(string propertyName)
     {
         Load();

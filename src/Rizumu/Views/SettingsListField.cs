@@ -87,7 +87,7 @@ public class SettingsListFieldRow
             var parentWindow = _settingsFieldFileDialogBtn.GetRoot() as Gtk.Window;
 
             var dialog = FileDialog.New();
-            dialog.Title = "Select music folder";
+            dialog.Title = "Select music directory";
             dialog.Modal = true;
 
             var initialFolder = FileHelper.NewForPath(
@@ -97,14 +97,17 @@ public class SettingsListFieldRow
 
             try
             {
-                Gio.File? folder = await dialog.SelectFolderAsync(parentWindow);
+                Gio.File? dir = await dialog.SelectFolderAsync(parentWindow);
 
-                if (folder is not null)
+                if (dir is not null)
                 {
-                    string? resultPath = folder.GetPath();
+                    string? resultPath = dir.GetPath();
                     if (AppSettingsFieldName != null && resultPath != null)
                     {
-                        _settingsViewModel.SetSettingsPropertyByName("MusicPath", resultPath);
+                        _settingsViewModel.SetSettingsPropertyByName(
+                            AppSettingsFieldName,
+                            resultPath
+                        );
                         GLib.Functions.TimeoutAdd(
                             0,
                             100,

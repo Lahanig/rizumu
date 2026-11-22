@@ -12,6 +12,8 @@ public class SettingsViewModel
         _settingsService = settingsService;
     }
 
+    public bool CheckPathIsValid(string path) => _settingsService.CheckPathIsValid(path);
+
     public AppSettings GetAllSettings() => _settingsService.GetAllSettings();
 
     public T? GetSettingsPropertyByName<T>(string propertyName) =>
