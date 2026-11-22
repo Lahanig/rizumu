@@ -72,7 +72,6 @@ class PlayerPage : IUpdatablePage
 
         _viewModel.OnMusicPathChanged += () =>
         {
-            Console.WriteLine(_viewModel.PlaybackViewModel.GetCurrentPlaylist(true)[2].Title);
             _trackListWidget.UpdateTracks(_viewModel.PlaybackViewModel.GetCurrentPlaylist(true));
         };
         // _trackListWidget.Widget.MarginBottom = 20;

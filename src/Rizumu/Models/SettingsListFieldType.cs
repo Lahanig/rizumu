@@ -1,6 +1,6 @@
 namespace Rizumu.Models;
 
-public enum SettingsListType
+public enum SettingsListFieldType
 {
     Switch,
     FileDialog,

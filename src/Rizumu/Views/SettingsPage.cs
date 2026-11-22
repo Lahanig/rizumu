@@ -33,7 +33,7 @@ class SettingsPage : IUpdatablePage
 
         SettingsListFieldRow SettingsListField3 = new(
             _viewModel.SettingsViewModel,
-            SettingsListType.FileDialog,
+            SettingsListFieldType.FileDialog,
             "MusicPath",
             title: "Music path",
             isUpdateTracks: true
@@ -43,7 +43,7 @@ class SettingsPage : IUpdatablePage
 
         SettingsListFieldRow SettingsListField2 = new(
             _viewModel.SettingsViewModel,
-            SettingsListType.Switch,
+            SettingsListFieldType.Switch,
             "ShowSidebarOnStartup",
             title: "Show sidebar on startup"
         );
@@ -52,7 +52,7 @@ class SettingsPage : IUpdatablePage
 
         SettingsListFieldRow SettingsListField = new(
             _viewModel.SettingsViewModel,
-            SettingsListType.Switch,
+            SettingsListFieldType.Switch,
             "PlayNextTrackOnFinish",
             title: "Play next track on finish",
             description: "Play the next track after the current one ends"

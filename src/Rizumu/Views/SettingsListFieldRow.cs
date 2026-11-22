@@ -21,13 +21,13 @@ public class SettingsListFieldRow
     public Widget Widget => _rootBox;
 
     public string? AppSettingsFieldName;
-    public SettingsListType Type;
+    public SettingsListFieldType Type;
     public event System.Action? OnClicked;
     public event System.Action? OnPathChanged;
 
     public SettingsListFieldRow(
         SettingsViewModel settingsViewModel,
-        SettingsListType widgetType = SettingsListType.Undefined,
+        SettingsListFieldType widgetType = SettingsListFieldType.Undefined,
         string? appSettingsFieldName = null,
         string title = "Text",
         string? description = null,
@@ -54,7 +54,7 @@ public class SettingsListFieldRow
         _settingsFieldDescription.Valign = Align.Center;
 
         vBox.Append(_settingsFieldTitle);
-        if (description != null || widgetType == SettingsListType.FileDialog)
+        if (description != null || widgetType == SettingsListFieldType.FileDialog)
         {
             vBox.Append(_settingsFieldDescription);
         }
@@ -63,14 +63,14 @@ public class SettingsListFieldRow
 
         _settingsFieldSwitch = Switch.New();
 
-        if (AppSettingsFieldName != null && widgetType == SettingsListType.Switch)
+        if (AppSettingsFieldName != null && widgetType == SettingsListFieldType.Switch)
             _settingsFieldSwitch.Active = _settingsViewModel.GetSettingsPropertyByName<bool>(
                 AppSettingsFieldName
             );
 
         _settingsFieldSwitch.OnNotify += (sender, args) =>
         {
-            if (AppSettingsFieldName != null && Type == SettingsListType.Switch)
+            if (AppSettingsFieldName != null && Type == SettingsListFieldType.Switch)
             {
                 _settingsViewModel.SetSettingsPropertyByName(
                     AppSettingsFieldName,
@@ -156,11 +156,11 @@ public class SettingsListFieldRow
         _settingsTypeWidget.Activate();
     }
 
-    private Widget SetSettingsTypeWidget(SettingsListType windgetType) =>
+    private Widget SetSettingsTypeWidget(SettingsListFieldType windgetType) =>
         windgetType switch
         {
-            SettingsListType.Switch => _settingsFieldSwitch,
-            SettingsListType.FileDialog => _settingsFieldFileDialogBtn,
+            SettingsListFieldType.Switch => _settingsFieldSwitch,
+            SettingsListFieldType.FileDialog => _settingsFieldFileDialogBtn,
             //SettingsListType.Order => _settingsFieldSwitch,
             _ => Label.New("type not set"),
         };
@@ -171,13 +171,13 @@ public class SettingsListFieldRow
         {
             switch (Type)
             {
-                case SettingsListType.Switch:
+                case SettingsListFieldType.Switch:
                     _settingsViewModel.SetSettingsPropertyByName(
                         AppSettingsFieldName,
                         _settingsFieldSwitch.Active
                     );
                     break;
-                case SettingsListType.FileDialog:
+                case SettingsListFieldType.FileDialog:
                     _settingsFieldDescription.SetText(
                         _settingsViewModel.GetSettingsPropertyByName<string>(AppSettingsFieldName)
                             ?? "Not selected"
