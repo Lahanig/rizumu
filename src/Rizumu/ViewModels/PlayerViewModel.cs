@@ -14,6 +14,7 @@ public class PlayerViewModel
 
     public event Action? OnStateChanged;
     public event Action<string>? OnCurrentPlayListSorted;
+    public event Action? OnMusicPathChanged;
 
     public PlayerViewModel(
         PlaybackViewModel playbackViewModel,
@@ -29,6 +30,11 @@ public class PlayerViewModel
     }
 
     public int GetCurrentTrackIndex() => _playlistService.GetCurrentTrackIndex();
+
+    public void UpdateTracks()
+    {
+        OnMusicPathChanged?.Invoke();
+    }
 
     public void NextTrack()
     {

@@ -87,8 +87,10 @@ public class PlaybackViewModel
     public void SetCurrentTrackIndex(Track currentTrack) =>
         _playlistService.SetCurrentTrack(currentTrack);
 
-    public List<Track> GetCurrentPlaylist()
+    public List<Track> GetCurrentPlaylist(bool isUpdatePlaylist = false)
     {
+        if (isUpdatePlaylist == true)
+            _playlistService.UpdateCurrentPlaylist();
         _currentPlaylist = _playlistService.GetCurrentPlaylist();
         return _currentPlaylist;
     }

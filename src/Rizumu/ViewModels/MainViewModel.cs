@@ -25,7 +25,7 @@ public class MainViewModel
         _appSettings = new AppSettings();
 
         _settingsService = new SettingsService(_appSettings);
-        _playlistService = new PlaylistService(_settingsService.GetAllSettings());
+        _playlistService = new PlaylistService(_settingsService);
         _audioService = new RaylibAudioService(
             _settingsService.GetSettingsPropertyByName<int>("CurrentVolume")
         );
@@ -43,7 +43,7 @@ public class MainViewModel
             settingsViewModel: SettingsViewModel,
             playlistService: _playlistService
         );
-        SettingsPage = new SettingsPageViewModel(SettingsViewModel);
+        SettingsPage = new SettingsPageViewModel(SettingsViewModel, PlayerPage);
     }
 
     public void DisposeAudioService() => _audioService.Dispose();

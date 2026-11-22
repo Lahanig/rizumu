@@ -31,22 +31,39 @@ class SettingsPage : IUpdatablePage
             ToggleSidebarRequested?.Invoke();
         };
 
+        SettingsListFieldRow SettingsListField3 = new(
+            _viewModel.SettingsViewModel,
+            SettingsListType.FileDialog,
+            "MusicPath",
+            title: "Music path",
+            isUpdateTracks: true
+        );
+        // SettingsListField2.Widget.AddCssClass("frame");
+        Widget.Append(SettingsListField3.Widget);
+
+        SettingsListFieldRow SettingsListField2 = new(
+            _viewModel.SettingsViewModel,
+            SettingsListType.Switch,
+            "ShowSidebarOnStartup",
+            title: "Show sidebar on startup"
+        );
+        // SettingsListField.Widget.AddCssClass("frame");
+        Widget.Append(SettingsListField2.Widget);
+
         SettingsListFieldRow SettingsListField = new(
             _viewModel.SettingsViewModel,
             SettingsListType.Switch,
             "PlayNextTrackOnFinish",
-            title: "Play Next Track On Finish",
-            description: "Description"
+            title: "Play next track on finish",
+            description: "Play the next track after the current one ends"
         );
         // SettingsListField.Widget.AddCssClass("frame");
         Widget.Append(SettingsListField.Widget);
 
-        SettingsListFieldRow SettingsListField2 = new(
-            _viewModel.SettingsViewModel,
-            SettingsListType.Switch
-        );
-        // SettingsListField2.Widget.AddCssClass("frame");
-        Widget.Append(SettingsListField2.Widget);
+        SettingsListField3.OnPathChanged += () =>
+        {
+            _viewModel.UpdateTracks();
+        };
 
         _viewModel.OnStateChanged += UpdateGui;
     }

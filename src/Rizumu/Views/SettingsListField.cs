@@ -1,3 +1,4 @@
+using Gio;
 using Gtk;
 using Rizumu.Models;
 using Rizumu.ViewModels;
@@ -15,22 +16,27 @@ public class SettingsListFieldRow
 
     private readonly Widget _settingsTypeWidget;
     private readonly Switch _settingsFieldSwitch;
+    private readonly Button _settingsFieldFileDialogBtn;
 
     public Widget Widget => _rootBox;
 
     public string? AppSettingsFieldName;
+    public SettingsListType Type;
     public event System.Action? OnClicked;
+    public event System.Action? OnPathChanged;
 
     public SettingsListFieldRow(
         SettingsViewModel settingsViewModel,
         SettingsListType widgetType = SettingsListType.Undefined,
         string? appSettingsFieldName = null,
         string title = "Text",
-        string? description = null
+        string? description = null,
+        bool isUpdateTracks = false
     )
     {
         _settingsViewModel = settingsViewModel;
         AppSettingsFieldName = appSettingsFieldName;
+        Type = widgetType;
         _rootBox = Box.New(Orientation.Horizontal, 0);
         _rootBox.Halign = Align.Fill;
 
@@ -48,7 +54,7 @@ public class SettingsListFieldRow
         _settingsFieldDescription.Valign = Align.Center;
 
         vBox.Append(_settingsFieldTitle);
-        if (description != null)
+        if (description != null || widgetType == SettingsListType.FileDialog)
         {
             vBox.Append(_settingsFieldDescription);
         }
@@ -64,7 +70,7 @@ public class SettingsListFieldRow
 
         _settingsFieldSwitch.OnNotify += (sender, args) =>
         {
-            if (AppSettingsFieldName != null)
+            if (AppSettingsFieldName != null && Type == SettingsListType.Switch)
             {
                 _settingsViewModel.SetSettingsPropertyByName(
                     AppSettingsFieldName,
@@ -72,6 +78,57 @@ public class SettingsListFieldRow
                 );
             }
         };
+
+        _settingsFieldFileDialogBtn = Button.NewFromIconName("document-edit-symbolic");
+        _settingsFieldFileDialogBtn.AddCssClass("flat");
+
+        _settingsFieldFileDialogBtn.OnClicked += async (sender, args) =>
+        {
+            var parentWindow = _settingsFieldFileDialogBtn.GetRoot() as Gtk.Window;
+
+            var dialog = FileDialog.New();
+            dialog.Title = "Select music folder";
+            dialog.Modal = true;
+
+            var initialFolder = FileHelper.NewForPath(
+                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
+            );
+            dialog.InitialFolder = initialFolder;
+
+            try
+            {
+                Gio.File? folder = await dialog.SelectFolderAsync(parentWindow);
+
+                if (folder is not null)
+                {
+                    string? resultPath = folder.GetPath();
+                    if (AppSettingsFieldName != null && resultPath != null)
+                    {
+                        _settingsViewModel.SetSettingsPropertyByName("MusicPath", resultPath);
+                        GLib.Functions.TimeoutAdd(
+                            0,
+                            100,
+                            () =>
+                            {
+                                UpdateFields();
+                                return false;
+                            }
+                        );
+                        if (isUpdateTracks)
+                        {
+                            OnPathChanged?.Invoke();
+                        }
+                    }
+                    Console.WriteLine($"Selected path: {resultPath}");
+                }
+            }
+            catch (GLib.GException ex)
+            {
+                Console.WriteLine($"Selection cancelled or an error occurred: {ex.Message}");
+            }
+        };
+
+        UpdateFields();
 
         _settingsTypeWidget = SetSettingsTypeWidget(widgetType);
         _settingsTypeWidget.Halign = Align.End;
@@ -100,7 +157,30 @@ public class SettingsListFieldRow
         windgetType switch
         {
             SettingsListType.Switch => _settingsFieldSwitch,
+            SettingsListType.FileDialog => _settingsFieldFileDialogBtn,
             //SettingsListType.Order => _settingsFieldSwitch,
             _ => Label.New("type not set"),
         };
+
+    public void UpdateFields()
+    {
+        if (AppSettingsFieldName != null)
+        {
+            switch (Type)
+            {
+                case SettingsListType.Switch:
+                    _settingsViewModel.SetSettingsPropertyByName(
+                        AppSettingsFieldName,
+                        _settingsFieldSwitch.Active
+                    );
+                    break;
+                case SettingsListType.FileDialog:
+                    _settingsFieldDescription.SetText(
+                        _settingsViewModel.GetSettingsPropertyByName<string>(AppSettingsFieldName)
+                            ?? "Not selected"
+                    );
+                    break;
+            }
+        }
+    }
 }

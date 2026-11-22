@@ -5,19 +5,34 @@ namespace Rizumu.Services;
 
 public class PlaylistService
 {
-    private readonly AppSettings _appSettings;
-    private readonly String _musicPath;
+    private readonly SettingsService _settingsService;
+    private String _musicPath;
 
     private int _currentTrackIndex = -1;
     private List<Track> _currentPlaylist = [];
 
-    public PlaylistService(AppSettings appSettings)
+    public PlaylistService(SettingsService settingsService)
     {
-        _appSettings = appSettings;
-        _musicPath = appSettings.MusicPath;
+        _settingsService = settingsService;
+        _musicPath =
+            _settingsService.GetSettingsPropertyByName<string>("MusicPath")
+            ?? Environment.GetFolderPath(Environment.SpecialFolder.MyMusic);
 
+        UpdateCurrentPlaylist();
+    }
+
+    private void UpdateMusicPath()
+    {
+        _musicPath =
+            _settingsService.GetSettingsPropertyByName<string>("MusicPath")
+            ?? Environment.GetFolderPath(Environment.SpecialFolder.MyMusic);
+    }
+
+    public void UpdateCurrentPlaylist()
+    {
+        UpdateMusicPath();
         _currentPlaylist = GeneratePlaylist(_musicPath);
-        switch (appSettings.CurrentSortCriteria)
+        switch (_settingsService.GetSettingsPropertyByName<string>("CurrentSortCriteria"))
         {
             case "name":
                 SortCurrentPlaylistByName();
@@ -144,10 +159,12 @@ public class PlaylistService
             if (!Path.GetExtension(trackFile).Equals(".mp3", StringComparison.OrdinalIgnoreCase))
                 continue;
 
-            Track newTrack = new Track(_appSettings);
+            Track newTrack = new Track(_settingsService.GetAllSettings());
             newTrack.FilePath = trackFile;
             newTrack.Title = Path.GetFileNameWithoutExtension(trackFile);
-            newTrack.Artist = _appSettings.UnknownPlaceholder;
+            newTrack.Artist =
+                _settingsService.GetSettingsPropertyByName<string>("UnknownPlaceholder")
+                ?? "Unknown";
 
             try
             {
