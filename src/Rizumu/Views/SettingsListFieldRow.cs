@@ -62,6 +62,7 @@ public class SettingsListFieldRow
         _rootBox.Append(vBox);
 
         _settingsFieldSwitch = Switch.New();
+        _settingsFieldSwitch.Valign = Align.Center;
 
         if (AppSettingsFieldName != null && widgetType == SettingsListFieldType.Switch)
             _settingsFieldSwitch.Active = _settingsViewModel.GetSettingsPropertyByName<bool>(

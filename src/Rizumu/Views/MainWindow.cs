@@ -62,6 +62,7 @@ public class MainWindow
         _sideBar.SetSizeRequest(225, -1);
 
         var sideBarContainer = Box.New(Orientation.Vertical, 0);
+        sideBarContainer.MarginTop = 4;
         // sideBarContainer.AddCssClass("unified-sidebar");
         sideBarContainer.Append(sideBarTitle);
         sideBarContainer.Append(_sideBar);
