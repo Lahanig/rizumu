@@ -26,19 +26,6 @@ internal class Program
 
             var viewModel = new MainViewModel();
 
-            if (
-                !viewModel.SettingsViewModel.CheckPathIsValid(
-                    viewModel.SettingsViewModel.GetSettingsPropertyByName<string>("MusicPath")
-                        ?? "Music"
-                )
-            )
-            {
-                Directory.CreateDirectory(
-                    viewModel.SettingsViewModel.GetSettingsPropertyByName<string>("MusicPath")
-                        ?? "Music"
-                );
-            }
-
             var app = Application.New("org.lahanig.rizumu", Gio.ApplicationFlags.FlagsNone);
 
             app.OnActivate += (sender, e) =>

@@ -8,7 +8,7 @@ public class MainViewModel
 {
     private readonly RaylibAudioService _audioService;
     private readonly PlaylistService _playlistService;
-    private readonly SettingsService _settingsService;
+    public readonly SettingsService _settingsService;
 
     private readonly AppSettings _appSettings;
 

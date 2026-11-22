@@ -152,6 +152,9 @@ public class PlaylistService
 
     private List<Track> GeneratePlaylist(string musicPath)
     {
+        if (!Directory.Exists(musicPath))
+            Directory.CreateDirectory(musicPath);
+
         List<Track> newPlaylist = new List<Track>();
 
         foreach (string trackFile in Directory.GetFiles(musicPath))
