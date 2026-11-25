@@ -112,7 +112,7 @@ public class MainWindow
 
             GLib.Functions.TimeoutAdd(
                 0,
-                100,
+                300,
                 () =>
                 {
                     tracksLoadingPlaceholderWindow.Close();
