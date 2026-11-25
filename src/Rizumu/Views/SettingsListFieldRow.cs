@@ -89,6 +89,10 @@ public class SettingsListFieldRow
         _settingsFieldFileDialogBtn = Button.NewFromIconName("document-edit-symbolic");
         _settingsFieldFileDialogBtn.AddCssClass("flat");
 
+        // TracksLoadingPlaceholderWindow tracksLoadingPlaceholderWindow = new(
+        //     _settingsFieldFileDialogBtn
+        // );
+
         _settingsFieldFileDialogBtn.OnClicked += async (sender, args) =>
         {
             var parentWindow = _settingsFieldFileDialogBtn.GetRoot() as Gtk.Window;
@@ -115,12 +119,17 @@ public class SettingsListFieldRow
                             AppSettingsFieldName,
                             resultPath
                         );
+
+                        // tracksLoadingPlaceholderWindow.Popup();
+
                         GLib.Functions.TimeoutAdd(
                             0,
                             100,
                             () =>
                             {
                                 UpdateFields();
+
+                                // tracksLoadingPlaceholderWindow.Close();
                                 return false;
                             }
                         );

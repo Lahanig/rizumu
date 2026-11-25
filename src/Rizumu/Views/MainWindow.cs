@@ -80,7 +80,7 @@ public class MainWindow
         mainLayout.Append(sidebarRevealer);
         mainLayout.Append(_appPages);
 
-        _window.SetChild(mainLayout);
+        // _window.SetChild(mainLayout);
 
         playerPage.ToggleSidebarRequested += () =>
         {
@@ -90,6 +90,35 @@ public class MainWindow
         settingsPage.ToggleSidebarRequested += () =>
         {
             sidebarRevealer.RevealChild = !sidebarRevealer.RevealChild;
+        };
+
+        var overlay = Overlay.New();
+
+        overlay.SetChild(mainLayout);
+        // overlay.Visible = false;
+        overlay.Hexpand = true;
+        overlay.Vexpand = true;
+
+        // mainLayout.Hexpand = true;
+        // mainLayout.Vexpand = true;
+
+        TracksLoadingPlaceholderWindow tracksLoadingPlaceholderWindow = new(overlay);
+
+        _window.SetChild(overlay);
+
+        _viewModel.PlayerPage.OnMusicPathChanged += () =>
+        {
+            tracksLoadingPlaceholderWindow.Popup();
+
+            GLib.Functions.TimeoutAdd(
+                0,
+                100,
+                () =>
+                {
+                    tracksLoadingPlaceholderWindow.Close();
+                    return false;
+                }
+            );
         };
 
         var sortAction = Gio.SimpleAction.NewStateful(
