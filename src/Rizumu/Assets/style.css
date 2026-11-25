@@ -15,6 +15,14 @@
   background-color: @widow_bg_color;
 }
 
+.title-5 {
+  font-size: 1.15em;
+}
+
+.title-6 {
+  font-size: 1.05em;
+}
+
 .track-cover {
   border-radius: 8px;
   padding: 0;

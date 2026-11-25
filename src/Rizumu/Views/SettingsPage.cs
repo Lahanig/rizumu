@@ -23,7 +23,8 @@ class SettingsPage : IUpdatablePage
         Widget.MarginStart = 20;
         Widget.MarginEnd = 20;
 
-        PageHeader pageHeader = new("Settings", showSortButton: false, showSearch: false);
+        PageHeaderWidget pageHeader = new("Settings", showSortButton: false, showSearch: false);
+        pageHeader.Widget.MarginBottom = 0;
         Widget.Append(pageHeader.Widget);
 
         pageHeader.ToggleSidebarRequested += () =>
@@ -31,39 +32,48 @@ class SettingsPage : IUpdatablePage
             ToggleSidebarRequested?.Invoke();
         };
 
-        SettingsListFieldRow SettingsListField3 = new(
-            _viewModel.SettingsViewModel,
-            SettingsListFieldType.FileDialog,
-            "MusicPath",
-            title: "Music path",
-            isUpdateTracks: true
+        List<SettingsListField> pathSectionSheme = new();
+        pathSectionSheme.AddRange<SettingsListField>(
+            new SettingsListField(
+                SettingsListFieldType.FileDialog,
+                "MusicPath",
+                title: "Music path",
+                isUpdateTracks: true
+            )
         );
-        // SettingsListField2.Widget.AddCssClass("frame");
-        Widget.Append(SettingsListField3.Widget);
 
-        SettingsListFieldRow SettingsListField2 = new(
-            _viewModel.SettingsViewModel,
-            SettingsListFieldType.Switch,
-            "ShowSidebarOnStartup",
-            title: "Show sidebar on startup"
+        SettingsListWidget pathSection = new(
+            _viewModel,
+            "Paths",
+            "Specify paths for app directories",
+            pathSectionSheme
         );
+
         // SettingsListField.Widget.AddCssClass("frame");
-        Widget.Append(SettingsListField2.Widget);
+        Widget.Append(pathSection.Widget);
 
-        SettingsListFieldRow SettingsListField = new(
-            _viewModel.SettingsViewModel,
-            SettingsListFieldType.Switch,
-            "PlayNextTrackOnFinish",
-            title: "Play next track on finish",
-            description: "Play the next track after the current one ends"
+        List<SettingsListField> behaviorSectionSheme = new();
+        behaviorSectionSheme.AddRange<SettingsListField>(
+            new SettingsListField(
+                SettingsListFieldType.Switch,
+                "ShowSidebarOnStartup",
+                title: "Show sidebar on startup"
+            ),
+            new SettingsListField(
+                SettingsListFieldType.Switch,
+                "PlayNextTrackOnFinish",
+                title: "Play next track on finish",
+                description: "Play the next track after the current one ends"
+            )
         );
-        // SettingsListField.Widget.AddCssClass("frame");
-        Widget.Append(SettingsListField.Widget);
 
-        SettingsListField3.OnPathChanged += () =>
-        {
-            _viewModel.UpdateTracks();
-        };
+        SettingsListWidget behaviorSection = new(
+            _viewModel,
+            "Behavior",
+            fieldList: behaviorSectionSheme
+        );
+
+        Widget.Append(behaviorSection.Widget);
 
         _viewModel.OnStateChanged += UpdateGui;
     }

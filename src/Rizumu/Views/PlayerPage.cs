@@ -16,7 +16,7 @@ class PlayerPage : IUpdatablePage
 
     private readonly TrackListWidget _trackListWidget;
     private readonly PlayerPanelWidget _playerPanelWidget;
-    private readonly PageHeader _pageHeader;
+    private readonly PageHeaderWidget _pageHeader;
 
     public event Action? ToggleSidebarRequested;
 
@@ -33,7 +33,7 @@ class PlayerPage : IUpdatablePage
         Widget.Hexpand = true;
         Widget.Halign = Align.Fill;
 
-        _pageHeader = new PageHeader("Downloaded tracks");
+        _pageHeader = new PageHeaderWidget("Downloaded tracks");
 
         Widget.Append(_pageHeader.Widget);
 

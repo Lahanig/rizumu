@@ -39,8 +39,12 @@ public class SettingsListFieldRow
         Type = widgetType;
         _rootBox = Box.New(Orientation.Horizontal, 0);
         _rootBox.Halign = Align.Fill;
+        _rootBox.MarginTop = 2;
+        _rootBox.MarginBottom = 2;
+        _rootBox.MarginStart = 8;
+        _rootBox.MarginEnd = 8;
 
-        var vBox = Box.New(Orientation.Vertical, 0);
+        var vBox = Box.New(Orientation.Vertical, 2);
         vBox.Halign = Align.Start;
         vBox.Valign = Align.Center;
 
@@ -50,6 +54,7 @@ public class SettingsListFieldRow
 
         _settingsFieldDescription = Label.New(description ?? "Description");
         _settingsFieldDescription.AddCssClass("dim-label");
+        _settingsFieldDescription.AddCssClass("caption");
         _settingsFieldDescription.Halign = Align.Start;
         _settingsFieldDescription.Valign = Align.Center;
 
@@ -148,7 +153,6 @@ public class SettingsListFieldRow
 
         clickController.OnReleased += (s, args) =>
         {
-            Activate();
             OnClicked?.Invoke();
         };
     }

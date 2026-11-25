@@ -2,7 +2,7 @@ using Gtk;
 
 namespace Rizumu.Views;
 
-public class PageHeader
+public class PageHeaderWidget
 {
     private readonly CenterBox _rootBox;
     private readonly SearchEntry _searchEntry;
@@ -16,7 +16,7 @@ public class PageHeader
     public event Action? ToggleSidebarRequested;
     public event Action<string>? OnSearchChanged;
 
-    public PageHeader(string pageTitle, bool showSortButton = true, bool showSearch = true)
+    public PageHeaderWidget(string pageTitle, bool showSortButton = true, bool showSearch = true)
     {
         _rootBox = CenterBox.New();
         // pageTitleContainer.Halign = Align.Center;
