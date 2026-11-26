@@ -7,7 +7,8 @@ namespace Rizumu.Views;
 
 class TrackListWidget
 {
-    private readonly ScrolledWindow _rootBox;
+    private readonly Box _rootBox;
+    private readonly ScrolledWindow _scrolledWindow;
     private readonly ListBox _trackList;
     private readonly Gio.ListStore _trackStore;
 
@@ -24,16 +25,29 @@ class TrackListWidget
     {
         _currentSortCriteria = currentSortCriteria;
 
-        _rootBox = ScrolledWindow.New();
-        _rootBox.SetPolicy(PolicyType.Never, PolicyType.Automatic);
-        _rootBox.PropagateNaturalHeight = false;
-        // Widget.MaxContentHeight = 400;
-        _rootBox.HeightRequest = 150;
+        _rootBox = Box.New(Orientation.Vertical, 0);
+        _rootBox.AddCssClass("track-list-wrapper");
         _rootBox.Hexpand = true;
         _rootBox.Halign = Align.Fill;
+        _rootBox.Valign = Align.Fill;
+
+        _scrolledWindow = ScrolledWindow.New();
+        _scrolledWindow.SetPolicy(PolicyType.Never, PolicyType.Automatic);
+        _scrolledWindow.PropagateNaturalHeight = false;
+        // Widget.MaxContentHeight = 400;
+        // _scrolledWindow.HeightRequest = 150;
+        _scrolledWindow.Hexpand = true;
+        _scrolledWindow.Vexpand = true;
+        _scrolledWindow.Halign = Align.Fill;
+        _scrolledWindow.Valign = Align.Fill;
+
+        _rootBox.Append(_scrolledWindow);
 
         _trackList = ListBox.New();
         _trackList.SelectionMode = SelectionMode.Single;
+        _trackList.AddCssClass("navigation-sidebar");
+        // _trackList.AddCssClass("track-list-wrapper");
+        // _trackList.AddCssClass("rich-list");
 
         _trackStore = Gio.ListStore.New(TrackGObject.GetGType());
 
@@ -43,12 +57,12 @@ class TrackListWidget
 
         var listWrapper = Gtk.Box.New(Gtk.Orientation.Vertical, 0);
 
-        listWrapper.GetStyleContext().AddClass("track-list-wrapper");
+        // listWrapper.AddCssClass("track-list-wrapper");
         listWrapper.SetOverflow(Gtk.Overflow.Hidden);
 
         listWrapper.Append(_trackList);
 
-        _rootBox.SetChild(listWrapper);
+        _scrolledWindow.SetChild(listWrapper);
 
         _trackList.SetFilterFunc(FilterRow);
 
