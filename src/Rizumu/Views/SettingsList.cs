@@ -51,11 +51,12 @@ public class SettingsListWidget
         }
 
         var settingsListWrapper = Box.New(Orientation.Vertical, 0);
-        settingsListWrapper.AddCssClass("track-list-wrapper");
+        // settingsListWrapper.AddCssClass("track-list-wrapper");
         settingsListWrapper.SetOverflow(Overflow.Hidden);
 
         _listBox = ListBox.New();
         _listBox.SelectionMode = SelectionMode.None;
+        _listBox.AddCssClass("boxed-list");
         settingsListWrapper.Append(_listBox);
 
         if (_fieldList != null)
