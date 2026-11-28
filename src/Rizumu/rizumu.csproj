@@ -43,7 +43,6 @@
 
     <EmbeddedResource Include="Assets/style.css" />
     <EmbeddedResource Include="Assets/gtk/style.css" />
-    <PackageReference Include="Tmds.DBus" Version="0.95.2" />
   </ItemGroup>
 
    <Target Name="DeleteLocalRaylib" AfterTargets="Publish">
