@@ -20,6 +20,8 @@ public class PlaybackViewModel
     public float TotalSeconds => _audioService.GetTotalSeconds();
     public float CurrentVolume => _settingsService.GetSettingsPropertyByName<int>("CurrentVolume");
 
+    public bool IsShuffleEnabled => _playlistService.GetIsShaffle();
+
     // public event Action? OnStateChanged;
 
     public event Action? OnPlayToggled;
@@ -67,18 +69,15 @@ public class PlaybackViewModel
             OnVolumeChangeRequested?.Invoke(volumePercent);
         };
 
-        // _mprisService.SetShuffleProvider(() => IsShuffleEnabled);
-        //
-        // _mprisService.ShuffleChangeRequested += isShuffle =>
-        // {
-        //     if (IsShuffleEnabled != isShuffle)
-        //     {
-        //         ToggleShuffle();
-        //     }
-        // };
+        _mprisService.SetShuffleProvider(() => IsShuffleEnabled);
 
-        // in app onBtnClick
-        // _mprisService.NotifyShuffleChanged(IsShuffleEnabled);
+        _mprisService.ShuffleChangeRequested += isShuffle =>
+        {
+            if (IsShuffleEnabled != isShuffle)
+            {
+                ToggleShuffle();
+            }
+        };
 
         _mprisService.PlayPauseRequested += () => TogglePlayCurrentTrack();
         _mprisService.PlayRequested += () => PlayCurrentTrack();
@@ -108,7 +107,7 @@ public class PlaybackViewModel
 
         if (nextTrack != null)
         {
-            SelectTrackAndPlay(nextTrack);
+            SelectTrackAndPlay(nextTrack, false);
             OnTrackChanged?.Invoke();
         }
     }
@@ -119,7 +118,7 @@ public class PlaybackViewModel
 
         if (prevTrack != null)
         {
-            SelectTrackAndPlay(prevTrack);
+            SelectTrackAndPlay(prevTrack, false);
             OnTrackChanged?.Invoke();
         }
     }
@@ -148,6 +147,23 @@ public class PlaybackViewModel
         return _currentPlaylist;
     }
 
+    public void ToggleShuffle()
+    {
+        if (!IsShuffleEnabled)
+            ShuffleCurrentPlaylist();
+        else
+        {
+            _playlistService.SetCurrentPlaylistByName("default", true);
+            _mprisService.NotifyShuffleChanged(false);
+        }
+    }
+
+    public void ShuffleCurrentPlaylist()
+    {
+        _playlistService.SetCurrentPlaylistByName("shuffle", isUpdatePlaylist: true);
+        _mprisService.NotifyShuffleChanged(true);
+    }
+
     public bool GetIsPlaying()
     {
         if (_isPlaying == null)
@@ -161,9 +177,12 @@ public class PlaybackViewModel
         }
     }
 
-    public void SelectTrackAndPlay(Track track)
+    public void SelectTrackAndPlay(Track track, bool isLoadFromLastPlaylistName = true)
     {
         Console.WriteLine($"INFO: Selected track: {track.Title}");
+
+        if (isLoadFromLastPlaylistName)
+            _playlistService.SetCurrentPlaylistByName("default", true);
 
         _playlistService.SetCurrentTrack(track);
         _audioService.LoadAndPlay(track.FilePath);

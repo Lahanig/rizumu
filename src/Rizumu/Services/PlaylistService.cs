@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using Rizumu.Models;
 
 namespace Rizumu.Services;
@@ -7,6 +9,12 @@ public class PlaylistService
 {
     private readonly SettingsService _settingsService;
     private String _musicPath;
+
+    private string _lastPlaylistName = "default";
+    private string _currentPlaylistName = "default";
+
+    private List<Track> _defaultPlaylist = [];
+    private List<Track> _shufflePlaylist = [];
 
     private int _currentTrackIndex = -1;
     private List<Track> _currentPlaylist = [];
@@ -18,7 +26,26 @@ public class PlaylistService
             _settingsService.GetSettingsPropertyByName<string>("MusicPath")
             ?? Environment.GetFolderPath(Environment.SpecialFolder.MyMusic);
 
+        _defaultPlaylist = GeneratePlaylist(_musicPath);
+        _shufflePlaylist = GeneratePlaylist(_musicPath);
+        ShufflePlaylist();
+
         UpdateCurrentPlaylist();
+    }
+
+    public bool GetIsShaffle()
+    {
+        if (_currentPlaylistName == "shuffle")
+            return true;
+        else
+            return false;
+    }
+
+    private List<Track> ShufflePlaylist()
+    {
+        Random.Shared.Shuffle(CollectionsMarshal.AsSpan(_shufflePlaylist));
+
+        return _shufflePlaylist;
     }
 
     private void UpdateMusicPath()
@@ -31,7 +58,16 @@ public class PlaylistService
     public void UpdateCurrentPlaylist()
     {
         UpdateMusicPath();
-        _currentPlaylist = GeneratePlaylist(_musicPath);
+        _currentPlaylist = GetPlaylistByName(_lastPlaylistName, true);
+
+        // foreach (var track in _currentPlaylist)
+        // {
+        //     Console.WriteLine(track.Title);
+        // }
+
+        if (_lastPlaylistName == "shuffle")
+            return;
+
         switch (_settingsService.GetSettingsPropertyByName<string>("CurrentSortCriteria"))
         {
             case "name":
@@ -53,6 +89,64 @@ public class PlaylistService
                 SortCurrentPlaylistByDurationReverse();
                 break;
         }
+    }
+
+    private List<Track> UpdatePlaylist(List<Track> playlist, string musicPath)
+    {
+        return playlist = GeneratePlaylist(musicPath);
+    }
+
+    public List<Track> GetPlaylistByName(string name, bool isUpdatePlaylist = false)
+    {
+        switch (name)
+        {
+            case "default":
+                if (isUpdatePlaylist)
+                    _defaultPlaylist = UpdatePlaylist(_defaultPlaylist, _musicPath);
+                return _defaultPlaylist;
+            case "shuffle":
+                if (isUpdatePlaylist)
+                {
+                    _shufflePlaylist = UpdatePlaylist(_shufflePlaylist, _musicPath);
+                    ShufflePlaylist();
+                }
+                return _shufflePlaylist;
+            default:
+                if (isUpdatePlaylist)
+                    _defaultPlaylist = UpdatePlaylist(_defaultPlaylist, _musicPath);
+                return _defaultPlaylist;
+        }
+    }
+
+    public void SetCurrentPlaylistFromLastName()
+    {
+        _currentPlaylist = GetPlaylistByName(_lastPlaylistName);
+    }
+
+    public void SetCurrentPlaylistName(string name, bool isSaveName)
+    {
+        _currentPlaylistName = name;
+
+        if (!isSaveName)
+        {
+            _lastPlaylistName = _currentPlaylistName;
+        }
+    }
+
+    public void SetCurrentPlaylistByName(
+        string name,
+        bool isSaveName = true,
+        bool isUpdatePlaylist = false
+    )
+    {
+        _currentPlaylistName = name;
+
+        if (isSaveName)
+        {
+            _lastPlaylistName = _currentPlaylistName;
+        }
+
+        _currentPlaylist = GetPlaylistByName(_currentPlaylistName, isUpdatePlaylist);
     }
 
     public int GetCurrentTrackIndex() => _currentTrackIndex;
@@ -123,7 +217,6 @@ public class PlaylistService
 
     public List<Track> GetCurrentPlaylist()
     {
-        // _currentPlaylist = GeneratePlaylist(_musicPath);
         return _currentPlaylist;
     }
 
@@ -161,7 +254,6 @@ public class PlaylistService
         {
             if (!Path.GetExtension(trackFile).Equals(".mp3", StringComparison.OrdinalIgnoreCase))
                 continue;
-
             Track newTrack = new Track(_settingsService.GetAllSettings());
             newTrack.FilePath = trackFile;
             newTrack.Title = Path.GetFileNameWithoutExtension(trackFile);
