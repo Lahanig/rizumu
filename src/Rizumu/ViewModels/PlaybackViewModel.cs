@@ -209,6 +209,8 @@ public class PlaybackViewModel
 
         _isPlaying = true;
 
+        _mprisService.UpdatePlaybackStatus("Playing");
+
         Console.WriteLine($"INFO: Playing current track now: {GetCurrentTrack()?.Title}");
 
         OnPlayToggled?.Invoke();
@@ -220,6 +222,8 @@ public class PlaybackViewModel
 
         _audioService.PauseMusicStream();
 
+        _mprisService.UpdatePlaybackStatus("Paused");
+
         Console.WriteLine("Pause");
 
         OnPlayToggled?.Invoke();
@@ -228,11 +232,15 @@ public class PlaybackViewModel
     public void PauseCurrentTrackMusicStream()
     {
         _audioService.PauseMusicStream();
+
+        _mprisService.UpdatePlaybackStatus("Paused");
     }
 
     public void PlayCurrentTrackMusicStream()
     {
         _audioService.PlayMusicStream();
+
+        _mprisService.UpdatePlaybackStatus("Playing");
     }
 
     public void TogglePlayCurrentTrack()
