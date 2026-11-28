@@ -28,8 +28,11 @@ internal class Program
 
             var viewModel = new MainViewModel(app);
 
-            app.OnActivate += async (sender, e) =>
+            app.OnActivate += (sender, e) =>
             {
+                GLib.Functions.SetPrgname("rizumu");
+                GLib.Functions.SetApplicationName("Rizumu");
+
                 var mainWindow = new MainWindow(app, viewModel);
 
                 try
