@@ -1,5 +1,6 @@
 using Rizumu.Models;
 using Rizumu.Services;
+using Rizumu.Utility;
 
 namespace Rizumu.ViewModels;
 
@@ -7,6 +8,7 @@ public class PlaybackViewModel
 {
     private readonly RaylibAudioService _audioService;
     private readonly PlaylistService _playlistService;
+    private readonly MprisService _mprisService;
     private readonly SettingsService _settingsService;
 
     private Track? _currentTrack;
@@ -25,14 +27,18 @@ public class PlaybackViewModel
     public event Action? OnTrackChanged;
     public event Action? OnTrackFinished;
 
+    public event Action<int>? OnVolumeChangeRequested;
+
     public PlaybackViewModel(
         RaylibAudioService audioService,
         PlaylistService playlistService,
+        MprisService mprisService,
         SettingsService settingsService
     )
     {
         _audioService = audioService;
         _playlistService = playlistService;
+        _mprisService = mprisService;
         _settingsService = settingsService;
 
         _currentTrack = _playlistService.GetCurrentTrack();
@@ -49,6 +55,51 @@ public class PlaybackViewModel
                 NextTrack();
             }
         };
+
+        _mprisService.SetVolumeProvider(() => CurrentVolume / 100.0);
+
+        _mprisService.VolumeChangeRequested += normalizedVolume =>
+        {
+            int volumePercent = (int)Math.Round(normalizedVolume * 100f);
+
+            SetVolume(volumePercent);
+
+            OnVolumeChangeRequested?.Invoke(volumePercent);
+        };
+
+        // _mprisService.SetShuffleProvider(() => IsShuffleEnabled);
+        //
+        // _mprisService.ShuffleChangeRequested += isShuffle =>
+        // {
+        //     if (IsShuffleEnabled != isShuffle)
+        //     {
+        //         ToggleShuffle();
+        //     }
+        // };
+
+        // in app onBtnClick
+        // _mprisService.NotifyShuffleChanged(IsShuffleEnabled);
+
+        _mprisService.PlayPauseRequested += () => TogglePlayCurrentTrack();
+        _mprisService.PlayRequested += () => PlayCurrentTrack();
+        _mprisService.PauseRequested += () => PauseCurrentTrack();
+        _mprisService.StopRequested += () => StopCurrentTrack();
+        _mprisService.NextRequested += () => NextTrack();
+        _mprisService.PreviousRequested += () => PrevTrack();
+
+        _mprisService.SeekRequested += offsetMicroseconds =>
+        {
+            float offsetSeconds = offsetMicroseconds / 1_000_000.0f;
+            Seek(CurrentSeconds + offsetSeconds);
+        };
+
+        _mprisService.SetPositionRequested += positionMicroseconds =>
+        {
+            float targetSeconds = positionMicroseconds / 1_000_000.0f;
+            Seek(targetSeconds);
+        };
+
+        _mprisService.SetPositionProvider(() => CurrentSeconds);
     }
 
     public void NextTrack()
@@ -76,6 +127,8 @@ public class PlaybackViewModel
     public void Seek(float currentSeconds)
     {
         _audioService.Seek(currentSeconds);
+
+        _mprisService.NotifySeeked(currentSeconds);
     }
 
     public Track? GetCurrentTrack()
@@ -115,6 +168,17 @@ public class PlaybackViewModel
         _playlistService.SetCurrentTrack(track);
         _audioService.LoadAndPlay(track.FilePath);
 
+        _mprisService.UpdatePlaybackStatus("Playing");
+
+        string artUrl = AssetLoader.SaveMprisCover(track.FilePath);
+
+        _mprisService.UpdateMetadata(
+            track.Title,
+            track.Artist,
+            durationSeconds: TotalSeconds,
+            artUrl: artUrl
+        );
+
         OnTrackSelected?.Invoke(track);
 
         PlayCurrentTrack();
@@ -129,6 +193,13 @@ public class PlaybackViewModel
         _audioService.Load(track.FilePath);
 
         OnTrackSelected?.Invoke(track);
+    }
+
+    public void StopCurrentTrack()
+    {
+        _isPlaying = false;
+        _audioService.PauseMusicStream();
+        _audioService.Stop();
     }
 
     public void PlayCurrentTrack()
@@ -178,6 +249,8 @@ public class PlaybackViewModel
 
     public void SetVolume(float newVolume)
     {
+        _mprisService.NotifyVolumeChanged(newVolume / 100.0);
+
         _settingsService.SetSettingsPropertyByName("CurrentVolume", (int)newVolume);
 
         _audioService.SetVolume(newVolume / 100f);

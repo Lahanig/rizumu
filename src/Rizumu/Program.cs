@@ -3,6 +3,7 @@ using Gtk;
 using Rizumu.Models;
 using Rizumu.ViewModels;
 using Rizumu.Views;
+using Tmds.DBus;
 
 internal class Program
 {
@@ -20,17 +21,37 @@ internal class Program
 
         private static readonly string RootNamespace = MainAssembly.GetName().Name ?? string.Empty;
 
+        private static Connection? _dbusConnection;
+
         public static void Run(string[] args)
         {
             Console.WriteLine("[App] Starting...");
 
-            var viewModel = new MainViewModel();
-
             var app = Application.New("org.lahanig.rizumu", Gio.ApplicationFlags.FlagsNone);
 
-            app.OnActivate += (sender, e) =>
+            var viewModel = new MainViewModel(app);
+
+            app.OnActivate += async (sender, e) =>
             {
                 var mainWindow = new MainWindow(app, viewModel);
+
+                try
+                {
+                    // var dbus = Connection.Session;
+
+                    viewModel._mprisService.SetWindow(mainWindow.GetWindow());
+
+                    viewModel._mprisService.Register();
+
+                    // await dbus.RegisterObjectAsync(viewModel._mprisService);
+                    // await dbus.RegisterServiceAsync("org.mpris.MediaPlayer2.rizumu");
+
+                    Console.WriteLine("[MPRIS] Registered successfully!");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"[MPRIS] Error: {ex}");
+                }
 
                 if (OperatingSystem.IsWindows() == false)
                 {
@@ -65,7 +86,15 @@ internal class Program
                 mainWindow.Present();
             };
 
-            app.Run(args);
+            app.OnShutdown += (sender, e) =>
+            {
+                Rizumu.Utility.AssetLoader.CleanupMprisCover();
+            };
+
+            AppDomain.CurrentDomain.ProcessExit += (_, _) =>
+                Rizumu.Utility.AssetLoader.CleanupMprisCover();
+
+            app.RunWithSynchronizationContext(args);
         }
     }
 }

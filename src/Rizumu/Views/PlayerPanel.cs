@@ -213,6 +213,18 @@ class PlayerPanelWidget
             );
         };
 
+        _viewModel.OnVolumeChangeRequested += (newVolume) =>
+        {
+            _seekDebouncer.Run(
+                200,
+                () =>
+                {
+                    _volumeSettingsWidget.UpdateSlider(newVolume);
+                    _volumeSettingsWidget.UpdateGui(newVolume);
+                }
+            );
+        };
+
         var dragGesture = Gtk.GestureDrag.New();
         _trackSlider.AddController(dragGesture);
 

@@ -10,6 +10,8 @@ public static class AssetLoader
 
     private static readonly string RootNamespace = MainAssembly.GetName().Name ?? string.Empty;
 
+    private static string? _lastMprisCoverPath;
+
     public static byte[] GetResizedBytes(string relativePath, int width, int height)
     {
         string fullResourceName = $"{RootNamespace}.{relativePath}";
@@ -23,7 +25,6 @@ public static class AssetLoader
 
         try
         {
-            // 1. Декодируем исходный большой прямоугольник
             using var originalBitmap = SKBitmap.Decode(stream);
             if (originalBitmap == null)
                 return Array.Empty<byte>();
@@ -59,17 +60,13 @@ public static class AssetLoader
         {
             try
             {
-                // Открываем аудиофайл через TagLib#
                 using var tfile = TagLib.File.Create(audioFilePath);
 
-                // Проверяем, вшита ли внутрь картинка
                 if (tfile.Tag.Pictures != null && tfile.Tag.Pictures.Length > 0)
                 {
-                    // Берем самую первую обложку (обычно она фронтальная FrontCover)
                     TagLib.IPicture pic = tfile.Tag.Pictures[0];
                     byte[] rawImageBytes = pic.Data.Data;
 
-                    // Декодируем и на лету пережимаем её с помощью SkiaSharp
                     using var originalBitmap = SKBitmap.Decode(rawImageBytes);
                     if (originalBitmap != null)
                     {
@@ -100,5 +97,47 @@ public static class AssetLoader
         }
 
         return GetResizedBytes("Assets.track-icon-2.png", width, height);
+    }
+
+    public static string SaveMprisCover(string audioFilePath)
+    {
+        if (!OperatingSystem.IsLinux())
+            return string.Empty;
+
+        if (_lastMprisCoverPath is not null && File.Exists(_lastMprisCoverPath))
+        {
+            try
+            {
+                File.Delete(_lastMprisCoverPath);
+            }
+            catch { }
+            _lastMprisCoverPath = null;
+        }
+
+        byte[]? pngBytes = GetTrackCoverBytes(audioFilePath, 300, 300);
+        if (pngBytes is null || pngBytes.Length == 0)
+            return string.Empty;
+
+        string tempPath = Path.Combine(Path.GetTempPath(), $"rizumu_cover_{Guid.NewGuid():N}.png");
+        File.WriteAllBytes(tempPath, pngBytes);
+        _lastMprisCoverPath = tempPath;
+
+        return new Uri(tempPath).AbsoluteUri;
+    }
+
+    public static void CleanupMprisCover()
+    {
+        if (_lastMprisCoverPath is not null && File.Exists(_lastMprisCoverPath))
+        {
+            try
+            {
+                File.Delete(_lastMprisCoverPath);
+            }
+            catch { }
+            finally
+            {
+                _lastMprisCoverPath = null;
+            }
+        }
     }
 }

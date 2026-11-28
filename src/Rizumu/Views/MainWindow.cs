@@ -14,6 +14,8 @@ public class MainWindow
 
     // private readonly Label _lblText;
 
+    public Window GetWindow() => _window;
+
     public MainWindow(Application app, MainViewModel viewModel)
     {
         _viewModel = viewModel;

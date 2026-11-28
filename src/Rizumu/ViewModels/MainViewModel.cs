@@ -6,9 +6,12 @@ namespace Rizumu.ViewModels;
 
 public class MainViewModel
 {
+    private readonly Gtk.Application _app;
+
     private readonly RaylibAudioService _audioService;
     private readonly PlaylistService _playlistService;
     public readonly SettingsService _settingsService;
+    public readonly MprisService _mprisService;
 
     private readonly AppSettings _appSettings;
 
@@ -18,8 +21,10 @@ public class MainViewModel
     public PlayerViewModel PlayerPage { get; }
     public SettingsPageViewModel SettingsPage { get; }
 
-    public MainViewModel()
+    public MainViewModel(Gtk.Application app)
     {
+        _app = app;
+
         _appSettings = new AppSettings();
 
         _settingsService = new SettingsService(_appSettings);
@@ -28,11 +33,14 @@ public class MainViewModel
             _settingsService.GetSettingsPropertyByName<int>("CurrentVolume")
         );
 
+        _mprisService = new MprisService(_app);
+
         SettingsViewModel = new SettingsViewModel(_settingsService);
 
         PlaybackViewModel = new PlaybackViewModel(
             _audioService,
             _playlistService,
+            _mprisService,
             _settingsService
         );
 
