@@ -75,10 +75,10 @@ public class SettingsListFieldRow
         _settingsFieldSwitch.Valign = Align.Center;
         _settingsFieldSwitch.Vexpand = false;
 
-        if (AppSettingsFieldName != null && widgetType == SettingsListFieldType.Switch)
-            _settingsFieldSwitch.Active = _settingsViewModel.GetSettingsPropertyByName<bool>(
-                AppSettingsFieldName
-            );
+        // if (AppSettingsFieldName != null && widgetType == SettingsListFieldType.Switch)
+        //     _settingsFieldSwitch.Active = _settingsViewModel.GetSettingsPropertyByName<bool>(
+        //         AppSettingsFieldName
+        //     );
 
         _settingsFieldSwitch.OnNotify += (sender, args) =>
         {
