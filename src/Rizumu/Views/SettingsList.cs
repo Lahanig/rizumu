@@ -69,7 +69,8 @@ public class SettingsListWidget
                     field.AppSettingsFieldName,
                     field.Title,
                     field.Description,
-                    field.IsUpdateTracks
+                    field.IsUpdateTracks,
+                    field.CallBack
                 );
 
                 row.OnPathChanged += () =>

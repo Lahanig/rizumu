@@ -7,9 +7,16 @@ public class SettingsViewModel
 {
     private readonly SettingsService _settingsService;
 
+    public event Action? OnPropertyChanges;
+
     public SettingsViewModel(SettingsService settingsService)
     {
         _settingsService = settingsService;
+
+        _settingsService.OnPropertyChanges += () =>
+        {
+            OnPropertyChanges?.Invoke();
+        };
     }
 
     public bool CheckPathIsValid(string path) => _settingsService.CheckPathIsValid(path);

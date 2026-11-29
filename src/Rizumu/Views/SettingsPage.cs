@@ -61,9 +61,28 @@ class SettingsPage : IUpdatablePage
             ),
             new SettingsListField(
                 SettingsListFieldType.Switch,
+                "LoopTrackOnFinish",
+                title: "Loop track on finish",
+                callBack: () =>
+                {
+                    _viewModel.SettingsViewModel.SetSettingsPropertyByName(
+                        "PlayNextTrackOnFinish",
+                        false
+                    );
+                }
+            ),
+            new SettingsListField(
+                SettingsListFieldType.Switch,
                 "PlayNextTrackOnFinish",
                 title: "Play next track on finish",
-                description: "Play the next track after the current one ends"
+                description: "Play the next track after the current one ends",
+                callBack: () =>
+                {
+                    _viewModel.SettingsViewModel.SetSettingsPropertyByName(
+                        "LoopTrackOnFinish",
+                        false
+                    );
+                }
             )
         );
 

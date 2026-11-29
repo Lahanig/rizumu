@@ -29,9 +29,7 @@ public class MainViewModel
 
         _settingsService = new SettingsService(_appSettings);
         _playlistService = new PlaylistService(_settingsService);
-        _audioService = new RaylibAudioService(
-            _settingsService.GetSettingsPropertyByName<int>("CurrentVolume")
-        );
+        _audioService = new RaylibAudioService(_settingsService);
 
         _mprisService = new MprisService(_app);
 

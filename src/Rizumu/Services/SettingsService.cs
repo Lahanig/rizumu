@@ -23,6 +23,8 @@ public class SettingsService
 
     private AppSettings _appSettings;
 
+    public event Action? OnPropertyChanges;
+
     public SettingsService(AppSettings appSettings)
     {
         _appSettings = appSettings;
@@ -98,6 +100,8 @@ public class SettingsService
         prop.SetValue(_appSettings, safeValue);
 
         Save();
+
+        OnPropertyChanges?.Invoke();
     }
 
     public void UpdateFrom(AppSettings freshData)

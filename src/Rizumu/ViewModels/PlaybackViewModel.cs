@@ -56,6 +56,14 @@ public class PlaybackViewModel
             {
                 NextTrack();
             }
+
+            if (_settingsService.GetSettingsPropertyByName<bool>("LoopTrackOnFinish"))
+            {
+                Track? currentTrack = _playlistService.GetCurrentTrack();
+
+                if (currentTrack != null)
+                    SelectTrackAndPlay(currentTrack, false);
+            }
         };
 
         _mprisService.SetVolumeProvider(() => CurrentVolume / 100.0);

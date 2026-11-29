@@ -7,13 +7,15 @@ public class SettingsListField
     public string Title = "Text";
     public string? Description = null;
     public bool IsUpdateTracks = false;
+    public Action? CallBack = null;
 
     public SettingsListField(
         SettingsListFieldType type = SettingsListFieldType.Undefined,
         string? appSettingsFieldName = null,
         string title = "Text",
         string? description = null,
-        bool isUpdateTracks = false
+        bool isUpdateTracks = false,
+        Action? callBack = null
     )
     {
         Type = type;
@@ -21,5 +23,6 @@ public class SettingsListField
         Title = title;
         Description = description;
         IsUpdateTracks = isUpdateTracks;
+        CallBack = callBack;
     }
 }

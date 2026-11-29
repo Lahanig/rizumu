@@ -20,8 +20,11 @@ public class SettingsListFieldRow
 
     public Widget Widget => _rootBox;
 
+    public System.Action? CallBack { get; }
+
     public string? AppSettingsFieldName;
     public SettingsListFieldType Type;
+
     public event System.Action? OnClicked;
     public event System.Action? OnPathChanged;
 
@@ -31,12 +34,14 @@ public class SettingsListFieldRow
         string? appSettingsFieldName = null,
         string title = "Text",
         string? description = null,
-        bool isUpdateTracks = false
+        bool isUpdateTracks = false,
+        System.Action? callBack = null
     )
     {
         _settingsViewModel = settingsViewModel;
         AppSettingsFieldName = appSettingsFieldName;
         Type = widgetType;
+        CallBack = callBack;
         _rootBox = Box.New(Orientation.Horizontal, 0);
         _rootBox.Halign = Align.Fill;
         _rootBox.MarginTop = 2;
@@ -164,10 +169,17 @@ public class SettingsListFieldRow
         {
             OnClicked?.Invoke();
         };
+
+        _settingsViewModel.OnPropertyChanges += () =>
+        {
+            UpdateFields();
+        };
     }
 
     public void Activate()
     {
+        CallBack?.Invoke();
+
         _settingsTypeWidget.Activate();
     }
 
@@ -187,10 +199,8 @@ public class SettingsListFieldRow
             switch (Type)
             {
                 case SettingsListFieldType.Switch:
-                    _settingsViewModel.SetSettingsPropertyByName(
-                        AppSettingsFieldName,
-                        _settingsFieldSwitch.Active
-                    );
+                    _settingsFieldSwitch.Active =
+                        _settingsViewModel.GetSettingsPropertyByName<bool>(AppSettingsFieldName);
                     break;
                 case SettingsListFieldType.FileDialog:
                     _settingsFieldDescription.SetText(

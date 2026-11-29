@@ -19,6 +19,9 @@ public class AppSettings
     [JsonPropertyName("play_next_track_on_finish")]
     public bool PlayNextTrackOnFinish { get; set; } = false;
 
+    [JsonPropertyName("loop_track_on_finish")]
+    public bool LoopTrackOnFinish { get; set; } = false;
+
     [JsonPropertyName("unknown_placeholder")]
     public string UnknownPlaceholder { get; set; } = "Unknown";
 

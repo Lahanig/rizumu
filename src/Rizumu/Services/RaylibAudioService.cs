@@ -4,6 +4,8 @@ namespace Rizumu.Services;
 
 public class RaylibAudioService
 {
+    private readonly SettingsService _settingsService;
+
     private Music? _currentMusic;
     private float _volume = 0.1f;
     private string _lastFilePath = "Unknown";
@@ -14,11 +16,13 @@ public class RaylibAudioService
     // public event Action<float, float>? OnProgressChanged;
     public event Action? OnTrackFinished;
 
-    public RaylibAudioService(int currentVolume)
+    public RaylibAudioService(SettingsService settingsService)
     {
         Raylib.InitAudioDevice();
 
-        _volume = currentVolume / 100f;
+        _settingsService = settingsService;
+
+        _volume = _settingsService.GetSettingsPropertyByName<int>("CurrentVolume") / 100f;
 
         Task.Run(AudioLoop, _cts.Token);
     }
@@ -44,6 +48,10 @@ public class RaylibAudioService
                     if (totalTime > 0 && currentTime >= (totalTime - 0.1f))
                     {
                         // Stop();
+
+                        // if (_settingsService.GetSettingsPropertyByName<bool>("LoopTrackOnFinish"))
+                        //     LoadAndPlay(_lastFilePath);
+                        // else
                         Load(_lastFilePath);
 
                         OnTrackFinished?.Invoke();
@@ -65,6 +73,27 @@ public class RaylibAudioService
             }
 
             await Task.Delay(16);
+        }
+    }
+
+    public string GetLastTrackPath()
+    {
+        return _lastFilePath;
+    }
+
+    public void PlayLastTrack()
+    {
+        if (!File.Exists(_lastFilePath))
+            throw new FileNotFoundException("Audio file not found", _lastFilePath);
+
+        lock (_lock)
+        {
+            Stop();
+
+            _currentMusic = Raylib.LoadMusicStream(_lastFilePath);
+            Raylib.SetMusicVolume(_currentMusic.Value, _volume);
+            Raylib.PlayMusicStream(_currentMusic.Value);
+            _isPaused = false;
         }
     }
 
