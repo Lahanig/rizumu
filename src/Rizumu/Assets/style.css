@@ -49,17 +49,14 @@
   margin-left: 8px;
 }
 
-
-
 .modal-backdrop {
   background-color: rgba(0, 0, 0, 0.6);
 }
 
-
 .modal-card {
-  background-color: #242424;
+  background-color: @window_bg_color;
 
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid @borders;
   border-radius: 12px;
   padding: 24px 36px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
