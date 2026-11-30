@@ -28,7 +28,7 @@ class VolumeSettingsWidget
         var vertBox = Box.New(Orientation.Horizontal, 0);
         vertBox.Halign = Align.End;
         vertBox.Valign = Align.Center;
-        vertBox.SetSizeRequest(150, -1);
+        vertBox.SetSizeRequest(130, -1);
         vertBox.MarginTop = 24;
 
         var imageWrapper = Box.New(Orientation.Horizontal, 0);

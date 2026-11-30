@@ -129,6 +129,7 @@ class PlayerPanelWidget
         var controlsBoxDown = Box.New(Orientation.Horizontal, 8);
         controlsBoxDown.Valign = Align.Center;
         controlsBoxDown.Halign = Align.Fill;
+        controlsBoxDown.MarginEnd = 36;
         // controlsBoxDown.MarginStart = Widget.MarginEnd = 12;
         // Widget.SetHalign(Align.Center);
 
@@ -174,10 +175,35 @@ class PlayerPanelWidget
 
         _rootBox.SetCenterWidget(centerControlsBox);
 
+        var hBox = Box.New(Orientation.Horizontal, 0);
+        hBox.Valign = Align.Center;
+        hBox.Halign = Align.Center;
+        hBox.Vexpand = false;
+        hBox.SetSizeRequest(100, -1);
+
+        var shuffleBtnWrapper = Box.New(Orientation.Vertical, 0);
+        shuffleBtnWrapper.Valign = Align.Center;
+        shuffleBtnWrapper.SetSizeRequest(30, 30);
+        // shuffleBtnWrapper.MarginStart = 36;
+
+        var shuffleBtn = Button.NewFromIconName("media-playlist-shuffle-symbolic");
+        shuffleBtn.Vexpand = false;
+        shuffleBtn.Valign = Align.Center;
+        shuffleBtn.MarginTop = 6;
+        shuffleBtn.AddCssClass("rizumu-btn");
+        shuffleBtn.AddCssClass("volume-btn");
+        shuffleBtn.AddCssClass("flat");
+
+        shuffleBtnWrapper.Append(shuffleBtn);
+
+        hBox.Append(shuffleBtnWrapper);
+
         _volumeSettingsWidget = new VolumeSettingsWidget();
         _volumeSettingsWidget.Widget.Halign = Align.End;
 
-        _rootBox.SetEndWidget(_volumeSettingsWidget.Widget);
+        hBox.Append(_volumeSettingsWidget.Widget);
+
+        _rootBox.SetEndWidget(hBox);
 
         // Widget.OnNotify += (sender, args) =>
         // {
@@ -199,6 +225,11 @@ class PlayerPanelWidget
         //         }
         //     }
         // };
+
+        shuffleBtn.OnClicked += (s, args) =>
+        {
+            _viewModel.ShuffleCurrentPlaylist();
+        };
 
         _volumeSettingsWidget.OnVolumeUpdated += (newVolume) =>
         {
