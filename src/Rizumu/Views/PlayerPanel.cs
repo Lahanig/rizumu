@@ -177,7 +177,7 @@ class PlayerPanelWidget
 
         var hBox = Box.New(Orientation.Horizontal, 0);
         hBox.Valign = Align.Center;
-        hBox.Halign = Align.Center;
+        hBox.Halign = Align.End;
         hBox.Vexpand = false;
         hBox.SetSizeRequest(100, -1);
 
