@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Rizumu
+Comment=Music Player
+Exec=rizumu
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;Player;
