@@ -35,7 +35,7 @@ public class PageHeaderWidget
 
         var pageTitleLabel = Label.New(pageTitle);
         pageTitleLabel.Halign = Align.End;
-        pageTitleLabel.MarginStart = 4;
+        // pageTitleLabel.MarginStart = 4;
         _rootBox.SetCenterWidget(pageTitleLabel);
 
         var horiznotalBox = Box.New(Orientation.Horizontal, 6);

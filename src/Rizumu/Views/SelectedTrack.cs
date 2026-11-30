@@ -62,7 +62,7 @@ class SelectedTrackWidget
         _trackTitle.MaxWidthChars = 24;
         // _trackTitle.Xalign = 0.0f;
         // _trackTitle.MarginStart = -10;
-        _trackTitle.MarginEnd = 50;
+        // _trackTitle.MarginEnd = 50;
 
         _artistTitle = Label.New(_currentTrack.Artist);
         _artistTitle.AddCssClass("dim-label");
@@ -71,7 +71,7 @@ class SelectedTrackWidget
         _artistTitle.MarginTop = 2;
         _artistTitle.Valign = Align.End;
         // _artistTitle.MarginStart = -10;
-        _artistTitle.MarginEnd = 50;
+        // _artistTitle.MarginEnd = 50;
 
         _trackTitle.Ellipsize = Pango.EllipsizeMode.End;
         _artistTitle.Ellipsize = Pango.EllipsizeMode.End;

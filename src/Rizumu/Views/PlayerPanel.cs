@@ -129,7 +129,7 @@ class PlayerPanelWidget
         var controlsBoxDown = Box.New(Orientation.Horizontal, 8);
         controlsBoxDown.Valign = Align.Center;
         controlsBoxDown.Halign = Align.Fill;
-        controlsBoxDown.MarginEnd = 36;
+        // controlsBoxDown.MarginEnd = 36;
         // controlsBoxDown.MarginStart = Widget.MarginEnd = 12;
         // Widget.SetHalign(Align.Center);
 
