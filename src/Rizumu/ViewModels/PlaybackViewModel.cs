@@ -31,7 +31,7 @@ public class PlaybackViewModel
     public event Action<Track>? OnTrackSelected;
     public event Action? OnTrackChanged;
     public event Action? OnTrackFinished;
-    public event Action? OnMuteBtnClicked;
+    public event Action? OnMuteVolumeToggled;
 
     public event Action<int>? OnVolumeChangeRequested;
 
@@ -139,7 +139,7 @@ public class PlaybackViewModel
             _settingsService.SetSettingsPropertyByName("CurrentVolume", _lastVolume);
         }
 
-        OnMuteBtnClicked?.Invoke();
+        OnMuteVolumeToggled?.Invoke();
     }
 
     public void NextTrack()

@@ -60,9 +60,18 @@ class PlayerPanelWidget
 
         _rootBox.GetStyleContext().AddClass("player-panel");
 
+        var hBoxLeft = Box.New(Orientation.Horizontal, 0);
+
         _selectedTrackWidget = new SelectedTrackWidget(_currentTrack);
 
-        _rootBox.SetStartWidget(_selectedTrackWidget.Widget);
+        hBoxLeft.Append(_selectedTrackWidget.Widget);
+
+        var separatorLeft = Box.New(Orientation.Horizontal, 0);
+        separatorLeft.SetSizeRequest(28, 28);
+
+        hBoxLeft.Append(separatorLeft);
+
+        _rootBox.SetStartWidget(hBoxLeft);
 
         var centerControlsBox = Box.New(Orientation.Vertical, 0);
         centerControlsBox.Hexpand = true;
@@ -231,7 +240,7 @@ class PlayerPanelWidget
         //     }
         // };
 
-        _viewModel.OnMuteBtnClicked += () =>
+        _viewModel.OnMuteVolumeToggled += () =>
         {
             _volumeSettingsWidget.UpdateSlider(_viewModel.CurrentVolume);
             _volumeSettingsWidget.UpdateGui(_viewModel.CurrentVolume);
