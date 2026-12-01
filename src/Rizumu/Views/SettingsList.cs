@@ -57,6 +57,7 @@ public class SettingsListWidget
         _listBox = ListBox.New();
         _listBox.SelectionMode = SelectionMode.None;
         _listBox.AddCssClass("boxed-list");
+        // _listBox.ShowSeparators = true;
         settingsListWrapper.Append(_listBox);
 
         if (_fieldList != null)
