@@ -15,6 +15,9 @@ public class PlaybackViewModel
     private List<Track> _currentPlaylist;
 
     private bool? _isPlaying = null;
+    private bool _isMuted = false;
+
+    private int _lastVolume = 0;
 
     public float CurrentSeconds => _audioService.GetCurrentSeconds();
     public float TotalSeconds => _audioService.GetTotalSeconds();
@@ -28,6 +31,7 @@ public class PlaybackViewModel
     public event Action<Track>? OnTrackSelected;
     public event Action? OnTrackChanged;
     public event Action? OnTrackFinished;
+    public event Action? OnMuteBtnClicked;
 
     public event Action<int>? OnVolumeChangeRequested;
 
@@ -107,6 +111,35 @@ public class PlaybackViewModel
         };
 
         _mprisService.SetPositionProvider(() => CurrentSeconds);
+    }
+
+    private bool CheckIsVolumeMuted()
+    {
+        if (_settingsService.GetSettingsPropertyByName<int>("CurrentVolume") == 0)
+        {
+            return _isMuted = true;
+        }
+        else
+        {
+            return _isMuted = false;
+        }
+    }
+
+    public void MuteVolumeToggle()
+    {
+        CheckIsVolumeMuted();
+
+        if (_isMuted != true)
+        {
+            _lastVolume = _settingsService.GetSettingsPropertyByName<int>("CurrentVolume");
+            _settingsService.SetSettingsPropertyByName("CurrentVolume", 0);
+        }
+        else
+        {
+            _settingsService.SetSettingsPropertyByName("CurrentVolume", _lastVolume);
+        }
+
+        OnMuteBtnClicked?.Invoke();
     }
 
     public void NextTrack()

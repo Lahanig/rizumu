@@ -181,6 +181,11 @@ class PlayerPanelWidget
         hBox.Vexpand = false;
         hBox.SetSizeRequest(100, -1);
 
+        var separator = Box.New(Orientation.Horizontal, 0);
+        separator.SetSizeRequest(28, 28);
+
+        hBox.Append(separator);
+
         var shuffleBtnWrapper = Box.New(Orientation.Vertical, 0);
         shuffleBtnWrapper.Valign = Align.Center;
         shuffleBtnWrapper.SetSizeRequest(30, 30);
@@ -225,6 +230,17 @@ class PlayerPanelWidget
         //         }
         //     }
         // };
+
+        _viewModel.OnMuteBtnClicked += () =>
+        {
+            _volumeSettingsWidget.UpdateSlider(_viewModel.CurrentVolume);
+            _volumeSettingsWidget.UpdateGui(_viewModel.CurrentVolume);
+        };
+
+        _volumeSettingsWidget.OnVolumeBtnClicked += () =>
+        {
+            _viewModel.MuteVolumeToggle();
+        };
 
         shuffleBtn.OnClicked += (s, args) =>
         {

@@ -15,6 +15,7 @@ class VolumeSettingsWidget
     public Widget Widget => _rootBox;
 
     public event Action<float>? OnVolumeUpdated;
+    public event Action? OnVolumeBtnClicked;
 
     public VolumeSettingsWidget()
     {
@@ -63,7 +64,14 @@ class VolumeSettingsWidget
         // }
         //
         if (volumeBtn != null)
+        {
             imageWrapper.Append(volumeBtn);
+
+            volumeBtn.OnClicked += (s, args) =>
+            {
+                OnVolumeBtnClicked?.Invoke();
+            };
+        }
 
         vertBox.Append(imageWrapper);
 
