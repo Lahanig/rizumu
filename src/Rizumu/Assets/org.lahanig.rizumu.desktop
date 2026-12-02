@@ -3,6 +3,6 @@ Type=Application
 Name=Rizumu
 Comment=Music Player
 Exec=rizumu
-Icon=~/.local/share/icons/hicolor/scalable/apps/org.lahanig.rizumu.svg
+Icon=org.lahanig.rizumu
 Terminal=false
 Categories=AudioVideo;Audio;Player;
