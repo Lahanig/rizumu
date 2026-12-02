@@ -11,3 +11,5 @@ cp src/Rizumu/Assets/icon.png ~/.local/share/icons/hicolor/256x256/apps/org.laha
 cp src/Rizumu/Assets/org.lahanig.rizumu.desktop ~/.local/share/applications/org.lahanig.rizumu.desktop
 
 update-desktop-database ~/.local/share/applications
+
+gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor
