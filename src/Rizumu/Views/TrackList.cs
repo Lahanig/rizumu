@@ -205,6 +205,22 @@ class TrackListWidget
         // }
     }
 
+    public void UpdateTracksWithRebuildIndexCache(List<Track> Tracks)
+    {
+        _trackStore.RemoveAll();
+
+        for (int i = 0; i < Tracks.Count; i++)
+        {
+            var track = Tracks[i];
+
+            _trackStore.Append(TrackGObject.Create(track));
+
+            _tracksIndexCache[i] = track;
+        }
+
+        RebuildIndexCache();
+    }
+
     private void TrackList_OnRowActivated(ListBox sender, ListBox.RowActivatedSignalArgs args)
     {
         ListBoxRow clickedRow = args.Row;
@@ -265,6 +281,55 @@ class TrackListWidget
                 }
             }
         }
+    }
+
+    public int GetTrackIndexByTitleAndArtist(string title, string artist)
+    {
+        int result = 0;
+
+        int totalItems = (int)_trackStore.GetNItems();
+
+        for (int i = 0; i < totalItems; i++)
+        {
+            Gtk.ListBoxRow? visualRow = _trackList.GetRowAtIndex(i);
+
+            if (visualRow != null)
+            {
+                // string title = GetTitleFromRow(visualRow);
+                // string artist = GetArtistFromRow(visualRow);
+
+                Track? actualTrack = null;
+                for (uint j = 0; j < _trackStore.GetNItems(); j++)
+                {
+                    var itemHandle = _trackStore.GetItem(j);
+                    var gObj = (TrackGObject)
+                        GObject.Internal.InstanceWrapper.WrapHandle<TrackGObject>(
+                            itemHandle,
+                            false
+                        );
+
+                    if (
+                        string.Equals(gObj.Model.Title, title, StringComparison.OrdinalIgnoreCase)
+                        && string.Equals(
+                            gObj.Model.Artist,
+                            artist,
+                            StringComparison.OrdinalIgnoreCase
+                        )
+                    )
+                    {
+                        actualTrack = gObj.Model;
+                        return actualTrack.Id;
+                    }
+                }
+
+                // if (actualTrack != null)
+                // {
+                //     _tracksIndexCache[i] = actualTrack;
+                // }
+            }
+        }
+
+        return result;
     }
 
     public void SelectRowByIndex(int index)

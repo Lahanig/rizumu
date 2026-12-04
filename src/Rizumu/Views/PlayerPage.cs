@@ -74,6 +74,17 @@ class PlayerPage : IUpdatablePage
         {
             _trackListWidget.UpdateTracks(_viewModel.PlaybackViewModel.GetCurrentPlaylist(true));
         };
+
+        // _viewModel.PlaybackViewModel.OnTrackSelected += (Track track, int trackId) =>
+        // {
+        //     _trackListWidget.SelectRowByIndex(trackId);
+        // };
+
+        // _viewModel.PlaybackViewModel.OnShuffleChangeRequested += () =>
+        // {
+        //     _trackListWidget.UpdateTracks(_viewModel.PlaybackViewModel.GetShufflePlaylist());
+        // };
+
         // _trackListWidget.Widget.MarginBottom = 20;
 
         Widget.Append(_trackListWidget.Widget);
@@ -130,7 +141,17 @@ class PlayerPage : IUpdatablePage
                     _viewModel.PlaybackViewModel.CurrentVolume
                 );
 
-                _trackListWidget.SelectRowByIndex(_viewModel.GetCurrentTrackIndex());
+                Track? currentTrack = _viewModel.PlaybackViewModel.GetCurrentTrack();
+
+                if (currentTrack != null)
+                {
+                    _trackListWidget.SelectRowByIndex(
+                        _trackListWidget.GetTrackIndexByTitleAndArtist(
+                            currentTrack.Title,
+                            currentTrack.Artist
+                        )
+                    );
+                }
 
                 return false;
             }

@@ -41,6 +41,11 @@ public class PlaylistService
             return false;
     }
 
+    public List<Track> GetShufflePlaylist()
+    {
+        return _shufflePlaylist;
+    }
+
     private List<Track> ShufflePlaylist()
     {
         Random.Shared.Shuffle(CollectionsMarshal.AsSpan(_shufflePlaylist));
@@ -141,19 +146,30 @@ public class PlaylistService
     {
         _currentPlaylistName = name;
 
+        Track? currentTrack = GetCurrentTrack();
+
         if (isSaveName)
         {
             _lastPlaylistName = _currentPlaylistName;
         }
 
         _currentPlaylist = GetPlaylistByName(_currentPlaylistName, isUpdatePlaylist);
+
+        // _currentPlaylist = UpdatePlaylistTrackId(_currentPlaylist);
+
+        if (currentTrack != null)
+            SetCurrentTrack(currentTrack);
     }
 
     public int GetCurrentTrackIndex() => _currentTrackIndex;
 
     public void SetCurrentTrack(Track track)
     {
-        _currentTrackIndex = _currentPlaylist.IndexOf(track);
+        // _currentTrackIndex = _currentPlaylist.IndexOf(track);
+
+        UpdatePlaylistTrackId(_currentPlaylist);
+
+        _currentTrackIndex = track.Id;
     }
 
     public Track? GetCurrentTrack() =>
@@ -168,7 +184,7 @@ public class PlaylistService
                 string.Compare(trackA.Title, trackB.Title, StringComparison.OrdinalIgnoreCase)
         );
 
-        return _currentPlaylist;
+        return UpdatePlaylistTrackId(_currentPlaylist);
     }
 
     public List<Track> SortCurrentPlaylistByNameReverse()
@@ -178,21 +194,21 @@ public class PlaylistService
                 string.Compare(trackB.Title, trackA.Title, StringComparison.OrdinalIgnoreCase)
         );
 
-        return _currentPlaylist;
+        return UpdatePlaylistTrackId(_currentPlaylist);
     }
 
     public List<Track> SortCurrentPlaylistByDuration()
     {
         _currentPlaylist.Sort((trackA, trackB) => trackA.Duration.CompareTo(trackB.Duration));
 
-        return _currentPlaylist;
+        return UpdatePlaylistTrackId(_currentPlaylist);
     }
 
     public List<Track> SortCurrentPlaylistByDurationReverse()
     {
         _currentPlaylist.Sort((trackA, trackB) => trackB.Duration.CompareTo(trackA.Duration));
 
-        return _currentPlaylist;
+        return UpdatePlaylistTrackId(_currentPlaylist);
     }
 
     public List<Track> SortCurrentPlaylistByArtist()
@@ -202,7 +218,7 @@ public class PlaylistService
                 string.Compare(trackA.Artist, trackB.Artist, StringComparison.OrdinalIgnoreCase)
         );
 
-        return _currentPlaylist;
+        return UpdatePlaylistTrackId(_currentPlaylist);
     }
 
     public List<Track> SortCurrentPlaylistByArtistReverse()
@@ -212,7 +228,7 @@ public class PlaylistService
                 string.Compare(trackB.Artist, trackA.Artist, StringComparison.OrdinalIgnoreCase)
         );
 
-        return _currentPlaylist;
+        return UpdatePlaylistTrackId(_currentPlaylist);
     }
 
     public List<Track> GetCurrentPlaylist()
@@ -243,6 +259,19 @@ public class PlaylistService
         return GetCurrentTrack();
     }
 
+    public List<Track> UpdatePlaylistTrackId(List<Track> playlist)
+    {
+        var i = 0;
+
+        foreach (var track in playlist)
+        {
+            track.Id = i;
+            i++;
+        }
+
+        return playlist;
+    }
+
     private List<Track> GeneratePlaylist(string musicPath)
     {
         if (!Directory.Exists(musicPath))
@@ -250,11 +279,13 @@ public class PlaylistService
 
         List<Track> newPlaylist = new List<Track>();
 
+        int i = 0;
         foreach (string trackFile in Directory.GetFiles(musicPath))
         {
             if (!Path.GetExtension(trackFile).Equals(".mp3", StringComparison.OrdinalIgnoreCase))
                 continue;
             Track newTrack = new Track(_settingsService.GetAllSettings());
+            newTrack.Id = i;
             newTrack.FilePath = trackFile;
             newTrack.Title = Path.GetFileNameWithoutExtension(trackFile);
             newTrack.Artist =
@@ -292,6 +323,7 @@ public class PlaylistService
             }
 
             newPlaylist.Add(newTrack);
+            i++;
         }
 
         return newPlaylist;

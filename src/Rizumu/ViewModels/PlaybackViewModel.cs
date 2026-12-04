@@ -28,12 +28,13 @@ public class PlaybackViewModel
     // public event Action? OnStateChanged;
 
     public event Action? OnPlayToggled;
-    public event Action<Track>? OnTrackSelected;
+    public event Action<Track, int>? OnTrackSelected;
     public event Action? OnTrackChanged;
     public event Action? OnTrackFinished;
     public event Action? OnMuteVolumeToggled;
 
     public event Action<int>? OnVolumeChangeRequested;
+    public event Action? OnShuffleChangeRequested;
 
     public PlaybackViewModel(
         RaylibAudioService audioService,
@@ -196,6 +197,8 @@ public class PlaybackViewModel
         {
             _playlistService.SetCurrentPlaylistByName("default", true);
             _mprisService.NotifyShuffleChanged(false);
+
+            OnShuffleChangeRequested?.Invoke();
         }
     }
 
@@ -203,6 +206,13 @@ public class PlaybackViewModel
     {
         _playlistService.SetCurrentPlaylistByName("shuffle", isUpdatePlaylist: true);
         _mprisService.NotifyShuffleChanged(true);
+
+        OnShuffleChangeRequested?.Invoke();
+    }
+
+    public List<Track> GetShufflePlaylist()
+    {
+        return _playlistService.GetShufflePlaylist();
     }
 
     public bool GetIsPlaying()
@@ -239,7 +249,7 @@ public class PlaybackViewModel
             artUrl: artUrl
         );
 
-        OnTrackSelected?.Invoke(track);
+        OnTrackSelected?.Invoke(track, track.Id);
 
         PlayCurrentTrack();
     }
@@ -252,7 +262,7 @@ public class PlaybackViewModel
 
         _audioService.Load(track.FilePath);
 
-        OnTrackSelected?.Invoke(track);
+        OnTrackSelected?.Invoke(track, track.Id);
     }
 
     public void StopCurrentTrack()

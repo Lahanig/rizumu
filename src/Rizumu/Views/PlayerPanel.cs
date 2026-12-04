@@ -311,7 +311,7 @@ class PlayerPanelWidget
             );
         };
 
-        _viewModel.OnTrackSelected += (track) =>
+        _viewModel.OnTrackSelected += (track, trackId) =>
         {
             GLib.Functions.IdleAdd(
                 0,
