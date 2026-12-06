@@ -6,9 +6,9 @@ xdata = pkgtype=pkg
 pkgver = 0.1.0-1
 pkgdesc = Simple music player
 url = https://github.com/Lahanig/rizumu
-builddate = 1796517936
+builddate = 1796519017
 packager = Unknown Packager
-size = 12209904
+size = 46021844
 arch = x86_64
 license = MIT
 depend = glibc

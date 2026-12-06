@@ -21,10 +21,14 @@ build() {
 package() {
   cd "$startdir"
 
-  sudo mkdir -p /usr/bin/rizumu/
+  sudo mkdir -p /usr/bin/rizumu_bin/
 
-  install -Dm755 "$startdir/artifacts/linux-x64/native/publish/rizumu/release_linux-x64/rizumu" "$pkgdir/usr/bin/rizumu/$pkgname"
-  install -Dm755 "$startdir/artifacts/linux-x64/native/publish/rizumu/release_linux-x64/libSkiaSharp.so" "$pkgdir/usr/bin/rizumu/libSkiaSharp.so"
+  # sudo echo "#!/bin/bash" >/usr/bin/rizumu
+  # sudo echo "exec /usr/bin/rizumu_bin/rizumu" >>/usr/bin/rizumu
+
+  install -Dm755 "$startdir/artifacts/linux-x64/native/publish/rizumu/release_linux-x64/rizumu" "$pkgdir/usr/bin/rizumu_bin/$pkgname"
+  install -Dm755 "$startdir/artifacts/linux-x64/native/publish/rizumu/release_linux-x64/libSkiaSharp.so" "$pkgdir/usr/bin/rizumu_bin/libSkiaSharp.so"
+
   install -Dm755 "$startdir/build/rizumu" "$pkgdir/usr/bin/rizumu"
 
   ./build/install-desktop.sh
