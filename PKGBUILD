@@ -31,7 +31,17 @@ package() {
 
   install -Dm755 "$startdir/build/rizumu" "$pkgdir/usr/bin/rizumu"
 
-  ./build/install-desktop.sh
+  sudo mkdir -p /usr/share/icons/hicolor/scalable/apps
+  install -Dm644 $srcdir/Rizumu/Assets/icon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/org.lahanig.$pkgname.svg"
+
+  sudo mkdir -p /usr/share/icons/hicolor/256x256/apps
+  install -Dm644 $srcdir/Rizumu/Assets/icon.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/org.lahanig.$pkgname.png"
+
+  install -Dm644 $srcdir/Rizumu/Assets/org.lahanig.rizumu.desktop "$pkgdir/usr/share/applications/org.lahanig.$pkgname.desktop"
+
+  update-desktop-database ~/.local/share/applications
+
+  gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
