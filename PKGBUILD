@@ -32,12 +32,12 @@ package() {
   install -Dm755 "$startdir/build/rizumu" "$pkgdir/usr/bin/rizumu"
 
   sudo mkdir -p /usr/share/icons/hicolor/scalable/apps
-  install -Dm644 $srcdir/Rizumu/Assets/icon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/org.lahanig.$pkgname.svg"
+  install -Dm644 "$srcdir/Rizumu/Assets/icon.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/org.lahanig.$pkgname.svg"
 
   sudo mkdir -p /usr/share/icons/hicolor/256x256/apps
-  install -Dm644 $srcdir/Rizumu/Assets/icon.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/org.lahanig.$pkgname.png"
+  install -Dm644 "$srcdir/Rizumu/Assets/icon.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/org.lahanig.$pkgname.png"
 
-  install -Dm644 $srcdir/Rizumu/Assets/org.lahanig.rizumu.desktop "$pkgdir/usr/share/applications/org.lahanig.$pkgname.desktop"
+  install -Dm644 "$srcdir/Rizumu/Assets/org.lahanig.rizumu.desktop" "$pkgdir/usr/share/applications/org.lahanig.$pkgname.desktop"
 
   update-desktop-database ~/.local/share/applications
 
