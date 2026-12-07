@@ -7,9 +7,8 @@ url="https://github.com/Lahanig/rizumu"
 license=('MIT')
 depends=(
   'libc6'
-  'libraylib-dev'
+  'libraylib6-dev'
   'libgtk-4-1'
-  'adwaita-icon-theme-legacy'
   'adwaita-icon-theme'
   'fonts-cantarell'
   'gnome-themes-extra'
@@ -32,9 +31,9 @@ package() {
   install -Dm755 "$startdir/artifacts/linux-x64/native/publish/rizumu/release_linux-x64/rizumu" "$pkgdir/usr/bin/$pkgname"
   install -Dm644 "$startdir/artifacts/linux-x64/native/publish/rizumu/release_linux-x64/libSkiaSharp.so" "$pkgdir/usr/lib/$pkgname/libSkiaSharp.so"
 
-  install -Dm644 "$startdir/Rizumu/Assets/icon.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/org.lahanig.$pkgname.svg"
-  install -Dm644 "$startdir/Rizumu/Assets/icon.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/org.lahanig.$pkgname.png"
-  install -Dm644 "$startdir/Rizumu/Assets/org.lahanig.rizumu.desktop" "$pkgdir/usr/share/applications/org.lahanig.$pkgname.desktop"
+  install -Dm644 "$startdir/src/Rizumu/Assets/icon.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/org.lahanig.$pkgname.svg"
+  install -Dm644 "$startdir/src/Rizumu/Assets/icon.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/org.lahanig.$pkgname.png"
+  install -Dm644 "$startdir/src/Rizumu/Assets/org.lahanig.rizumu.desktop" "$pkgdir/usr/share/applications/org.lahanig.$pkgname.desktop"
 
   install -Dm644 "$startdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 "$startdir/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
