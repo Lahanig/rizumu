@@ -117,6 +117,21 @@ internal class Program
                 GLib.Functions.SetPrgname("rizumu");
                 GLib.Functions.SetApplicationName("Rizumu");
 
+                var settings = Settings.GetDefault();
+
+                if (settings is not null)
+                {
+                    settings.GtkIconThemeName = "Adwaita";
+                }
+
+                var display = Gdk.Display.GetDefault();
+
+                if (display is not null)
+                {
+                    var iconTheme = IconTheme.GetForDisplay(display);
+                    iconTheme.ThemeName = "Adwaita";
+                }
+
                 var mainWindow = new MainWindow(app, viewModel);
 
                 try
