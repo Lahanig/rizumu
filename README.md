@@ -4,7 +4,7 @@ A lightweight, modern music player built with C#, GTK4, and raylib.
 
 ## Features
 - **Native GTK4 Interface:** Clean, responsive, and modern desktop UI powered by Gir.Core.
-- **Playback Controls:** Easily toggle track looping and shuffle playback.
+- **MPRIS Integration:** Seamless desktop media control via system widgets, lock screen, and media keys.
 - **Fast & Lightweight:** Low resource footprint backed by a high-performance raylib audio engine.
 
 ## Tech Stack
