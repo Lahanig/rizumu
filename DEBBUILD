@@ -28,8 +28,10 @@ build() {
 package() {
   cd "$startdir"
 
-  install -Dm755 "$startdir/artifacts/linux-x64/native/publish/rizumu/release_linux-x64/rizumu" "$pkgdir/usr/bin/$pkgname"
+  install -Dm755 "$startdir/artifacts/linux-x64/native/publish/rizumu/release_linux-x64/rizumu" "$pkgdir/usr/lib/$pkgname/$pkgname"
   install -Dm644 "$startdir/artifacts/linux-x64/native/publish/rizumu/release_linux-x64/libSkiaSharp.so" "$pkgdir/usr/lib/$pkgname/libSkiaSharp.so"
+
+  ln -s "/usr/lib/$pkgname/$pkgname" "$pkgdir/usr/bin/$pkgname"
 
   install -Dm644 "$startdir/src/Rizumu/Assets/icon.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/org.lahanig.$pkgname.svg"
   install -Dm644 "$startdir/src/Rizumu/Assets/icon.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/org.lahanig.$pkgname.png"

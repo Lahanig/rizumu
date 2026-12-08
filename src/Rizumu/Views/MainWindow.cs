@@ -53,9 +53,11 @@ public class MainWindow
         var sideBarTitle = Label.New("Rizumu");
         sideBarTitle.AddCssClass("title-4");
         sideBarTitle.AddCssClass("sidebar");
+        sideBarTitle.AddCssClass("navigation-sidebar");
         sideBarTitle.AddCssClass("unified-sidebar-title");
 
         _sideBar = StackSidebar.New();
+        _sideBar.AddCssClass("navigation-sidebar");
         _sideBar.SetStack(_appPages);
         _sideBar.SetVexpand(true);
         // sideBar.AddCssClass("unified-sidebar");
