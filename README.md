@@ -31,3 +31,19 @@ git clone https://github.com/Lahanig/rizumu.git
 cd rizumu
 ./build/make-pkg.sh # or makepkg -si
 ```
+
+### Debian / Ubuntu / Linux Mint
+
+Download package from the latest release:
+```bash
+cd /directory/where/package/downloaded
+sudo apt install ./rizumu_{pkgver}-1_amd64.deb
+```
+
+or build from source:
+```bash
+git clone https://github.com/Lahanig/rizumu.git
+cd rizumu
+./build/make-deb.sh
+sudo apt install ./packages/rizumu_{pkgver}-1_amd64.deb
+```
