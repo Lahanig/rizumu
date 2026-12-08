@@ -22,7 +22,7 @@ A lightweight, modern music player built with C#, GTK4, and raylib.
 Download package from the latest release:
 ```bash
 cd /directory/where/package/downloaded
-sudo pacman -U rizumu-{pkgver}-1-x86_64.pkg.tar.zst 
+sudo pacman -U ./rizumu-{pkgver}-1-x86_64.pkg.tar.zst 
 ```
 
 or build from source:
