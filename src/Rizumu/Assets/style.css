@@ -58,10 +58,30 @@
 
 .track-list-wrapper {
   border-radius: 16px;
-
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
   /* background-color: #1e1e1e; */
 
   border: 1px solid @borders;
+}
+
+list.track-list {
+  border-radius: 16px;
+  overflow: hidden;
+  /* background-color: #1e1e1e; */
+}
+
+list.track-list row:first-child {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+list.track-list>row:last-child {
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+list.track-list row:not(:first-child):not(:last-child) {
+  border-radius: 0px;
 }
 
 .sidebar row {

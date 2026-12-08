@@ -46,6 +46,7 @@ class TrackListWidget
         _trackList = ListBox.New();
         _trackList.SelectionMode = SelectionMode.Single;
         _trackList.AddCssClass("navigation-sidebar");
+        _trackList.AddCssClass("track-list");
         // _trackList.AddCssClass("track-list-wrapper");
         // _trackList.AddCssClass("rich-list");
 
