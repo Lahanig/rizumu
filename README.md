@@ -27,7 +27,7 @@ sudo pacman -U rizumu-{pkgver}-1-x86_64.pkg.tar.zst
 
 or build from source:
 ```bash
-git clone https://github.com
+git clone https://github.com/Lahanig/rizumu.git
 cd rizumu
 ./build/make-pkg.sh # or makepkg -si
 ```
