@@ -34,6 +34,8 @@ class TrackListWidget
         _scrolledWindow = ScrolledWindow.New();
         _scrolledWindow.SetPolicy(PolicyType.Never, PolicyType.Automatic);
         _scrolledWindow.PropagateNaturalHeight = false;
+        _scrolledWindow.SetHasFrame(true);
+        _scrolledWindow.AddCssClass("rounded-frame");
         // Widget.MaxContentHeight = 400;
         // _scrolledWindow.HeightRequest = 150;
         _scrolledWindow.Hexpand = true;
