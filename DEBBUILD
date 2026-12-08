@@ -1,3 +1,4 @@
+# Maintainer: Kaibi <40522793+Lahanig@users.noreply.github.com>
 pkgname=rizumu
 pkgver=0.1.0
 pkgrel=1
