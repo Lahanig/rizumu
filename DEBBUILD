@@ -2,7 +2,7 @@
 pkgname=rizumu
 pkgver=0.1.0
 pkgrel=1
-pkgdesc="Simple music player"
+pkgdesc="A lightweight, modern audio player built with C# and MVVM, featuring customizable playback controls."
 arch=('amd64')
 url="https://github.com/Lahanig/rizumu"
 license=('MIT')
