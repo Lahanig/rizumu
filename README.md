@@ -9,8 +9,8 @@ A lightweight, modern music player built with C#, GTK4, and raylib.
 
 ## Tech Stack
 - **Language:** C# (.NET)
-- **UI Framework:** GTK4 via [Gir.Core](https://github.com)
-- **Audio Backend:** [raylib](https://raysan5.com)
+- **UI Framework:** GTK4 via Gir.Core
+- **Audio Backend:** raylib
 - **Architecture:** MVVM
 
 ---
