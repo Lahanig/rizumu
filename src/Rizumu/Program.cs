@@ -103,13 +103,18 @@ internal class Program
                     using StreamReader reader = new StreamReader(stream);
                     string cssContent = reader.ReadToEnd();
 
-                    cssProvider.LoadFromData(cssContent, cssContent.Length);
+                    cssProvider.LoadFromData(cssContent, -1);
 
                     Gtk.StyleContext.AddProviderForDisplay(
                         Gdk.Display.GetDefault()!,
                         cssProvider,
-                        Gtk.Constants.STYLE_PROVIDER_PRIORITY_APPLICATION
+                        Gtk.Constants.STYLE_PROVIDER_PRIORITY_USER + 2
                     );
+
+                    cssProvider.OnParsingError += (_, args) =>
+                    {
+                        Console.WriteLine($"[CSS Error] {args.Error.Message}");
+                    };
                 }
 
                 mainWindow.Present();

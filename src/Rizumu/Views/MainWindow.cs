@@ -53,11 +53,12 @@ public class MainWindow
         var sideBarTitle = Label.New("Rizumu");
         sideBarTitle.AddCssClass("title-4");
         sideBarTitle.AddCssClass("sidebar");
-        sideBarTitle.AddCssClass("navigation-sidebar");
         sideBarTitle.AddCssClass("unified-sidebar-title");
+        sideBarTitle.AddCssClass("navigation-sidebar");
 
         _sideBar = StackSidebar.New();
         _sideBar.AddCssClass("navigation-sidebar");
+        // _sideBar.AddCssClass("unified-sidebar-list");
         _sideBar.SetStack(_appPages);
         _sideBar.SetVexpand(true);
         // sideBar.AddCssClass("unified-sidebar");
@@ -66,7 +67,8 @@ public class MainWindow
         _sideBar.SetSizeRequest(225, -1);
 
         var sideBarContainer = Box.New(Orientation.Vertical, 0);
-        sideBarContainer.MarginTop = 4;
+        sideBarContainer.AddCssClass("unified-sidebar-container");
+
         // sideBarContainer.AddCssClass("unified-sidebar");
         sideBarContainer.Append(sideBarTitle);
         sideBarContainer.Append(_sideBar);

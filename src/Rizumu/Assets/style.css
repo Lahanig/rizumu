@@ -29,13 +29,6 @@
 @define-color warning_color @warning_color;
 @define-color error_color @error_color;
 
-.unified-sidebar-title {
-  border-right: 1px solid @borders;
-
-  padding: 10px 60px;
-  background-color: @window_bg_color;
-}
-
 .background {
   background-color: @window_bg_color;
 }
@@ -55,6 +48,50 @@
 
 .sidebar row label {
   margin-left: 7px;
+}
+
+.unified-sidebar-title {
+  border-right: 0px solid @borders;
+
+  padding: 10px 60px;
+}
+
+.unified-sidebar-container {
+  border-right: 1px solid @borders;
+
+  padding: 4px 0;
+}
+
+.unified-sidebar-list separator {
+  min-width: 0;
+  background: transparent;
+}
+
+.unified-sidebar-list scrolledwindow,
+.unified-sidebar-list list {
+  border-right: none;
+}
+
+.unified-sidebar-container stacksidebar,
+.unified-sidebar-container stacksidebar scrolledwindow,
+.unified-sidebar-container stacksidebar list {
+  border: none;
+  box-shadow: none;
+}
+
+.unified-sidebar-container stacksidebar separator,
+.unified-sidebar-container stacksidebar>separator.sidebar,
+.unified-sidebar-container separator {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: none;
+  background-color: transparent;
+  opacity: 0;
 }
 
 .title-5 {
