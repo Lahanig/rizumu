@@ -1,4 +1,7 @@
-﻿using System.Reflection;
+﻿using System;
+using System.IO;
+using System.Reflection;
+using System.Runtime.InteropServices;
 using Gtk;
 using Rizumu.Models;
 using Rizumu.ViewModels;
@@ -6,6 +9,37 @@ using Rizumu.Views;
 
 internal class Program
 {
+    static void InitSkiaSharpResolver(string pkgName)
+    {
+        Assembly skiaAssembly = typeof(SkiaSharp.SKImageInfo).Assembly;
+
+        NativeLibrary.SetDllImportResolver(
+            skiaAssembly,
+            (libraryName, assembly, searchPath) =>
+            {
+                if (libraryName.Contains("SkiaSharp", StringComparison.OrdinalIgnoreCase))
+                {
+                    string customPath = Path.Combine(
+                        AppContext.BaseDirectory,
+                        "lib",
+                        pkgName,
+                        "libSkiaSharp.so"
+                    );
+
+                    if (
+                        File.Exists(customPath)
+                        && NativeLibrary.TryLoad(customPath, out IntPtr handle)
+                    )
+                    {
+                        return handle;
+                    }
+                }
+
+                return IntPtr.Zero;
+            }
+        );
+    }
+
     static int Main(string[] args)
     {
         App.Run(args);
