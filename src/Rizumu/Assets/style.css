@@ -107,18 +107,8 @@ list.track-list {
   /* background-color: #1e1e1e; */
 }
 
-list.track-list row:first-child {
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-}
-
-list.track-list>row:last-child {
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-}
-
 list.track-list row:not(:first-child):not(:last-child) {
-  border-radius: 0px;
+  border-radius: 12px;
 }
 
 .sidebar row {
