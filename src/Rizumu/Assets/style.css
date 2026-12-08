@@ -1,34 +1,6 @@
 @import url('libadwaita.css');
 @import url('libadwaita-tweaks.css');
 
-/* Основные фоны и текст */
-@define-color window_bg_color @theme_bg_color;
-@define-color window_fg_color @theme_fg_color;
-@define-color view_bg_color @theme_base_color;
-@define-color view_fg_color @theme_text_color;
-
-/* Карточки и всплывающие окна */
-@define-color card_bg_color @theme_base_color;
-@define-color card_fg_color @theme_text_color;
-@define-color popover_bg_color @theme_base_color;
-@define-color popover_fg_color @theme_text_color;
-
-/* Панели и заголовки */
-@define-color headerbar_bg_color @theme_bg_color;
-@define-color headerbar_fg_color @theme_fg_color;
-@define-color sidebar_bg_color @theme_bg_color;
-@define-color sidebar_fg_color @theme_fg_color;
-
-/* Акцентные цвета */
-@define-color accent_bg_color @theme_selected_bg_color;
-@define-color accent_fg_color @theme_selected_fg_color;
-@define-color accent_color @theme_selected_bg_color;
-
-/* Статусные цвета */
-@define-color success_color @success_color;
-@define-color warning_color @warning_color;
-@define-color error_color @error_color;
-
 .background {
   background-color: @window_bg_color;
 }

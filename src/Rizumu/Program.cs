@@ -40,6 +40,56 @@ internal class Program
         );
     }
 
+    public static void LoadAppStyles(string mainAppCss)
+    {
+        var display = Gdk.Display.GetDefault();
+
+        var fallbackProvider = CssProvider.New();
+        fallbackProvider.LoadFromData(
+            @"
+        @define-color window_bg_color @theme_bg_color;
+        @define-color window_fg_color @theme_fg_color;
+        @define-color view_bg_color @theme_base_color;
+        @define-color view_fg_color @theme_text_color;
+
+        @define-color card_bg_color @theme_base_color;
+        @define-color card_fg_color @theme_text_color;
+        @define-color popover_bg_color @theme_base_color;
+        @define-color popover_fg_color @theme_text_color;
+
+        @define-color headerbar_bg_color @theme_bg_color;
+        @define-color headerbar_fg_color @theme_fg_color;
+        @define-color sidebar_bg_color @theme_bg_color;
+        @define-color sidebar_fg_color @theme_fg_color;
+
+        @define-color accent_bg_color @theme_selected_bg_color;
+        @define-color accent_fg_color @theme_selected_fg_color;
+        @define-color accent_color @theme_selected_bg_color;
+
+        @define-color success_color @success_color;
+        @define-color warning_color @warning_color;
+        @define-color error_color @error_color;
+    ",
+            -1
+        );
+
+        StyleContext.AddProviderForDisplay(
+            display!,
+            fallbackProvider,
+            Gtk.Constants.STYLE_PROVIDER_PRIORITY_FALLBACK
+        );
+
+        var appProvider = CssProvider.New();
+        appProvider.LoadFromData(mainAppCss, -1);
+
+        StyleContext.AddProviderForDisplay(
+            display!,
+            appProvider,
+            Gtk.Constants.STYLE_PROVIDER_PRIORITY_USER + 2
+        // Gtk.Constants.STYLE_PROVIDER_PRIORITY_APPLICATION
+        );
+    }
+
     static int Main(string[] args)
     {
         App.Run(args);
@@ -103,18 +153,9 @@ internal class Program
                     using StreamReader reader = new StreamReader(stream);
                     string cssContent = reader.ReadToEnd();
 
+                    LoadAppStyles(cssContent);
+
                     cssProvider.LoadFromData(cssContent, -1);
-
-                    Gtk.StyleContext.AddProviderForDisplay(
-                        Gdk.Display.GetDefault()!,
-                        cssProvider,
-                        Gtk.Constants.STYLE_PROVIDER_PRIORITY_USER + 2
-                    );
-
-                    cssProvider.OnParsingError += (_, args) =>
-                    {
-                        Console.WriteLine($"[CSS Error] {args.Error.Message}");
-                    };
                 }
 
                 mainWindow.Present();
