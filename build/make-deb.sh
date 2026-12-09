@@ -17,7 +17,7 @@ mkdir -p "packages"
 
 install -Dm755 "artifacts/linux-x64/native/publish/rizumu/release_linux-x64/rizumu" "$WORK_DIR/usr/lib/$PKGNAME/$PKGNAME"
 install -Dm644 "artifacts/linux-x64/native/publish/rizumu/release_linux-x64/libSkiaSharp.so" "$WORK_DIR/usr/lib/$PKGNAME/libSkiaSharp.so"
-install -Dm644 "artifacts/linux-x64/native/publish/rizumu/release_linux-x64/libSkiaSharp.so" "$WORK_DIR/usr/lib/$PKGNAME/libraylib.so"
+install -Dm644 "artifacts/linux-x64/native/publish/rizumu/release_linux-x64/libraylib.so" "$WORK_DIR/usr/lib/$PKGNAME/libraylib.so"
 
 install -dm755 "$WORK_DIR/usr/bin"
 ln -s "/usr/lib/$PKGNAME/$PKGNAME" "$WORK_DIR/usr/bin/$PKGNAME"
