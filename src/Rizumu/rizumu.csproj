@@ -23,46 +23,7 @@
     <OptimizationPreference>Speed</OptimizationPreference>
   
     <!-- <DirectPInvokeList>SkiaSharp</DirectPInvokeList>   -->
-  </PropertyGroup>
-
-  <PropertyGroup>
-    <RuntimeIdentifiers>linux-x64</RuntimeIdentifiers>
-    <PackageId>rizumu</PackageId>
-    <Version>0.1.0</Version>
-    <Description>A lightweight, modern audio player built with C# and MVVM, featuring customizable playback controls.</Description>
-    <Maintainer>Kaibi &lt;40522793+Lahanig@users.noreply.github.com&gt;</Maintainer>
-    <PackageProjectUrl>https://github.com/Lahanig/rizumu</PackageProjectUrl>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    
-    <LinuxInstallPath>/usr/lib/rizumu</LinuxInstallPath>
-    <CreateLinuxSymlink>true</CreateLinuxSymlink>
-    
-    <DebDependencies>libc6;libraylib6-dev;libgtk-4-1;adwaita-icon-theme;fonts-cantarell;gnome-themes-extra</DebDependencies>
-    <DebPackagePath>$(MSBuildThisFileDirectory)../../packages/$(PackageId)_$(Version)_amd64.deb</DebPackagePath>
   </PropertyGroup> 
-
-  <ItemGroup>
-    <Content Include="Assets\icon.svg">
-      <LinuxPath>/usr/share/icons/hicolor/scalable/apps/org.lahanig.rizumu.svg</LinuxPath>
-      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
-    </Content>
-    <Content Include="Assets\icon.png">
-      <LinuxPath>/usr/share/icons/hicolor/256x256/apps/org.lahanig.rizumu.png</LinuxPath>
-      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
-    </Content>
-    <Content Include="Assets\org.lahanig.rizumu.desktop">
-      <LinuxPath>/usr/share/applications/org.lahanig.rizumu.desktop</LinuxPath>
-      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
-    </Content>
-    <Content Include="..\..\LICENSE">
-      <LinuxPath>/usr/share/licenses/rizumu/LICENSE</LinuxPath>
-      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
-    </Content>
-    <Content Include="..\..\README.md">
-      <LinuxPath>/usr/share/doc/rizumu/README.md</LinuxPath>
-      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
-    </Content>
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="GirCore.Gtk-4.0" Version="0.8.1" />
