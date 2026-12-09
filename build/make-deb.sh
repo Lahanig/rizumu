@@ -35,8 +35,7 @@ Priority: optional
 Architecture: $ARCH
 Maintainer: Kaibi <40522793+Lahanig@https://github.com>
 Homepage: https://github.com/Lahanig/rizumu
-Depends: libc6, libgtk-4-1, adwaita-icon-theme, fonts-cantarell, gnome-themes-extra
-Recommends: libraylib-dev | libraylib620 | libraylib600 | libraylib550 | libraylib500 | libraylib4.5.0 | libraylib6 | libraylib5 | libraylib6-dev | libraylib5-dev
+Depends: libc6, libgtk-4-1, adwaita-icon-theme, fonts-cantarell, gnome-themes-extra, libraylib-dev | libraylib620 | libraylib600 | libraylib550 | libraylib500 | libraylib4.5.0 | libraylib6 | libraylib5 | libraylib6-dev | libraylib5-dev
 Description: A lightweight, modern audio player built with C# and MVVM, featuring customizable playback controls.
 EOF
 
