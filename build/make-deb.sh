@@ -17,6 +17,7 @@ mkdir -p "packages"
 
 install -Dm755 "artifacts/linux-x64/native/publish/rizumu/release_linux-x64/rizumu" "$WORK_DIR/usr/lib/$PKGNAME/$PKGNAME"
 install -Dm644 "artifacts/linux-x64/native/publish/rizumu/release_linux-x64/libSkiaSharp.so" "$WORK_DIR/usr/lib/$PKGNAME/libSkiaSharp.so"
+install -Dm644 "artifacts/linux-x64/native/publish/rizumu/release_linux-x64/libSkiaSharp.so" "$WORK_DIR/usr/lib/$PKGNAME/libraylib.so"
 
 install -dm755 "$WORK_DIR/usr/bin"
 ln -s "/usr/lib/$PKGNAME/$PKGNAME" "$WORK_DIR/usr/bin/$PKGNAME"
@@ -35,7 +36,7 @@ Priority: optional
 Architecture: $ARCH
 Maintainer: Kaibi <40522793+Lahanig@https://github.com>
 Homepage: https://github.com/Lahanig/rizumu
-Depends: libc6, libgtk-4-1, adwaita-icon-theme, fonts-cantarell, gnome-themes-extra, libraylib-dev | libraylib620 | libraylib600 | libraylib550 | libraylib500 | libraylib4.5.0 | libraylib6 | libraylib5 | libraylib6-dev | libraylib5-dev
+Depends: libc6, libgtk-4-1, adwaita-icon-theme, fonts-cantarell, gnome-themes-extra
 Description: A lightweight, modern audio player built with C# and MVVM, featuring customizable playback controls.
 EOF
 

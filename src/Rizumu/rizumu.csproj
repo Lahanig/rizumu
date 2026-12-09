@@ -49,8 +49,8 @@
     <EmbeddedResource Include="Assets/gtk/style.css" />
   </ItemGroup>
 
-   <Target Name="DeleteLocalRaylib" AfterTargets="Publish">
-    <Delete Files="$(PublishDir)libraylib.so" Condition="Exists('$(PublishDir)libraylib.so')" />
-  </Target>
+  <!-- <Target Name="DeleteLocalRaylib" AfterTargets="Publish"> -->
+  <!--   <Delete Files="$(PublishDir)libraylib.so" Condition="Exists('$(PublishDir)libraylib.so')" /> -->
+  <!-- </Target> -->
 
 </Project>

@@ -24,6 +24,7 @@ package() {
 
   install -Dm755 "$startdir/artifacts/linux-x64/native/publish/rizumu/release_linux-x64/rizumu" "$pkgdir/usr/lib/$pkgname/$pkgname"
   install -Dm644 "$startdir/artifacts/linux-x64/native/publish/rizumu/release_linux-x64/libSkiaSharp.so" "$pkgdir/usr/lib/$pkgname/libSkiaSharp.so"
+  install -Dm644 "$startdir/artifacts/linux-x64/native/publish/rizumu/release_linux-x64/libSkiaSharp.so" "$pkgdir/usr/lib/$pkgname/libraylib.so"
 
   install -dm755 "$pkgdir/usr/bin"
   ln -s "/usr/lib/$pkgname/$pkgname" "$pkgdir/usr/bin/$pkgname"
