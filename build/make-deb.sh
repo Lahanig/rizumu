@@ -2,7 +2,7 @@
 set -e
 
 PKGNAME="rizumu"
-PKGVER="0.1.0"
+PKGVER="0.1.1"
 PKGREL="1"
 ARCH="amd64"
 

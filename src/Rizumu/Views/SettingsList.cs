@@ -30,6 +30,7 @@ public class SettingsListWidget
         _fieldList = fieldList;
 
         _rootBox = Box.New(Orientation.Vertical, 0);
+        _rootBox.MarginTop = 10;
 
         _titleLabel = Label.New(title);
         _titleLabel.Halign = Align.Start;

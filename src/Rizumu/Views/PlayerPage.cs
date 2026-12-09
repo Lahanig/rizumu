@@ -18,8 +18,6 @@ class PlayerPage : IUpdatablePage
     private readonly PlayerPanelWidget _playerPanelWidget;
     private readonly PageHeaderWidget _pageHeader;
 
-    public event Action? ToggleSidebarRequested;
-
     public PlayerPage(PlayerViewModel viewModel)
     {
         _viewModel = viewModel;
@@ -33,7 +31,7 @@ class PlayerPage : IUpdatablePage
         Widget.Hexpand = true;
         Widget.Halign = Align.Fill;
 
-        _pageHeader = new PageHeaderWidget("Downloaded tracks");
+        _pageHeader = new PageHeaderWidget("Downloaded tracks", showCloseBtn: false);
 
         Widget.Append(_pageHeader.Widget);
 
@@ -105,10 +103,10 @@ class PlayerPage : IUpdatablePage
             _trackListWidget?.InvalidateFilter();
         };
 
-        _pageHeader.ToggleSidebarRequested += () =>
-        {
-            ToggleSidebarRequested?.Invoke();
-        };
+        // _pageHeader.ToggleSidebarRequested += () =>
+        // {
+        //     ToggleSidebarRequested?.Invoke();
+        // };
 
         _viewModel.OnStateChanged += UpdateGui;
 
