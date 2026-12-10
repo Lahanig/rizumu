@@ -122,6 +122,13 @@ public class MainWindow
             );
         };
 
+        var aboutOverlay = new AboutOverlay(overlay);
+
+        _viewModel.OnAboutOverlayToggled += () =>
+        {
+            aboutOverlay.Popup();
+        };
+
         _viewModel.OnSettingsOverlayToggled += () =>
         {
             settingsPage.Popup();

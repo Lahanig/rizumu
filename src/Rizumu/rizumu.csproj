@@ -45,6 +45,8 @@
     <EmbeddedResource Include="Assets/track-icon-2.png" />
     <EmbeddedResource Include="Assets/volume-icon.png" />
 
+    <EmbeddedResource Include="Assets/icon.png" />
+
     <EmbeddedResource Include="Assets/style.css" />
     <EmbeddedResource Include="Assets/gtk/style.css" />
   </ItemGroup>
