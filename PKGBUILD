@@ -1,6 +1,6 @@
 # Maintainer: Kaibi <40522793+Lahanig@users.noreply.github.com>
 pkgname=rizumu
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="A lightweight, modern audio player built with C# and MVVM, featuring customizable playback controls."
 arch=('x86_64')

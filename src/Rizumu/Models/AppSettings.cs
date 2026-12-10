@@ -13,8 +13,8 @@ public class AppSettings
     public string MusicPath { get; set; } =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Music");
 
-    [JsonPropertyName("show_sidebar_on_startup")]
-    public bool ShowSidebarOnStartup { get; set; } = true;
+    // [JsonPropertyName("show_sidebar_on_startup")]
+    // public bool ShowSidebarOnStartup { get; set; } = true;
 
     [JsonPropertyName("play_next_track_on_finish")]
     public bool PlayNextTrackOnFinish { get; set; } = false;

@@ -21,6 +21,9 @@ public class MainViewModel
     public PlayerViewModel PlayerPage { get; }
     public SettingsPageViewModel SettingsPage { get; }
 
+    public event Action? OnSettingsOverlayToggled;
+    public event Action? OnAboutOverlayToggled;
+
     public MainViewModel(Gtk.Application app)
     {
         _app = app;
@@ -51,4 +54,17 @@ public class MainViewModel
     }
 
     public void DisposeAudioService() => _audioService.Dispose();
+
+    public void ExecuteBurgerMenu(string action)
+    {
+        switch (action)
+        {
+            case "settings":
+                OnSettingsOverlayToggled?.Invoke();
+                break;
+            case "about":
+                OnAboutOverlayToggled?.Invoke();
+                break;
+        }
+    }
 }

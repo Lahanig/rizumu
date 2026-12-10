@@ -45,10 +45,8 @@ public class MainWindow
         _appPages.SetVexpand(true);
 
         var playerPage = new PlayerPage(_viewModel.PlayerPage);
-        var settingsPage = new SettingsPage(_viewModel.SettingsPage);
 
         _appPages.AddTitled(playerPage.Widget, "player_screen", "Media library");
-        _appPages.AddTitled(settingsPage.Widget, "settins_page", "Settings");
 
         var sideBarTitle = Label.New("Rizumu");
         sideBarTitle.AddCssClass("title-4");
@@ -73,30 +71,25 @@ public class MainWindow
         sideBarContainer.Append(sideBarTitle);
         sideBarContainer.Append(_sideBar);
 
-        var sidebarRevealer = Revealer.New();
-        sidebarRevealer.TransitionType = RevealerTransitionType.SlideLeft;
-        sidebarRevealer.TransitionDuration = 250;
+        // var sidebarRevealer = Revealer.New();
+        // sidebarRevealer.TransitionType = RevealerTransitionType.SlideLeft;
+        // sidebarRevealer.TransitionDuration = 250;
 
-        sidebarRevealer.RevealChild = _viewModel.SettingsViewModel.GetSettingsPropertyByName<bool>(
-            "ShowSidebarOnStartup"
-        );
+        // sidebarRevealer.RevealChild = _viewModel.SettingsViewModel.GetSettingsPropertyByName<bool>(
+        //     "ShowSidebarOnStartup"
+        // );
 
-        sidebarRevealer.SetChild(sideBarContainer);
+        // sidebarRevealer.SetChild(sideBarContainer);
 
-        mainLayout.Append(sidebarRevealer);
+        // mainLayout.Append(sidebarRevealer);
         mainLayout.Append(_appPages);
 
         // _window.SetChild(mainLayout);
 
-        playerPage.ToggleSidebarRequested += () =>
-        {
-            sidebarRevealer.RevealChild = !sidebarRevealer.RevealChild;
-        };
-
-        settingsPage.ToggleSidebarRequested += () =>
-        {
-            sidebarRevealer.RevealChild = !sidebarRevealer.RevealChild;
-        };
+        // playerPage.ToggleSidebarRequested += () =>
+        // {
+        //     sidebarRevealer.RevealChild = !sidebarRevealer.RevealChild;
+        // };
 
         var overlay = Overlay.New();
 
@@ -109,6 +102,8 @@ public class MainWindow
         // mainLayout.Vexpand = true;
 
         TracksLoadingPlaceholderWindow tracksLoadingPlaceholderWindow = new(overlay);
+
+        var settingsPage = new SettingsPage(_viewModel.SettingsPage, overlay);
 
         _window.SetChild(overlay);
 
@@ -125,6 +120,18 @@ public class MainWindow
                     return false;
                 }
             );
+        };
+
+        var aboutOverlay = new AboutOverlay(overlay);
+
+        _viewModel.OnAboutOverlayToggled += () =>
+        {
+            aboutOverlay.Popup();
+        };
+
+        _viewModel.OnSettingsOverlayToggled += () =>
+        {
+            settingsPage.Popup();
         };
 
         var sortAction = Gio.SimpleAction.NewStateful(
@@ -158,7 +165,37 @@ public class MainWindow
             }
         };
 
+        var burgermenuActionSettings = Gio.SimpleAction.New("burgermenu-settings", null);
+
+        burgermenuActionSettings.OnActivate += (sender, e) =>
+        {
+            GLib.Functions.IdleAdd(
+                0,
+                () =>
+                {
+                    _viewModel.ExecuteBurgerMenu("settings");
+                    return false;
+                }
+            );
+        };
+
+        var burgermenuActionAbout = Gio.SimpleAction.New("burgermenu-about", null);
+
+        burgermenuActionAbout.OnActivate += (sender, e) =>
+        {
+            GLib.Functions.IdleAdd(
+                0,
+                () =>
+                {
+                    _viewModel.ExecuteBurgerMenu("about");
+                    return false;
+                }
+            );
+        };
+
         app.AddAction(sortAction);
+        app.AddAction(burgermenuActionSettings);
+        app.AddAction(burgermenuActionAbout);
 
         //OnLoadPage
         _appPages.OnNotify += (sender, e) =>

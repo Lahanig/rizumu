@@ -13,10 +13,16 @@ public class PageHeaderWidget
 
     public Widget Widget => _rootBox;
 
-    public event Action? ToggleSidebarRequested;
     public event Action<string>? OnSearchChanged;
+    public event Action? OnCloseBtnToggled;
 
-    public PageHeaderWidget(string pageTitle, bool showSortButton = true, bool showSearch = true)
+    public PageHeaderWidget(
+        string pageTitle,
+        bool showBurgerBtn = true,
+        bool showSortButton = true,
+        bool showSearch = true,
+        bool showCloseBtn = true
+    )
     {
         _rootBox = CenterBox.New();
         // pageTitleContainer.Halign = Align.Center;
@@ -24,14 +30,25 @@ public class PageHeaderWidget
         _rootBox.GetStyleContext().AddClass("player-page-title");
 
         // var toggleSidebarBtn = Button.NewWithLabel("☰");
-        var toggleSidebarBtn = Button.NewFromIconName("open-menu-symbolic");
-        toggleSidebarBtn.GetStyleContext().AddClass("rizumu-btn");
-        _rootBox.SetStartWidget(toggleSidebarBtn);
+        var burgerMenuBtn = Gtk.MenuButton.New();
+        burgerMenuBtn.SetIconName("open-menu-symbolic");
+        burgerMenuBtn.GetStyleContext().AddClass("rizumu-btn");
+        burgerMenuBtn.SetAlwaysShowArrow(false);
 
-        toggleSidebarBtn.OnClicked += (s, e) =>
-        {
-            ToggleSidebarRequested?.Invoke();
-        };
+        if (showBurgerBtn)
+            _rootBox.SetStartWidget(burgerMenuBtn);
+
+        var burgerMenuModel = Gio.Menu.New();
+
+        burgerMenuModel.Append("Settings", "app.burgermenu-settings");
+        burgerMenuModel.Append("About", "app.burgermenu-about");
+
+        burgerMenuBtn.SetMenuModel(burgerMenuModel);
+
+        // burgerMenuBtn.OnClicked += (s, e) =>
+        // {
+        //     ToggleSidebarRequested?.Invoke();
+        // };
 
         var pageTitleLabel = Label.New(pageTitle);
         pageTitleLabel.Halign = Align.End;
@@ -101,6 +118,24 @@ public class PageHeaderWidget
         _searchEntry.OnSearchChanged += (sender, args) =>
         {
             OnSearchChanged?.Invoke(_searchEntry.GetText());
+        };
+
+        var closeButton = Button.NewFromIconName("window-close-symbolic");
+
+        closeButton.AddCssClass("circular");
+        closeButton.AddCssClass("flat");
+
+        closeButton.SetValign(Align.Center);
+        closeButton.SetHalign(Align.Center);
+
+        closeButton.MarginEnd = 10;
+
+        if (showCloseBtn)
+            horiznotalBox.Append(closeButton);
+
+        closeButton.OnClicked += (sender, args) =>
+        {
+            OnCloseBtnToggled?.Invoke();
         };
     }
 
