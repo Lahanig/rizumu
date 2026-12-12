@@ -42,6 +42,17 @@ class AboutOverlay
         // it in a scrolled window made the card report a natural height smaller
         // than its own content - the last row of the card was then cut off by the
         // card's bottom edge.
+
+        var scrolledWindow = ScrolledWindow.New();
+        scrolledWindow.SetPolicy(PolicyType.Never, PolicyType.Automatic);
+        scrolledWindow.PropagateNaturalHeight = true;
+
+        scrolledWindow.Hexpand = true;
+        scrolledWindow.Vexpand = true;
+
+        scrolledWindow.SetHalign(Align.Fill);
+        scrolledWindow.SetValign(Align.Fill);
+
         var containerBox = Box.New(Orientation.Vertical, 0);
         // containerBox.MarginTop = 10;
         containerBox.MarginBottom = 20;
@@ -76,11 +87,14 @@ class AboutOverlay
         // A GtkImage, not a GtkPicture: a picture's natural size is the pixel size
         // of the file (256), which forced the whole card to ~290 px wide, while the
         // Linux card is ~165. A pixel size pins the artwork and the card to it.
+
+        scrolledWindow.SetChild(containerBox);
+
         _coverImage = Image.New();
 
         GtkImageHelper.DisplayImageFromBytes(_coverImage, AssetLoader.GetBytes("Assets.icon.png"));
 
-        _coverImage.SetPixelSize(128);
+        _coverImage.SetPixelSize(256);
 
         _coverImage.GetStyleContext().AddClass("about-picture");
 
@@ -155,7 +169,7 @@ class AboutOverlay
             _listBox.Append(row);
         }
 
-        Widget.Append(containerBox);
+        Widget.Append(scrolledWindow);
 
         _revealer = Revealer.New();
         _revealer.SetTransitionType(RevealerTransitionType.Crossfade);
