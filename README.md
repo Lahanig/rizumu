@@ -4,7 +4,7 @@ A lightweight, modern music player built with C#, GTK4, and raylib.
 
 ## Features
 - **Native GTK4 Interface:** Clean, responsive, and modern desktop UI powered by Gir.Core.
-- **MPRIS Integration:** Seamless desktop media control via system widgets, lock screen, and media keys.
+- **MPRIS Integration:** Seamless desktop media control via system widgets, lock screen, and media keys. On Windows the same role is played by SMTC - media keys, the volume overlay, the quick settings mini-player and the media flyout.
 - **Fast & Lightweight:** Low resource footprint backed by a high-performance raylib audio engine.
 
 ## Tech Stack
@@ -47,3 +47,20 @@ cd rizumu
 ./build/make-deb.sh
 sudo apt install ./packages/rizumu_{pkgver}-1_amd64.deb
 ```
+
+### Windows
+
+Download `Rizumu-{pkgver}-win-x64-setup.exe` from the releases page and run it.
+The installer is self contained - it carries the .NET runtime and the GTK4 runtime
+with it, so nothing else has to be installed. It offers a desktop shortcut, an
+option to make Rizumu the default player for `.mp3`, and a proper uninstaller.
+
+To build the installer yourself:
+```bash
+./build/setup-gtk-win.sh        # once: fetches the GTK4 runtime into .gtk/
+./build/make-installer-win.sh   # -> artifacts/installer/Rizumu-{pkgver}-win-x64-setup.exe
+```
+Requires the .NET 10 SDK and [Inno Setup 6](https://jrsoftware.org/isdl.php).
+
+Once installed, Rizumu appears in **Settings > Apps > Default apps**, and double
+clicking an `.mp3` opens it in the running player instead of starting a second one.
