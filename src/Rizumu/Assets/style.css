@@ -258,6 +258,44 @@ scale:hover trough {
   min-height: 4px;
 }
 
+/* The slider is drawn by the GTK theme, not by libadwaita, and the theme
+   bundled with the Windows build paints a near black trough with a dark
+   knob - the Linux build shows a 15% white trough, an accent blue fill and a
+   light knob. Stating it here keeps both builds identical. */
+scale > trough {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: none;
+  border-radius: 999px;
+  min-height: 4px;
+  padding: 0;
+}
+
+scale > trough > highlight {
+  background-color: @accent_bg_color;
+  background-image: none;
+  border: none;
+  border-radius: 999px;
+  min-height: 4px;
+}
+
+scale > trough > slider {
+  background-color: rgba(255, 255, 255, 0.82);
+  /* The theme paints the knob with a gradient, which sits on top of the colour
+     and would otherwise keep the dark look. */
+  background-image: none;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  min-width: 14px;
+  min-height: 14px;
+  margin: -5px;
+}
+
+scale:hover > trough > slider {
+  background-color: #ffffff;
+  background-image: none;
+}
+
 .time-label {
   font-size: 11px;
   color: rgba(255, 255, 255, 0.5);
@@ -278,46 +316,59 @@ scale:hover trough {
   height: 0px;
 }
 
-popover {
+/* Popover menus.
+   GTK has neither an `overflow` property nor an `!important` flag, so every
+   rule in the old block was dropped by the parser and the platform theme drew
+   the menu instead. On Windows that is plain Adwaita, which paints the popover
+   node *and* its contents - two rounded rectangles stacked on top of each
+   other. The outer one is what looked like a square block sitting behind the
+   menu card. One node now carries the card, the other is see-through. */
+popover,
+popover.background {
+  background: none;
+  background-color: transparent;
   background-image: none;
-  background: transparent !important;
+  border: none;
   box-shadow: none;
   margin: 0px;
   padding: 0px;
   border-radius: 12px;
-
-  overflow: hidden;
 }
 
-popover contents {
-  padding: 10px 10px;
+popover > contents {
+  padding: 6px;
   margin: 0px;
-  background-color: transparent !important;
-  border-radius: 15px;
-  /* border: none; */
+  background-color: @popover_bg_color;
+  color: @popover_fg_color;
+  border: 1px solid rgba(0, 0, 6, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+popover > arrow {
+  background-color: @popover_bg_color;
+  border: 1px solid rgba(0, 0, 6, 0.25);
+  border-radius: 2px;
   box-shadow: none;
-  overflow: hidden;
-
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
 }
 
-popover arrow {
-  background-color: @borders;
-  min-width: 0px;
-  min-height: 0px;
-  border: none;
-  overflow: hidden;
-  /* box-shadow: none; */
+popover modelbutton,
+popover button.model {
+  background-color: transparent;
+  border-radius: 8px;
+  padding: 6px 12px;
 }
 
-popover,
-popover.background {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
+popover modelbutton:hover,
+popover button.model:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+popover modelbutton:focus,
+popover modelbutton:focus:hover,
+popover button.model:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: @popover_fg_color;
 }
 
 .bottom-bar-wrapper {

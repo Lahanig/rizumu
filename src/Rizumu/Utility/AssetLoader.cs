@@ -54,6 +54,35 @@ public static class AssetLoader
         }
     }
 
+    /// <summary>
+    /// Raw bytes of an embedded asset, untouched. Use this instead of a file path
+    /// when the picture has to exist on every platform - the icon used to be read
+    /// from /usr/share/icons, which simply does not exist on Windows.
+    /// </summary>
+    public static byte[] GetBytes(string relativePath)
+    {
+        string fullResourceName = $"{RootNamespace}.{relativePath}";
+
+        using Stream? stream = MainAssembly.GetManifestResourceStream(fullResourceName);
+        if (stream == null)
+        {
+            Console.WriteLine($"[AssetLoader] Error: Resource '{fullResourceName}' not found!");
+            return Array.Empty<byte>();
+        }
+
+        using var memory = new MemoryStream();
+        stream.CopyTo(memory);
+
+        return memory.ToArray();
+    }
+
+    public static string GetText(string relativePath)
+    {
+        byte[] bytes = GetBytes(relativePath);
+
+        return bytes.Length == 0 ? string.Empty : System.Text.Encoding.UTF8.GetString(bytes);
+    }
+
     public static byte[] GetTrackCoverBytes(string audioFilePath, int width, int height)
     {
         if (File.Exists(audioFilePath))
@@ -101,7 +130,9 @@ public static class AssetLoader
 
     public static string SaveMprisCover(string audioFilePath)
     {
-        if (!OperatingSystem.IsLinux())
+        // MPRIS reads this as a file:// URI; SMTC opens the same file as a stream for
+        // the flyout thumbnail. Both need the PNG on disk, so both platforms get it.
+        if (!OperatingSystem.IsLinux() && !OperatingSystem.IsWindows())
             return string.Empty;
 
         if (_lastMprisCoverPath is not null && File.Exists(_lastMprisCoverPath))

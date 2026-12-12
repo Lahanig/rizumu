@@ -284,48 +284,87 @@ public class PlaylistService
         {
             if (!Path.GetExtension(trackFile).Equals(".mp3", StringComparison.OrdinalIgnoreCase))
                 continue;
-            Track newTrack = new Track(_settingsService.GetAllSettings());
-            newTrack.Id = i;
-            newTrack.FilePath = trackFile;
-            newTrack.Title = Path.GetFileNameWithoutExtension(trackFile);
-            newTrack.Artist =
-                _settingsService.GetSettingsPropertyByName<string>("UnknownPlaceholder")
-                ?? "Unknown";
 
-            try
-            {
-                using (var tfile = TagLib.File.Create(trackFile))
-                {
-                    TimeSpan duration = tfile.Properties.Duration;
-
-                    newTrack.Duration = duration;
-
-                    if (!string.IsNullOrWhiteSpace(tfile.Tag.Title))
-                    {
-                        newTrack.Title = tfile.Tag.Title;
-                    }
-
-                    if (!string.IsNullOrWhiteSpace(tfile.Tag.FirstPerformer))
-                    {
-                        newTrack.Artist = tfile.Tag.FirstPerformer;
-                    }
-
-                    // Console.WriteLine($"Длительность: {duration:mm\\:ss}");
-                }
-            }
-            catch (TagLib.UnsupportedFormatException)
-            {
-                Console.WriteLine("Error: File format not supported");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error will file read {ex.Message}");
-            }
-
-            newPlaylist.Add(newTrack);
+            newPlaylist.Add(CreateTrack(trackFile, i));
             i++;
         }
 
         return newPlaylist;
+    }
+
+    /// <summary>
+    /// Builds a playlist entry (path, title, artist, duration) out of a single file.
+    /// Shared by the folder scan and by files opened from outside the music folder.
+    /// </summary>
+    private Track CreateTrack(string trackFile, int id)
+    {
+        Track newTrack = new Track(_settingsService.GetAllSettings());
+        newTrack.Id = id;
+        newTrack.FilePath = trackFile;
+        newTrack.Title = Path.GetFileNameWithoutExtension(trackFile);
+        newTrack.Artist =
+            _settingsService.GetSettingsPropertyByName<string>("UnknownPlaceholder") ?? "Unknown";
+
+        try
+        {
+            using (var tfile = TagLib.File.Create(trackFile))
+            {
+                TimeSpan duration = tfile.Properties.Duration;
+
+                newTrack.Duration = duration;
+
+                if (!string.IsNullOrWhiteSpace(tfile.Tag.Title))
+                {
+                    newTrack.Title = tfile.Tag.Title;
+                }
+
+                if (!string.IsNullOrWhiteSpace(tfile.Tag.FirstPerformer))
+                {
+                    newTrack.Artist = tfile.Tag.FirstPerformer;
+                }
+
+                // Console.WriteLine($"Длительность: {duration:mm\\:ss}");
+            }
+        }
+        catch (TagLib.UnsupportedFormatException)
+        {
+            Console.WriteLine("Error: File format not supported");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error will file read {ex.Message}");
+        }
+
+        return newTrack;
+    }
+
+    /// <summary>
+    /// Appends a file that came from outside the music folder - a double click in
+    /// Explorer, "Open with", a shortcut argument - to the active playlist, so that
+    /// selecting it by id works like it does for scanned files.
+    /// Returns the existing entry when the file is already in the playlist.
+    /// </summary>
+    public Track? AddExternalTrack(string filePath)
+    {
+        if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
+            return null;
+
+        if (!Path.GetExtension(filePath).Equals(".mp3", StringComparison.OrdinalIgnoreCase))
+            return null;
+
+        string fullPath = Path.GetFullPath(filePath);
+
+        foreach (Track track in _currentPlaylist)
+        {
+            if (string.Equals(track.FilePath, fullPath, StringComparison.OrdinalIgnoreCase))
+                return track;
+        }
+
+        Track newTrack = CreateTrack(fullPath, _currentPlaylist.Count);
+
+        _currentPlaylist.Add(newTrack);
+        UpdatePlaylistTrackId(_currentPlaylist);
+
+        return newTrack;
     }
 }

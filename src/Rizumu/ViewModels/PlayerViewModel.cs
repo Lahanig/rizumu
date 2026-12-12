@@ -16,6 +16,12 @@ public class PlayerViewModel
     public event Action<string>? OnCurrentPlayListSorted;
     public event Action? OnMusicPathChanged;
 
+    /// <summary>
+    /// The in-memory playlist grew without the music folder being rescanned
+    /// (a file opened from Explorer), so the list has to be redrawn as is.
+    /// </summary>
+    public event Action? OnPlaylistChanged;
+
     public PlayerViewModel(
         PlaybackViewModel playbackViewModel,
         SettingsViewModel settingsViewModel,
@@ -34,6 +40,16 @@ public class PlayerViewModel
     public void UpdateTracks()
     {
         OnMusicPathChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Redraws the track list from the playlist that is already in memory.
+    /// Unlike <see cref="UpdateTracks"/> this does not rescan the music folder,
+    /// which would drop a file opened from outside of it.
+    /// </summary>
+    public void NotifyPlaylistChanged()
+    {
+        OnPlaylistChanged?.Invoke();
     }
 
     public void NextTrack()

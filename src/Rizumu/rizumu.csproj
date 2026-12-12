@@ -2,11 +2,39 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <!-- Windows builds target a Windows SDK version so the WinRT projections are
+         available - SMTC (media keys, volume overlay) lives in Windows.Media. Linux
+         keeps the plain TFM: WinRT does not exist there, and MPRIS covers it.
+         The RuntimeIdentifier wins over the host OS, so a cross-publish still picks
+         the right target. -->
+    <TargetFramework Condition="'$(RuntimeIdentifier)' == 'win-x64'">net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework Condition="'$(RuntimeIdentifier)' == 'linux-x64'">net10.0</TargetFramework>
+    <TargetFramework Condition="'$(TargetFramework)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net10.0</TargetFramework>
+
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks> 
+
+    <!-- Taskbar, Explorer and the installer read the icon from the executable, so
+         it has to be embedded at link time and not just shipped as a resource. -->
+    <ApplicationIcon>Assets/icon.ico</ApplicationIcon>
+
+    <!-- Otherwise the file properties of rizumu.exe read 1.0.0.0 while the package
+         says 0.1.1. Keep in step with pkgver in PKGBUILD. -->
+    <Version>0.1.1</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <RizumuWindowsTarget>false</RizumuWindowsTarget>
+    <RizumuWindowsTarget Condition="$(TargetFramework.Contains('-windows'))">true</RizumuWindowsTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(RizumuWindowsTarget)' == 'true'">
+    <!-- Guards WindowsMediaService.cs: it references Windows.Media and must not be
+         compiled into the Linux build. -->
+    <DefineConstants>$(DefineConstants);RIZUMU_WINDOWS_SMTC</DefineConstants>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(PublishAot)' == 'true' Or '$(Configuration)' == 'NativeAOT'">
@@ -49,6 +77,13 @@
 
     <EmbeddedResource Include="Assets/style.css" />
     <EmbeddedResource Include="Assets/gtk/style.css" />
+
+    <!-- Assets/style.css opens with @import url('libadwaita.css'), but a stylesheet
+         handed to GTK as a string has no base path, so that import is dropped
+         silently. Linux gets the same colours from the system theme; the bundled
+         Windows theme does not carry them, so the palette is embedded and applied
+         explicitly there. See Assets/gtk/dark-palette.css. -->
+    <EmbeddedResource Include="Assets/gtk/dark-palette.css" />
   </ItemGroup>
 
   <!-- <Target Name="DeleteLocalRaylib" AfterTargets="Publish"> -->
