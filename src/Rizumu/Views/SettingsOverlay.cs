@@ -21,6 +21,14 @@ class SettingsPage : IUpdatablePage
         _backdrop.AddCssClass("modal-backdrop");
         _backdrop.Visible = false;
 
+        // An overlay child is allocated its natural size unless it expands,
+        // so the backdrop used to be shorter than the window and the card
+        // inherited that height - which is why the last row of the About
+        // and Settings cards was cut off. Filling the overlay gives the
+        // card the whole window to lay itself out in.
+        _backdrop.Hexpand = true;
+        _backdrop.Vexpand = true;
+
         Widget = Box.New(Orientation.Vertical, 0);
         Widget.MarginTop = 40;
         Widget.MarginBottom = 40;
@@ -31,7 +39,10 @@ class SettingsPage : IUpdatablePage
         Widget.SetHalign(Align.Center);
         Widget.SetValign(Align.Fill);
 
-        Widget.SetSizeRequest(300, -1);
+        // 356 px is the width the Settings card has on Linux. Fixing it here keeps
+        // the card from growing with the platform font - it came out 410 px on
+        // Windows when the width was left to the text of the limiter label.
+        Widget.SetSizeRequest(356, -1);
         // Widget.Vexpand = true;
 
         // Widget.SetSizeRequest(100, 880);
@@ -42,11 +53,13 @@ class SettingsPage : IUpdatablePage
 
         // sizeLimiterLabel.GetStyleContext().AddClass("cl-background");
         sizeLimiterLabel.AddCssClass("header-wrapper-background");
+        // This label is only here to hold the card at a sensible width. With
+        // ellipsizing switched off on Windows it reported the width of its whole
+        // 70 character text, and the Settings card grew to 555 px wide instead of
+        // the ~356 px it has on Linux.
         sizeLimiterLabel.Ellipsize = Pango.EllipsizeMode.End;
-        if (OperatingSystem.IsWindows())
-            sizeLimiterLabel.Ellipsize = Pango.EllipsizeMode.None;
         sizeLimiterLabel.WidthChars = 30;
-        sizeLimiterLabel.MaxWidthChars = 70;
+        sizeLimiterLabel.MaxWidthChars = 34;
         sizeLimiterLabel.Hexpand = true;
         sizeLimiterLabel.Halign = Gtk.Align.Fill;
 

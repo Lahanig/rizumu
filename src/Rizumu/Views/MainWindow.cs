@@ -23,13 +23,11 @@ public class MainWindow
         _window = ApplicationWindow.New();
         _window.SetApplication(app);
         _window.SetTitle("Rizumu");
-        _window.SetDefaultSize(400, 400);
-
-        if (OperatingSystem.IsWindows())
-        {
-            Rizumu.Utility.WindowsThemeService.ApplyWindowsFixes();
-            // Rizumu.Services.WindowsThemeService.ApplyDarkTitlebar(_window);
-        }
+        // The window used to open at 400x400 and let GTK grow it to whatever the
+        // content wanted, which on an empty playlist came out 927x429 - short
+        // enough that the About and Settings cards were cut off at the bottom.
+        // This is the size the player has on Linux.
+        _window.SetDefaultSize(1080, 613);
 
         var mainLayout = Box.New(Orientation.Horizontal, 0);
         // rootBox.SetMarginTop(30);
