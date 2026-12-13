@@ -255,6 +255,42 @@ public class PlaybackViewModel
         PlayCurrentTrack();
     }
 
+    /// <summary>
+    /// Plays a file that came from outside the library - a double click in
+    /// Explorer, "Open with", a command line argument. The file is not added to
+    /// the playlist: opening a song to listen to it once should not leave a
+    /// stray entry in the library. Dragging a file onto the window is the
+    /// explicit way to add one.
+    /// </summary>
+    public void PlayExternalTrack(Track track)
+    {
+        Console.WriteLine($"INFO: Playing external file: {track.Title}");
+
+        _playlistService.SetExternalTrack(track);
+        _currentTrack = track;
+
+        _audioService.LoadAndPlay(track.FilePath);
+
+        _isPlaying = true;
+
+        _mediaService.UpdatePlaybackStatus("Playing");
+
+        string artUrl = AssetLoader.SaveMprisCover(track.FilePath);
+
+        _mediaService.UpdateMetadata(
+            track.Title,
+            track.Artist,
+            durationSeconds: TotalSeconds,
+            artUrl: artUrl
+        );
+
+        // -1: there is no row in the list that belongs to this track, so the
+        // track list must not highlight anything.
+        OnTrackSelected?.Invoke(track, -1);
+
+        OnPlayToggled?.Invoke();
+    }
+
     public void SelectTrack(Track track)
     {
         Console.WriteLine($"INFO: Selected track: {track.Title}");

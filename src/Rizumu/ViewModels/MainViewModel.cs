@@ -69,10 +69,11 @@ public class MainViewModel
     /// <summary>
     /// Plays a file handed to the process on the command line - what happens when
     /// Rizumu is the handler for .mp3 and the user double clicks one in Explorer.
+    /// The file is played straight away and is not added to the playlist.
     /// </summary>
     public bool PlayExternalFile(string filePath)
     {
-        Track? track = _playlistService.AddExternalTrack(filePath);
+        Track? track = _playlistService.CreateTransientTrack(filePath);
 
         if (track is null)
         {
@@ -80,10 +81,33 @@ public class MainViewModel
             return false;
         }
 
-        PlaybackViewModel.SelectTrackAndPlay(track, isLoadFromLastPlaylistName: false);
-        PlayerPage.NotifyPlaylistChanged();
+        PlaybackViewModel.PlayExternalTrack(track);
 
         return true;
+    }
+
+    /// <summary>
+    /// Adds files dropped onto the window to the playlist. This is the opposite
+    /// of <see cref="PlayExternalFile"/> on purpose: dropping a file is the
+    /// gesture that means "keep this", opening one means "play this now".
+    /// Returns how many entries were actually new.
+    /// </summary>
+    public int AddFilesToPlaylist(IEnumerable<string> filePaths)
+    {
+        int before = _playlistService.GetCurrentPlaylistCount();
+
+        foreach (string filePath in filePaths)
+            _playlistService.AddExternalTrack(filePath);
+
+        int added = _playlistService.GetCurrentPlaylistCount() - before;
+
+        if (added > 0)
+        {
+            Console.WriteLine($"[Drop] {added} file(s) added to the playlist");
+            PlayerPage.NotifyPlaylistChanged();
+        }
+
+        return added;
     }
 
     public void ExecuteBurgerMenu(string action)

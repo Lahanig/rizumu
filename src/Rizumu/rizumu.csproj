@@ -22,8 +22,8 @@
     <ApplicationIcon>Assets/icon.ico</ApplicationIcon>
 
     <!-- Otherwise the file properties of rizumu.exe read 1.0.0.0 while the package
-         says 0.1.1. Keep in step with pkgver in PKGBUILD. -->
-    <Version>0.1.1</Version>
+         says 0.1.2. Keep in step with pkgver in PKGBUILD. -->
+    <Version>0.1.2</Version>
   </PropertyGroup>
 
   <PropertyGroup>
