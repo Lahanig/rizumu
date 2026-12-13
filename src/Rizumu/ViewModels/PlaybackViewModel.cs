@@ -1,3 +1,4 @@
+using Rizumu.Interfaces;
 using Rizumu.Models;
 using Rizumu.Services;
 using Rizumu.Utility;
@@ -8,7 +9,7 @@ public class PlaybackViewModel
 {
     private readonly RaylibAudioService _audioService;
     private readonly PlaylistService _playlistService;
-    private readonly MprisService _mprisService;
+    private readonly IMediaService _mediaService;
     private readonly SettingsService _settingsService;
 
     private Track? _currentTrack;
@@ -39,13 +40,13 @@ public class PlaybackViewModel
     public PlaybackViewModel(
         RaylibAudioService audioService,
         PlaylistService playlistService,
-        MprisService mprisService,
+        IMediaService mediaService,
         SettingsService settingsService
     )
     {
         _audioService = audioService;
         _playlistService = playlistService;
-        _mprisService = mprisService;
+        _mediaService = mediaService;
         _settingsService = settingsService;
 
         _currentTrack = _playlistService.GetCurrentTrack();
@@ -71,9 +72,9 @@ public class PlaybackViewModel
             }
         };
 
-        _mprisService.SetVolumeProvider(() => CurrentVolume / 100.0);
+        _mediaService.SetVolumeProvider(() => CurrentVolume / 100.0);
 
-        _mprisService.VolumeChangeRequested += normalizedVolume =>
+        _mediaService.VolumeChangeRequested += normalizedVolume =>
         {
             int volumePercent = (int)Math.Round(normalizedVolume * 100f);
 
@@ -82,9 +83,9 @@ public class PlaybackViewModel
             OnVolumeChangeRequested?.Invoke(volumePercent);
         };
 
-        _mprisService.SetShuffleProvider(() => IsShuffleEnabled);
+        _mediaService.SetShuffleProvider(() => IsShuffleEnabled);
 
-        _mprisService.ShuffleChangeRequested += isShuffle =>
+        _mediaService.ShuffleChangeRequested += isShuffle =>
         {
             if (IsShuffleEnabled != isShuffle)
             {
@@ -92,26 +93,26 @@ public class PlaybackViewModel
             }
         };
 
-        _mprisService.PlayPauseRequested += () => TogglePlayCurrentTrack();
-        _mprisService.PlayRequested += () => PlayCurrentTrack();
-        _mprisService.PauseRequested += () => PauseCurrentTrack();
-        _mprisService.StopRequested += () => StopCurrentTrack();
-        _mprisService.NextRequested += () => NextTrack();
-        _mprisService.PreviousRequested += () => PrevTrack();
+        _mediaService.PlayPauseRequested += () => TogglePlayCurrentTrack();
+        _mediaService.PlayRequested += () => PlayCurrentTrack();
+        _mediaService.PauseRequested += () => PauseCurrentTrack();
+        _mediaService.StopRequested += () => StopCurrentTrack();
+        _mediaService.NextRequested += () => NextTrack();
+        _mediaService.PreviousRequested += () => PrevTrack();
 
-        _mprisService.SeekRequested += offsetMicroseconds =>
+        _mediaService.SeekRequested += offsetMicroseconds =>
         {
             float offsetSeconds = offsetMicroseconds / 1_000_000.0f;
             Seek(CurrentSeconds + offsetSeconds);
         };
 
-        _mprisService.SetPositionRequested += positionMicroseconds =>
+        _mediaService.SetPositionRequested += positionMicroseconds =>
         {
             float targetSeconds = positionMicroseconds / 1_000_000.0f;
             Seek(targetSeconds);
         };
 
-        _mprisService.SetPositionProvider(() => CurrentSeconds);
+        _mediaService.SetPositionProvider(() => CurrentSeconds);
     }
 
     private bool CheckIsVolumeMuted()
@@ -169,7 +170,7 @@ public class PlaybackViewModel
     {
         _audioService.Seek(currentSeconds);
 
-        _mprisService.NotifySeeked(currentSeconds);
+        _mediaService.NotifySeeked(currentSeconds);
     }
 
     public Track? GetCurrentTrack()
@@ -196,7 +197,7 @@ public class PlaybackViewModel
         else
         {
             _playlistService.SetCurrentPlaylistByName("default", true);
-            _mprisService.NotifyShuffleChanged(false);
+            _mediaService.NotifyShuffleChanged(false);
 
             OnShuffleChangeRequested?.Invoke();
         }
@@ -205,7 +206,7 @@ public class PlaybackViewModel
     public void ShuffleCurrentPlaylist()
     {
         _playlistService.SetCurrentPlaylistByName("shuffle", isUpdatePlaylist: true);
-        _mprisService.NotifyShuffleChanged(true);
+        _mediaService.NotifyShuffleChanged(true);
 
         OnShuffleChangeRequested?.Invoke();
     }
@@ -238,11 +239,11 @@ public class PlaybackViewModel
         _playlistService.SetCurrentTrack(track);
         _audioService.LoadAndPlay(track.FilePath);
 
-        _mprisService.UpdatePlaybackStatus("Playing");
+        _mediaService.UpdatePlaybackStatus("Playing");
 
         string artUrl = AssetLoader.SaveMprisCover(track.FilePath);
 
-        _mprisService.UpdateMetadata(
+        _mediaService.UpdateMetadata(
             track.Title,
             track.Artist,
             durationSeconds: TotalSeconds,
@@ -279,7 +280,7 @@ public class PlaybackViewModel
 
         _isPlaying = true;
 
-        _mprisService.UpdatePlaybackStatus("Playing");
+        _mediaService.UpdatePlaybackStatus("Playing");
 
         Console.WriteLine($"INFO: Playing current track now: {GetCurrentTrack()?.Title}");
 
@@ -292,7 +293,7 @@ public class PlaybackViewModel
 
         _audioService.PauseMusicStream();
 
-        _mprisService.UpdatePlaybackStatus("Paused");
+        _mediaService.UpdatePlaybackStatus("Paused");
 
         Console.WriteLine("Pause");
 
@@ -303,14 +304,14 @@ public class PlaybackViewModel
     {
         _audioService.PauseMusicStream();
 
-        _mprisService.UpdatePlaybackStatus("Paused");
+        _mediaService.UpdatePlaybackStatus("Paused");
     }
 
     public void PlayCurrentTrackMusicStream()
     {
         _audioService.PlayMusicStream();
 
-        _mprisService.UpdatePlaybackStatus("Playing");
+        _mediaService.UpdatePlaybackStatus("Playing");
     }
 
     public void TogglePlayCurrentTrack()
@@ -327,7 +328,7 @@ public class PlaybackViewModel
 
     public void SetVolume(float newVolume)
     {
-        _mprisService.NotifyVolumeChanged(newVolume / 100.0);
+        _mediaService.NotifyVolumeChanged(newVolume / 100.0);
 
         _settingsService.SetSettingsPropertyByName("CurrentVolume", (int)newVolume);
 

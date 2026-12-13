@@ -73,6 +73,11 @@ class PlayerPage : IUpdatablePage
             _trackListWidget.UpdateTracks(_viewModel.PlaybackViewModel.GetCurrentPlaylist(true));
         };
 
+        _viewModel.OnPlaylistChanged += () =>
+        {
+            _trackListWidget.UpdateTracks(_viewModel.PlaybackViewModel.GetCurrentPlaylist());
+        };
+
         // _viewModel.PlaybackViewModel.OnTrackSelected += (Track track, int trackId) =>
         // {
         //     _trackListWidget.SelectRowByIndex(trackId);

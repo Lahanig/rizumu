@@ -369,6 +369,8 @@ scale:hover trough {
 
 .volume-image-wrapper {
   background-color: #1a1b26;
+  padding: 0;
+  margin: 0;
 
   color: #e9e9ed;
 
@@ -408,3 +410,4 @@ button.volume-btn:active {
 
   text-overflow: clip;
 }
+

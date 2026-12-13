@@ -1,10 +1,11 @@
 using System.Runtime.InteropServices;
 using Gio;
 using GLib;
+using Rizumu.Interfaces;
 
 namespace Rizumu.Services;
 
-public class MprisService
+public class MprisService : IMediaService
 {
     private const string IntrospectionXml = """
         <node>

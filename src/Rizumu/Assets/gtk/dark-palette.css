@@ -1,0 +1,49 @@
+/* The libadwaita dark palette, spelled out.
+   libadwaita only defines these names inside `@media (prefers-color-scheme:
+   dark)`, and on Windows nothing reports that preference - not the desktop, and
+   not GtkSettings:gtk-interface-color-scheme either, which is set but does not
+   reach the media query in GTK 4.20. Every @window_bg_color and friends in
+   Assets/style.css therefore resolved to the plain GTK theme: a #353535 window,
+   a #282828 slider trough and dark slider knobs, while the Linux build showed
+   the #222226 the design expects.
+
+   The values are copied verbatim from Assets/gtk/libadwaita.css (line 94) so
+   both platforms end up with the same colours. The file is applied by
+   Program.cs on Windows only - on Linux the desktop theme already provides the
+   same names, and redefining them would override the user's accent colour. */
+
+@define-color window_bg_color #222226;
+@define-color window_fg_color white;
+@define-color view_bg_color #1d1d20;
+@define-color view_fg_color white;
+@define-color headerbar_bg_color #2e2e32;
+@define-color headerbar_fg_color white;
+@define-color headerbar_border_color white;
+@define-color headerbar_shade_color RGB(0 0 6 / 36%);
+@define-color headerbar_darker_shade_color RGB(0 0 12 / 90%);
+@define-color sidebar_bg_color #2e2e32;
+@define-color sidebar_fg_color white;
+@define-color sidebar_backdrop_color #28282c;
+@define-color sidebar_shade_color RGB(0 0 6 / 25%);
+@define-color sidebar_border_color RGB(0 0 6 / 36%);
+@define-color secondary_sidebar_bg_color #28282c;
+@define-color secondary_sidebar_fg_color white;
+@define-color secondary_sidebar_backdrop_color #252529;
+@define-color secondary_sidebar_shade_color RGB(0 0 6 / 25%);
+@define-color secondary_sidebar_border_color RGB(0 0 6 / 36%);
+@define-color card_bg_color RGB(255 255 255 / 8%);
+@define-color card_fg_color white;
+@define-color card_shade_color RGB(0 0 6 / 36%);
+@define-color dialog_bg_color #36363a;
+@define-color dialog_fg_color white;
+@define-color popover_bg_color #36363a;
+@define-color popover_fg_color white;
+@define-color popover_shade_color RGB(0 0 6 / 25%);
+@define-color thumbnail_bg_color #39393d;
+@define-color thumbnail_fg_color white;
+@define-color shade_color RGB(0 0 6 / 25%);
+@define-color scrollbar_outline_color RGB(0 0 12 / 95%);
+@define-color destructive_bg_color @red_4;
+@define-color success_bg_color @green_5;
+@define-color warning_bg_color #cd9309;
+@define-color error_bg_color @red_4;

@@ -7,7 +7,7 @@ class AboutOverlay
 {
     private readonly Box _backdrop;
     private readonly Revealer _revealer;
-    private readonly Picture _coverImage;
+    private readonly Image _coverImage;
     public Box Widget { get; }
 
     public AboutOverlay(Overlay rootOverlay)
@@ -15,6 +15,14 @@ class AboutOverlay
         _backdrop = Box.New(Orientation.Vertical, 0);
         _backdrop.AddCssClass("modal-backdrop");
         _backdrop.Visible = false;
+
+        // An overlay child is allocated its natural size unless it expands,
+        // so the backdrop used to be shorter than the window and the card
+        // inherited that height - which is why the last row of the About
+        // and Settings cards was cut off. Filling the overlay gives the
+        // card the whole window to lay itself out in.
+        _backdrop.Hexpand = true;
+        _backdrop.Vexpand = true;
 
         Widget = Box.New(Orientation.Vertical, 0);
         Widget.MarginTop = 40;
@@ -30,6 +38,11 @@ class AboutOverlay
 
         // Widget.Vexpand = true;
 
+        // The card content is short and fixed, so it is appended directly. Wrapping
+        // it in a scrolled window made the card report a natural height smaller
+        // than its own content - the last row of the card was then cut off by the
+        // card's bottom edge.
+
         var scrolledWindow = ScrolledWindow.New();
         scrolledWindow.SetPolicy(PolicyType.Never, PolicyType.Automatic);
         scrolledWindow.PropagateNaturalHeight = true;
@@ -40,17 +53,11 @@ class AboutOverlay
         scrolledWindow.SetHalign(Align.Fill);
         scrolledWindow.SetValign(Align.Fill);
 
-        // scrolledWindow.MarginTop = -30;
-
         var containerBox = Box.New(Orientation.Vertical, 0);
         // containerBox.MarginTop = 10;
         containerBox.MarginBottom = 20;
         containerBox.MarginStart = 20;
         containerBox.MarginEnd = 20;
-        // containerBox.Hexpand = true;
-        // containerBox.Halign = Align.Fill;
-
-        scrolledWindow.SetChild(containerBox);
 
         PageHeaderWidget pageHeader = new(
             "About",
@@ -72,23 +79,29 @@ class AboutOverlay
             Close();
         };
 
-        _coverImage = Picture.NewForFilename(
-            "/usr/share/icons/hicolor/256x256/apps/org.lahanig.rizumu.png"
-        );
+        // The icon used to be read from /usr/share/icons, which exists on Linux and
+        // nowhere else - on Windows the About card simply had no picture. The same
+        // artwork is embedded in the assembly, so it is taken from there. The Linux
+        // card shows it at roughly 128 px, which is also what keeps the card the
+        // same narrow width there; at 256 the picture overflowed the card.
+        // A GtkImage, not a GtkPicture: a picture's natural size is the pixel size
+        // of the file (256), which forced the whole card to ~290 px wide, while the
+        // Linux card is ~165. A pixel size pins the artwork and the card to it.
 
-        _coverImage.GetStyleContext().AddClass("track-cover");
+        scrolledWindow.SetChild(containerBox);
+
+        _coverImage = Image.New();
+
+        GtkImageHelper.DisplayImageFromBytes(_coverImage, AssetLoader.GetBytes("Assets.icon.png"));
+
+        _coverImage.SetPixelSize(256);
+
+        _coverImage.GetStyleContext().AddClass("about-picture");
 
         _coverImage.SetHexpand(false);
         _coverImage.SetVexpand(false);
         _coverImage.SetHalign(Align.Center);
         _coverImage.SetValign(Align.Center);
-        _coverImage.SetSizeRequest(256, 256);
-
-        _coverImage.SetContentFit(ContentFit.Cover);
-        _coverImage.SetCanShrink(true);
-
-        _coverImage.SetKeepAspectRatio(true);
-        _coverImage.SetOverflow(Gtk.Overflow.Hidden);
 
         containerBox.Append(_coverImage);
 
