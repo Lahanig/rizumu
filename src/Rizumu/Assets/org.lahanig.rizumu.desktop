@@ -1,8 +1,10 @@
 [Desktop Entry]
 Type=Application
 Name=Rizumu
-Comment=Music Player
-Exec=rizumu
+Comment=Lightweight, modern music player
+Exec=rizumu %U
 Icon=org.lahanig.rizumu
+StartupWMClass=org.lahanig.rizumu
 Terminal=false
 Categories=AudioVideo;Audio;Player;
+MimeType=audio/mpeg;audio/mp3;

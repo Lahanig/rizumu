@@ -2,7 +2,7 @@
 set -e
 
 PKGNAME="rizumu"
-PKGVER="0.1.2"
+PKGVER="0.1.3"
 PKGREL="1"
 ARCH="amd64"
 
@@ -39,6 +39,16 @@ Homepage: https://github.com/Lahanig/rizumu
 Depends: libc6, libgtk-4-1, adwaita-icon-theme, fonts-cantarell, gnome-themes-extra
 Description: A lightweight, modern audio player built with C# and MVVM, featuring customizable playback controls.
 EOF
+
+cat <<'EOF' >"$WORK_DIR/DEBIAN/postinst"
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+    command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -f -t /usr/share/icons/hicolor || true
+    command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database /usr/share/applications || true
+fi
+EOF
+chmod 755 "$WORK_DIR/DEBIAN/postinst"
 
 DEB_FILE="packages/${PKGNAME}_${PKGVER}-${PKGREL}_${ARCH}.deb"
 dpkg-deb --build --root-owner-group "$WORK_DIR" "$DEB_FILE"
