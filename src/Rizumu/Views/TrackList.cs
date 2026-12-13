@@ -288,7 +288,10 @@ class TrackListWidget
 
     public int GetTrackIndexByTitleAndArtist(string title, string artist)
     {
-        int result = 0;
+        // -1 and not 0: the track that is playing may not be in the list at all
+        // (a file opened from Explorer), and returning 0 would highlight the
+        // first row as if it were the one playing.
+        int result = -1;
 
         int totalItems = (int)_trackStore.GetNItems();
 

@@ -1,5 +1,6 @@
 using Gtk;
 using Rizumu.Interfaces;
+using Rizumu.Utility;
 using Rizumu.ViewModels;
 
 namespace Rizumu.Views;
@@ -104,6 +105,36 @@ public class MainWindow
         var settingsPage = new SettingsPage(_viewModel.SettingsPage, overlay);
 
         _window.SetChild(overlay);
+
+        // Dropping files from Explorer adds them to the playlist. That is the
+        // gesture that means "keep this", which is why it is the only path into
+        // the library - double clicking a file in Explorer just plays it.
+        var fileDropTarget = Gtk.DropTarget.New(Gdk.FileList.GetGType(), Gdk.DragAction.Copy);
+
+        fileDropTarget.OnEnter += (sender, args) =>
+        {
+            overlay.AddCssClass("file-drop-active");
+            return Gdk.DragAction.Copy;
+        };
+
+        fileDropTarget.OnLeave += (sender, args) =>
+            overlay.RemoveCssClass("file-drop-active");
+
+        fileDropTarget.OnDrop += (sender, args) =>
+        {
+            overlay.RemoveCssClass("file-drop-active");
+
+            List<string> paths = GdkFileDrop.ReadPaths(args.Value.GetBoxed());
+
+            if (paths.Count == 0)
+                return false;
+
+            _viewModel.AddFilesToPlaylist(paths);
+
+            return true;
+        };
+
+        _window.AddController(fileDropTarget);
 
         _viewModel.PlayerPage.OnMusicPathChanged += () =>
         {

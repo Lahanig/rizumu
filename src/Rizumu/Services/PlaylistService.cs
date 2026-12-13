@@ -19,6 +19,11 @@ public class PlaylistService
     private int _currentTrackIndex = -1;
     private List<Track> _currentPlaylist = [];
 
+    // A file opened from Explorer is played, not collected: it never joins the
+    // playlist, so it has no index to point at. It lives here until the user
+    // picks something from the list or steps to the next/previous track.
+    private Track? _externalTrack;
+
     public PlaylistService(SettingsService settingsService)
     {
         _settingsService = settingsService;
@@ -163,19 +168,38 @@ public class PlaylistService
 
     public int GetCurrentTrackIndex() => _currentTrackIndex;
 
+    /// <summary>
+    /// Makes a file that is not part of any playlist the one that is playing.
+    /// <see cref="GetCurrentTrack"/> hands it back until something from the
+    /// playlist is selected, so the player panel and the media controls show the
+    /// opened file instead of whatever happened to be at index 0.
+    /// </summary>
+    public void SetExternalTrack(Track track)
+    {
+        _externalTrack = track;
+        _currentTrackIndex = -1;
+    }
+
     public void SetCurrentTrack(Track track)
     {
         // _currentTrackIndex = _currentPlaylist.IndexOf(track);
+
+        _externalTrack = null;
 
         UpdatePlaylistTrackId(_currentPlaylist);
 
         _currentTrackIndex = track.Id;
     }
 
-    public Track? GetCurrentTrack() =>
-        (_currentTrackIndex >= 0 && _currentTrackIndex < _currentPlaylist.Count)
+    public Track? GetCurrentTrack()
+    {
+        if (_externalTrack is not null)
+            return _externalTrack;
+
+        return (_currentTrackIndex >= 0 && _currentTrackIndex < _currentPlaylist.Count)
             ? _currentPlaylist[_currentTrackIndex]
             : null;
+    }
 
     public List<Track> SortCurrentPlaylistByName()
     {
@@ -241,6 +265,11 @@ public class PlaylistService
         if (_currentPlaylist.Count == 0)
             return null;
 
+        // Stepping through the playlist leaves the opened file behind; without
+        // this the index would still be -1 and the counter would point one past
+        // the entry it lands on.
+        _externalTrack = null;
+
         _currentTrackIndex = (_currentTrackIndex + 1) % _currentPlaylist.Count;
 
         return GetCurrentTrack();
@@ -250,6 +279,8 @@ public class PlaylistService
     {
         if (_currentPlaylist.Count == 0)
             return null;
+
+        _externalTrack = null;
 
         _currentTrackIndex--;
 
@@ -367,4 +398,23 @@ public class PlaylistService
 
         return newTrack;
     }
+
+    /// <summary>
+    /// Builds a playlist entry for a file without putting it into the playlist.
+    /// Used when a file is opened from Explorer: it should start playing and
+    /// appear in the player panel, but the library has to stay as it is.
+    /// </summary>
+    public Track? CreateTransientTrack(string filePath)
+    {
+        if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
+            return null;
+
+        if (!Path.GetExtension(filePath).Equals(".mp3", StringComparison.OrdinalIgnoreCase))
+            return null;
+
+        return CreateTrack(Path.GetFullPath(filePath), -1);
+    }
+
+    /// <summary>Number of entries currently in the active playlist.</summary>
+    public int GetCurrentPlaylistCount() => _currentPlaylist.Count;
 }
