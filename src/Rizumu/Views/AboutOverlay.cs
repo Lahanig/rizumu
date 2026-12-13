@@ -110,7 +110,7 @@ class AboutOverlay
 
         containerBox.Append(AppTitleLabel);
 
-        var versionBtn = Button.NewWithLabel("v0.1.1");
+        var versionBtn = Button.NewWithLabel("v0.1.2");
         versionBtn.AddCssClass("rizumu-btn");
         versionBtn.Halign = Align.Center;
         versionBtn.MarginTop = 10;
