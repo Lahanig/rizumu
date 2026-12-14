@@ -48,7 +48,7 @@ sudo apt install ./packages/rizumu_{pkgver}-1_amd64.deb
 
 ### Windows
 
-Download `Rizumu-{pkgver}-win-x64-setup.exe` from the releases page and run it.
+Download `rizumu-{pkgver}-win-x64-setup.exe` from the releases page and run it.
 The installer is self-contained — it carries the .NET runtime and the GTK4 runtime
 with it, so nothing else has to be installed. It offers a desktop shortcut, an
 option to make Rizumu the default player for `.mp3`, and a proper uninstaller.
