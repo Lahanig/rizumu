@@ -53,7 +53,7 @@ button.circular:active {
 .header-wrapper-background {
   background-color: alpha(@window_fg_color, 0.03);
   border-bottom: 1px solid alpha(@window_fg_color, 0.1);
-  border-radius: 12px 12px 0 0;
+  /* border-radius: 12px 12px 0 0; */
   overflow: hidden;
   /* opacity: 0; */
   color: alpha(@window_fg_color, 0.03);
@@ -262,7 +262,7 @@ scale:hover trough {
    bundled with the Windows build paints a near black trough with a dark
    knob - the Linux build shows a 15% white trough, an accent blue fill and a
    light knob. Stating it here keeps both builds identical. */
-scale > trough {
+scale>trough {
   background-color: rgba(255, 255, 255, 0.15);
   border: none;
   border-radius: 999px;
@@ -270,7 +270,7 @@ scale > trough {
   padding: 0;
 }
 
-scale > trough > highlight {
+scale>trough>highlight {
   background-color: @accent_bg_color;
   background-image: none;
   border: none;
@@ -278,7 +278,7 @@ scale > trough > highlight {
   min-height: 4px;
 }
 
-scale > trough > slider {
+scale>trough>slider {
   background-color: rgba(255, 255, 255, 0.82);
   /* The theme paints the knob with a gradient, which sits on top of the colour
      and would otherwise keep the dark look. */
@@ -291,7 +291,7 @@ scale > trough > slider {
   margin: -5px;
 }
 
-scale:hover > trough > slider {
+scale:hover>trough>slider {
   background-color: #ffffff;
   background-image: none;
 }
@@ -335,7 +335,7 @@ popover.background {
   border-radius: 12px;
 }
 
-popover > contents {
+popover>contents {
   padding: 6px;
   margin: 0px;
   background-color: @popover_bg_color;
@@ -345,7 +345,7 @@ popover > contents {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
-popover > arrow {
+popover>arrow {
   background-color: @popover_bg_color;
   border: 1px solid rgba(0, 0, 6, 0.25);
   border-radius: 2px;
@@ -403,19 +403,19 @@ button.bottom-tab-button .tab-label {
 
 .navigation-sidebar.track-list row:selected,
 .navigation-sidebar.track-list row:active {
-    background-color: rgba(255, 255, 255, 0.14);
-    color: @view_fg_color;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: @view_fg_color;
 }
 
 .navigation-sidebar.track-list row:selected:hover {
-    background-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(255, 255, 255, 0.18);
 }
 
 .navigation-sidebar.track-list row:hover {
-    background-color: rgba(255, 255, 255, 0.07);
+  background-color: rgba(255, 255, 255, 0.07);
 }
 
 .navigation-sidebar.track-list row:focus,
 .navigation-sidebar.track-list row:focus-visible {
-    outline: none;
+  outline: none;
 }
