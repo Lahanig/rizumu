@@ -7,7 +7,7 @@ arch=('x86_64')
 url="https://github.com/Lahanig/rizumu"
 license=('MIT')
 depends=('glibc' 'gtk4' 'adwaita-icon-theme-legacy' 'adwaita-icon-theme' 'adwaita-fonts' 'gnome-themes-extra')
-makedepends=('dotnet-sdk>=10.0.11')
+makedepends=('dotnet-sdk-10.0')
 options=(!strip !debug)
 
 source=()
