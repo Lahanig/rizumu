@@ -70,6 +70,7 @@ class SelectedTrackWidget
         // _artistTitle.Xalign = 0.0f;
         _artistTitle.MarginTop = 2;
         _artistTitle.Valign = Align.End;
+        _artistTitle.MaxWidthChars = 24;
         // _artistTitle.MarginStart = -10;
         // _artistTitle.MarginEnd = 50;
 
