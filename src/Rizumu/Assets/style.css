@@ -171,6 +171,10 @@ list.track-list row:not(:first-child):not(:last-child) {
   border-radius: 12px;
 }
 
+list.track-list row {
+  background-color: transparent;
+}
+
 list.boxed-list {
   /* background-color: @window_bg_color; */
   overflow: hidden;

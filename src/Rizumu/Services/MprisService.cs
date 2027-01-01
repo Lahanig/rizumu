@@ -16,6 +16,7 @@ public class MprisService : IMediaService
             <property name="CanRaise" type="b" access="read"/>
             <property name="HasTrackList" type="b" access="read"/>
             
+            <property name="Identity" type="s" access="read"/>
             <property name="DesktopEntry" type="s" access="read"/>
             <property name="SupportedUriSchemes" type="as" access="read"/>
             <property name="SupportedMimeTypes" type="as" access="read"/>
